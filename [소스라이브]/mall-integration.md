@@ -40,241 +40,277 @@ next:
 자사몰 연동 퀵 가이드를 통해 소스라이브 플레이어를 더 쉽고 빠르게 연동해 보세요. 각 버튼을 클릭🖱️하면 상세 가이드를 확인하실 수 있습니다.
 
 <HTMLBlock>{`
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>자사몰 연동 퀵가이드 - v2 개편안</title>
+<!--
+  [자사몰 연동 퀵 가이드 v2.3 - 다크모드 대응판]
+  ReadMe Custom HTML 블록에 이 코드 전체를 붙여넣으세요. (<html>, <body> 태그 불필요)
+
+  v2.3 변경 (다크모드 대응)
+  1) 전역 * / body 선택자 삭제 → 모든 규칙을 .mallq-root 하위로 스코프
+  2) 텍스트 색 하드코딩(#1e293b, #64748b, #94a3b8) 제거 → color: inherit + opacity
+  3) 카드·배너·헬프 박스 배경 #fff / #f8fafc / #fafbfc → 반투명 회색
+  4) section-note / info-banner 등 넓은 블록은 반투명 배경 + 상속 텍스트 + 컬러 좌측 보더
+  5) 배지(필수·선택·권장·⏱ 소요시간)는 자체 배경+자체 텍스트라 양쪽 모드 모두 판독 가능 → 색 유지
+  ※ 콘텐츠(소요 시간·링크·문구)는 v2.2 원본과 동일합니다.
+-->
 <style>
-  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+ 
 
-  /*
-    [개편안 v2 - Custom HTML]
-    - 역할: 연동 범위·기간 스코핑 맵 (상세 구현은 WEB 개발 가이드로 위임)
-    - 기간 표기: ⏱ + 일수만 표기 ('공수' 표현 제거)
-    - 라운드 스케일: 8px(태그·노트) / 12px(카드) / 16px(배너)
-    - 신규 URL(saucelive-player-web-*) 적용. 앱·쇼룸 가이드는 신규 URL 확정 전이라 기존 슬러그 유지 → 확인 필요 표시
-  */
-
-  :root {
+  .mallq-root {
     --sauce-orange: #FF5F00;
-    --sauce-light-orange: #fff5eb;
-    --border-gray: #e2e8f0;
-    --text-main: #1e293b;
-    --text-sub: #64748b;
     --mint: #00c183;
-    --mint-bg: #e6f9f3;
+    --mint-bg: rgba(0, 193, 131, 0.14);
+    --mq-surface: rgba(148, 163, 184, 0.07);
+    --mq-surface-strong: rgba(148, 163, 184, 0.13);
+    --mq-border: rgba(148, 163, 184, 0.32);
     --r-sm: 8px;
     --r-md: 12px;
     --r-lg: 16px;
-  }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: var(--text-main);
-    background: #fff;
+    max-width: 900px;
+    margin: 40px auto;
     padding: 0 16px;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: inherit;
   }
+  .mallq-root *, .mallq-root *::before, .mallq-root *::after { box-sizing: border-box; }
+  .mallq-root p, .mallq-root ul, .mallq-root li { margin: 0; }
+  .mallq-root a { text-decoration: none !important; color: inherit; }
 
-  .wrapper { max-width: 900px; margin: 40px auto; }
-
-  .guide-title {
+  /* ───── 헤더 ───── */
+  .mallq-root .guide-title {
     font-size: 1.5rem;
     font-weight: 800;
+    color: inherit;
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 8px;
   }
-  .guide-desc {
+  .mallq-root .guide-desc {
     font-size: 1.0rem;
-    color: var(--text-sub);
+    color: inherit;
+    opacity: 0.72;
     line-height: 1.65;
     margin-bottom: 20px;
   }
+  .mallq-root .guide-desc b { color: inherit; opacity: 1; }
 
-  .info-banner {
-    background: #f8fafc;
-    border: 1px solid var(--border-gray);
+  .mallq-root .info-banner {
+    background: var(--mq-surface);
+    border: 1px solid var(--mq-border);
     border-radius: var(--r-lg);
     padding: 14px 20px;
     font-size: 0.9rem;
-    color: var(--text-sub);
+    color: inherit;
+    opacity: 0.85;
     line-height: 1.6;
     margin-bottom: 36px;
   }
-  .info-banner a { color: var(--sauce-orange); font-weight: 700; text-decoration: none; }
-  .info-banner a:hover { text-decoration: underline; }
+  .mallq-root .info-banner a { color: var(--sauce-orange); font-weight: 700; }
+  .mallq-root .info-banner a:hover { text-decoration: underline !important; }
 
-  .section-container { margin: 40px 0 14px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .section-num {
+  /* ───── 섹션 헤더 ───── */
+  .mallq-root .section-container {
+    margin: 40px 0 14px 0;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .mallq-root .section-num {
     width: 28px; height: 28px;
     border: 2px solid var(--sauce-orange);
     border-radius: 50%;
+    background: transparent;
     display: inline-flex; align-items: center; justify-content: center;
     font-weight: 800; font-size: 0.8rem; color: var(--sauce-orange);
     flex-shrink: 0;
   }
-  .section-title { font-size: 1.2rem; font-weight: 800; }
-  .status-badge {
+  .mallq-root .section-title { font-size: 1.2rem; font-weight: 800; color: inherit; }
+
+  .mallq-root .status-badge {
     display: inline-block;
     padding: 4px 10px;
     border-radius: var(--r-md);
     font-size: 12px;
     font-weight: 700;
   }
-  .required { background: var(--mint-bg); color: var(--mint); }
-  .optional { background: #f1f5f9; color: var(--text-sub); }
+  .mallq-root .required { background: var(--mint-bg); color: var(--mint); }
+  .mallq-root .optional {
+    background: var(--mq-surface-strong);
+    color: inherit;
+    opacity: 0.7;
+  }
 
-  .section-desc { font-size: 0.92rem; color: var(--text-sub); margin: 0 0 16px 0; line-height: 1.6; }
-  .section-desc a { color: var(--sauce-orange); font-weight: 700; text-decoration: none; }
-  .section-desc a:hover { text-decoration: underline; }
+  .mallq-root .section-desc {
+    font-size: 0.92rem; color: inherit; opacity: 0.75;
+    margin: 0 0 16px 0; line-height: 1.6;
+  }
+  .mallq-root .section-desc b { opacity: 1; }
+  .mallq-root .section-desc a { color: var(--sauce-orange); font-weight: 700; }
+  .mallq-root .section-desc a:hover { text-decoration: underline !important; }
 
-  .subgroup-label {
+  .mallq-root .subgroup-label {
     font-size: 0.78rem;
-    color: #94a3b8;
+    color: inherit;
+    opacity: 0.6;
     font-weight: 700;
     letter-spacing: 0.05em;
     margin: 20px 0 10px 2px;
+    display: flex; align-items: center; gap: 8px;
   }
-  .subgroup-label:first-of-type { margin-top: 0; }
+  .mallq-root .subgroup-label:first-of-type { margin-top: 0; }
+  .mallq-root .subgroup-label .status-badge { letter-spacing: normal; opacity: 1; }
 
-  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
-
-  .guide-card {
-    background: #fff;
-    border: 1px solid var(--border-gray);
+  /* ───── 카드 ───── */
+  .mallq-root .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 12px;
+  }
+  .mallq-root .guide-card {
+    background: var(--mq-surface);
+    border: 1px solid var(--mq-border);
     border-radius: var(--r-md);
     padding: 20px;
-    text-decoration: none !important;
     color: inherit;
     display: flex;
     flex-direction: column;
     gap: 9px;
-    transition: all 0.18s ease;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   }
-  a.guide-card:hover {
+  .mallq-root a.guide-card:hover {
     border-color: var(--sauce-orange);
-    box-shadow: 0 6px 18px rgba(255, 95, 0, 0.08);
+    box-shadow: 0 6px 18px rgba(255, 95, 0, 0.14);
     transform: translateY(-2px);
   }
 
-  .card-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .card-title { font-size: 1.0rem; font-weight: 700; }
-  .rec-badge {
+  .mallq-root .card-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mallq-root .card-title { font-size: 1.0rem; font-weight: 700; color: inherit; }
+  .mallq-root .rec-badge {
     background: var(--sauce-orange);
     color: #fff;
-    font-size: 10px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: var(--r-sm);
+    font-size: 10px; font-weight: 800;
+    padding: 2px 7px; border-radius: var(--r-sm);
   }
-  .card-desc { font-size: 0.88rem; color: var(--text-sub); line-height: 1.55; flex: 1; }
-  .card-note { font-size: 12.5px; color: #94a3b8; line-height: 1.5; font-weight: 500; }
+  .mallq-root .req-badge {
+    background: var(--mint-bg);
+    color: var(--mint);
+    font-size: 10px; font-weight: 800;
+    padding: 2px 7px; border-radius: var(--r-sm);
+  }
+  .mallq-root .card-desc {
+    font-size: 0.88rem; color: inherit; opacity: 0.72;
+    line-height: 1.55; flex: 1;
+  }
+  .mallq-root .card-note {
+    font-size: 12.5px; color: inherit; opacity: 0.55;
+    line-height: 1.5; font-weight: 500;
+  }
 
-  .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
-  .effort-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: var(--sauce-light-orange);
-    color: #c2410c;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: var(--r-sm);
+  .mallq-root .card-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-top: 2px;
+  }
+  .mallq-root .effort-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(255, 95, 0, 0.14);
+    color: var(--sauce-orange);
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: var(--r-sm);
     white-space: nowrap;
   }
-  .link-arrow { color: var(--sauce-orange); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .mallq-root .link-arrow {
+    color: var(--sauce-orange); font-weight: 700; font-size: 13px; white-space: nowrap;
+  }
 
-  .tag-container { display: flex; flex-wrap: wrap; gap: 6px; }
-  .sauce-tag {
+  /* ───── 태그 ───── */
+  .mallq-root .tag-container { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mallq-root .sauce-tag {
     display: inline-flex;
     font-size: 12.5px;
-    background: #f8fafc;
+    background: var(--mq-surface-strong);
     padding: 5px 12px;
     border-radius: var(--r-sm);
-    color: var(--text-main) !important;
-    text-decoration: none !important;
-    border: 1px solid var(--border-gray);
+    color: inherit;
+    border: 1px solid var(--mq-border);
     font-weight: 600;
     transition: all 0.15s;
   }
-  .sauce-tag:hover { background: var(--sauce-orange); color: #fff !important; border-color: var(--sauce-orange); }
+  .mallq-root .sauce-tag:hover {
+    background: var(--sauce-orange);
+    color: #fff;
+    border-color: var(--sauce-orange);
+  }
 
-  .section-note {
+  /* ───── 주의/안내 노트: 반투명 배경 + 상속 텍스트 ───── */
+  .mallq-root .section-note {
     margin-top: 12px;
-    background: #fffbeb;
-    color: #b45309;
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 3px solid rgba(245, 158, 11, 0.6);
+    color: inherit;
+    opacity: 0.9;
     border-radius: var(--r-sm);
     padding: 10px 14px;
     font-size: 0.85rem;
     line-height: 1.55;
   }
-  .section-note.note-info { background: #f5f3ff; color: #7c3aed; }
-  .section-note a { color: inherit; font-weight: 700; text-decoration: underline; }
+  .mallq-root .section-note.note-info {
+    background: rgba(139, 92, 246, 0.12);
+    border-left-color: rgba(139, 92, 246, 0.6);
+  }
+  .mallq-root .section-note a { color: inherit; font-weight: 700; text-decoration: underline !important; }
 
-  .help-section {
+  /* ───── 문제 해결 ───── */
+  .mallq-root .help-section {
     margin-top: 44px;
-    background: #fafbfc;
-    border: 2px dashed #cbd5e1;
+    background: var(--mq-surface);
+    border: 2px dashed var(--mq-border);
     border-radius: var(--r-lg);
     padding: 22px 24px;
   }
-  .help-title { font-size: 0.95rem; font-weight: 800; margin-bottom: 12px; }
-  .help-links { display: flex; gap: 10px; flex-wrap: wrap; }
-  .help-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #fff;
-    border: 1px solid var(--border-gray);
+  .mallq-root .help-title { font-size: 0.95rem; font-weight: 800; color: inherit; margin-bottom: 12px; }
+  .mallq-root .help-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .mallq-root .help-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--mq-surface-strong);
+    border: 1px solid var(--mq-border);
     border-radius: var(--r-sm);
     padding: 8px 14px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--text-main) !important;
-    text-decoration: none !important;
+    font-size: 0.85rem; font-weight: 700;
+    color: inherit;
     transition: all 0.15s;
   }
-  .help-link:hover { border-color: var(--sauce-orange); color: var(--sauce-orange) !important; }
+  .mallq-root .help-link:hover { border-color: var(--sauce-orange); color: var(--sauce-orange); }
 
-  .cta-banner {
+  /* ───── CTA ───── */
+  .mallq-root .cta-banner {
     margin-top: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: rgba(255, 95, 0, 0.08);
-    border: 1.5px solid rgba(255, 95, 0, 0.25);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(255, 95, 0, 0.10);
+    border: 1.5px solid rgba(255, 95, 0, 0.30);
     border-radius: var(--r-lg);
     padding: 18px 22px;
-    text-decoration: none !important;
-    transition: all 0.18s;
+    transition: background 0.18s;
   }
-  .cta-banner:hover { background: rgba(255, 95, 0, 0.14); }
-  .cta-text { font-size: 0.95rem; font-weight: 800; color: var(--sauce-orange); }
-  .cta-sub { font-size: 0.82rem; color: #c2410c; font-weight: 500; margin-top: 3px; }
-  .cta-arrow { color: var(--sauce-orange); font-size: 20px; font-weight: 800; flex-shrink: 0; }
+  .mallq-root .cta-banner:hover { background: rgba(255, 95, 0, 0.16); }
+  .mallq-root .cta-text { font-size: 0.95rem; font-weight: 800; color: var(--sauce-orange); }
+  .mallq-root .cta-sub { font-size: 0.82rem; color: inherit; opacity: 0.75; font-weight: 500; margin-top: 3px; }
+  .mallq-root .cta-arrow { color: var(--sauce-orange); font-size: 20px; font-weight: 800; flex-shrink: 0; }
 
   @media (max-width: 600px) {
-    .card-grid { grid-template-columns: 1fr; }
+    .mallq-root .card-grid { grid-template-columns: 1fr; }
   }
 </style>
-</head>
-<body>
-<div class="wrapper">
+
+<div class="mallq-root">
 
   <div class="guide-title">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--sauce-orange)"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"></path></svg>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--sauce-orange)" aria-hidden="true"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"></path></svg>
     자사몰 연동 퀵 가이드
   </div>
-  <p class="guide-desc">자사몰에 소스라이브를 연동하기 위해 필요한 작업의 전체 범위와 예상 기간을 안내합니다.<br><b>필수</b> 항목 2가지를 완료하면 자사몰에서 라이브를 노출할 수 있고, <b>선택</b> 항목은 운영 목적에 따라 추가합니다.</p>
+  <p class="guide-desc">자사몰에 소스라이브를 연동하기 위해 필요한 작업의 전체 범위와 예상 기간을 안내합니다.<br><b>필수</b> 항목을 완료하면 자사몰에서 라이브를 노출하고 정상적으로 운영할 수 있고, <b>선택</b> 항목은 운영 목적에 따라 추가합니다.<br>※ 연동 소요 시간은 고객사 상황(기존 시스템 구조, 개발 리소스 등)에 따라 달라질 수 있습니다.</p>
 
   <div class="info-banner">
-    📘 카페24, 고도몰, 아임웹, 메이크샵, 샵바이를 이용 중이라면 별도 개발 없이 <a href="https://docs.sauce.im/docs/cafe24-intro" target="_blank">웹빌더 간편 연동</a>을 이용할 수 있습니다.
+
+    📘 카페24, 고도몰, 아임웹, 메이크샵, 샵바이를 이용 중이라면 별도 개발 없이 <a href="https://docs.sauce.im/docs/cafe24-intro" target="_blank" rel="noopener">웹빌더 간편 연동</a>을 이용할 수 있습니다.
   </div>
 
   <!-- ───── 1. 플레이어 설치 (필수) ───── -->
@@ -283,24 +319,24 @@ next:
     <span class="section-title">플레이어 설치</span>
     <span class="status-badge required">필수</span>
   </div>
-  <p class="section-desc">자사몰 환경에 맞는 설치 방식을 하나 선택합니다. 방식별 상세 비교는 <a href="https://docs.sauce.im/docs/saucelive-player-web" target="_blank">WEB 개발 가이드</a>에서 확인할 수 있습니다.</p>
+  <p class="section-desc">자사몰 환경에 맞는 설치 방식을 하나 선택합니다. 방식별 상세 비교는 <a href="https://docs.sauce.im/docs/saucelive-player-web" target="_blank" rel="noopener">WEB 개발 가이드</a>에서 확인할 수 있습니다.</p>
 
   <div class="card-grid">
-    <a href="https://docs.sauce.im/docs/saucelive-player-web-url" target="_blank" class="guide-card">
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-url" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">라이브 URL 연동</span></div>
       <span class="card-desc">라이브마다 자동 생성되는 URL을 자사몰 버튼·배너에 연결합니다. 빠른 적용이 필요하거나 스크립트 삽입이 어려운 환경에 적합합니다.</span>
       <span class="card-note">💡 로그인·회원 연동 방식을 먼저 확인하세요.</span>
       <div class="card-meta">
-        <span class="effort-badge">⏱ 1일</span>
+        <span class="effort-badge">⏱ 0.5일</span>
         <span class="link-arrow">가이드 →</span>
       </div>
     </a>
-    <a href="https://docs.sauce.im/docs/saucelive-player-web-library" target="_blank" class="guide-card">
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-library" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">라이브러리 연동</span><span class="rec-badge">권장</span></div>
       <span class="card-desc">JavaScript 라이브러리를 페이지에 삽입해 플레이어를 구성합니다. 회원 인증·플로팅 등 부가 기능을 함께 사용할 수 있어 가장 많이 사용하는 방식입니다.</span>
       <span class="card-note">💡 로그인·회원 연동 방식을 먼저 확인하세요.</span>
       <div class="card-meta">
-        <span class="effort-badge">⏱ 3일</span>
+        <span class="effort-badge">⏱ 1일</span>
         <span class="link-arrow">가이드 →</span>
       </div>
     </a>
@@ -309,9 +345,8 @@ next:
       <span class="card-desc">모바일 앱의 WebView 환경에서 라이브 페이지를 로드해 네이티브 앱 경험을 제공합니다.</span>
       <span class="card-note">💡 앱 플랫폼별 권한·정책 확인이 필요합니다.</span>
       <div class="tag-container">
-        <!-- ⟦확인⟧ 앱 가이드 신규 URL 확정 시 교체 -->
-        <a href="https://docs.sauce.im/docs/saucelive-app-aos-guide" target="_blank" class="sauce-tag">AOS 웹뷰 가이드</a>
-        <a href="https://docs.sauce.im/docs/saucelive-app-ios-guide" target="_blank" class="sauce-tag">iOS 웹뷰 가이드</a>
+        <a href="https://docs.sauce.im/docs/android-webview-saucelive" target="_blank" rel="noopener" class="sauce-tag">AOS 웹뷰 가이드</a>
+        <a href="https://docs.sauce.im/docs/ios-webview-saucelive" target="_blank" rel="noopener" class="sauce-tag">iOS 웹뷰 가이드</a>
       </div>
       <div class="card-meta">
         <span class="effort-badge">⏱ iOS·AOS 각 3~5일</span>
@@ -319,7 +354,7 @@ next:
     </div>
   </div>
 
-  <div class="section-note">⚠️ iframe으로 플레이어를 삽입하는 경우, <a href="https://docs.sauce.im/docs/saucelive-player-web-advanced-iframe" target="_blank">iframe 연동 시 주의 사항</a>을 반드시 확인하세요.</div>
+  <div class="section-note">⚠️ iframe으로 플레이어를 삽입하는 경우, <a href="https://docs.sauce.im/docs/saucelive-player-web-advanced-iframe" target="_blank" rel="noopener">iframe 연동 시 주의 사항</a>을 반드시 확인하세요.</div>
 
   <!-- ───── 2. 로그인·회원 연동 (필수) ───── -->
   <div class="section-container">
@@ -330,27 +365,27 @@ next:
   <p class="section-desc">소스라이브 플레이어에 자사몰 회원의 로그인 상태를 연동합니다. 시청자의 채팅·쿠폰 참여를 위해 필요합니다.</p>
 
   <div class="card-grid">
-    <a href="https://docs.sauce.im/docs/saucelive-player-web-library-authentication" target="_blank" class="guide-card">
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-library-authentication" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">게스트 접속 (비회원)</span></div>
       <span class="card-desc">로그인 없이 누구나 라이브 참여를 허용하며, 필요 시 게스트 정보 입력 필드를 선택할 수 있습니다.</span>
       <div class="card-meta">
-        <span class="effort-badge">⏱ 1일</span>
+        <span class="effort-badge">⏱ 0.5일</span>
         <span class="link-arrow">가이드 →</span>
       </div>
     </a>
-    <a href="https://docs.sauce.im/docs/saucelive-player-web-library-authentication" target="_blank" class="guide-card">
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-library-authentication" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">간편 인증</span></div>
       <span class="card-desc">사용자 닉네임, ID 등을 코드에 추가해 빠르고 간편하게 회원 정보를 연동합니다.</span>
       <span class="card-note">💡 로그인 이후 리다이렉트 처리는 고객사 대응이 필요합니다.</span>
       <div class="card-meta">
-        <span class="effort-badge">⏱ 1일</span>
+        <span class="effort-badge">⏱ 0.5일</span>
         <span class="link-arrow">가이드 →</span>
       </div>
     </a>
-    <a href="https://docs.sauce.im/reference/jwt-token-%EC%83%9D%EC%84%B1" target="_blank" class="guide-card">
+    <a href="https://docs.sauce.im/reference/jwt-token-%EC%83%9D%EC%84%B1" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">JWT 인증</span><span class="rec-badge">권장</span></div>
       <span class="card-desc">토큰 기반으로 회원 로그인 상태를 안전하게 검증해 연동합니다. 보안 강화와 회원 정보의 부정 사용 방지에 적합합니다.</span>
-      <span class="card-note">💡 고객사 백엔드 개발이 필요합니다. (개발 상황에 따라 단축 가능)</span>
+      <span class="card-note">💡 고객사 백엔드 개발이 필요합니다. (PEM 키 발급 선행 필요, 개발 상황에 따라 단축 가능)</span>
       <div class="card-meta">
         <span class="effort-badge">⏱ 5~7일</span>
         <span class="link-arrow">가이드 →</span>
@@ -358,26 +393,46 @@ next:
     </a>
   </div>
 
-  <div class="section-note note-info">💡 비로그인 사용자가 로그인 필요 기능에 접근할 때의 동작은 <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-login" target="_blank">로그인 필요 기능 접근 제어</a>에서 정의합니다.</div>
+  <div class="section-note note-info">💡 비로그인 사용자가 로그인 필요 기능에 접근할 때의 동작은 아래 <b>브릿지 이벤트 — 필수</b> 섹션의 "로그인 제어"에서 구현합니다.</div>
 
-  <!-- ───── 3. 인터랙션 기능 (선택) ───── -->
+  <!-- ───── 3. 인터랙션 기능 ───── -->
   <div class="section-container">
     <span class="section-num">3</span>
     <span class="section-title">인터랙션 기능</span>
-    <span class="status-badge optional">선택</span>
   </div>
-  <p class="section-desc">시청자 참여를 유도하는 기능을 선택해 구현합니다. 플레이어를 라이브러리·iframe·앱 WebView로 임베드한 경우, 상품·쿠폰·리워드 클릭 등 플레이어 내부 동작을 자사몰 페이지와 연결하기 위해 <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge" target="_blank">브릿지</a> 구현이 필요합니다.<br>구매인증, 메시지, 퀴즈, 투표 등 기본 인게이지먼트 킷은 별도 연동 없이 사용할 수 있습니다.</p>
+  <p class="section-desc">플레이어를 라이브러리·iframe·앱 WebView로 임베드한 경우, 상품·쿠폰·리워드 클릭 등 플레이어 내부 동작을 자사몰 페이지와 연결하기 위해 <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge" target="_blank" rel="noopener">브릿지</a> 구현이 필요합니다. 이 중 <b>로그인 제어</b>와 <b>상품 클릭 제어</b>는 대부분의 쇼핑몰에 필수입니다.<br>구매인증, 메시지, 퀴즈, 투표 등 기본 인게이지먼트 킷은 별도 연동 없이 사용할 수 있습니다.</p>
 
+  <div class="subgroup-label">🌉 브릿지 이벤트 — 대부분의 쇼핑몰에 필요 <span class="status-badge required">필수</span></div>
+  <div class="card-grid">
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-login" target="_blank" rel="noopener" class="guide-card">
+      <div class="card-title-row"><span class="card-title">로그인 제어</span></div>
+      <span class="card-desc">비로그인 사용자가 채팅·쿠폰 등 로그인 필요 기능에 접근할 때 전송되는 이벤트를 받아 자사몰 로그인 흐름으로 연결합니다.</span>
+      <span class="card-note">💡 로그인 완료 후 returnUrl로 복귀시켜야 시청이 끊기지 않습니다.</span>
+      <div class="card-meta">
+        <span class="effort-badge">⏱ 0.5일</span>
+        <span class="link-arrow">가이드 →</span>
+      </div>
+    </a>
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-product-click" target="_blank" rel="noopener" class="guide-card">
+      <div class="card-title-row"><span class="card-title">상품 클릭 제어</span></div>
+      <span class="card-desc">플레이어 내 상품 클릭 시 전송되는 이벤트를 받아 현재 창 이동, 새 창 열기, 상품코드 기반 라우팅 등 자사몰에 맞는 동작을 구현합니다.</span>
+      <div class="card-meta">
+        <span class="effort-badge">⏱ 0.5일</span>
+        <span class="link-arrow">가이드 →</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="subgroup-label">🎯 선택 기능</div>
   <div class="card-grid">
     <div class="guide-card">
       <div class="card-title-row"><span class="card-title">PIP (플로팅 화면)</span></div>
       <span class="card-desc">페이지 이탈 시에도 작은 창에서 시청을 지속하거나, 영역 접속 시 자동 재생을 구현합니다.</span>
       <span class="card-note">💡 iframe 삽입 시 확대 버튼 링크 이동은 별도 작업이 필요합니다. WEB/APP 샘플 코드를 제공합니다.</span>
       <div class="tag-container">
-        <a href="https://docs.sauce.im/docs/saucelive-player-web-library-floating" target="_blank" class="sauce-tag">웹 플로팅 가이드</a>
-        <!-- ⟦확인⟧ 앱 가이드 신규 URL 확정 시 교체 -->
-        <a href="https://docs.sauce.im/docs/saucelive-app-aos-guide" target="_blank" class="sauce-tag">AOS PIP</a>
-        <a href="https://docs.sauce.im/docs/saucelive-app-ios-guide" target="_blank" class="sauce-tag">iOS PIP</a>
+        <a href="https://docs.sauce.im/docs/saucelive-player-web-library-floating" target="_blank" rel="noopener" class="sauce-tag">웹 플로팅 가이드</a>
+        <a href="https://docs.sauce.im/docs/android-webview-saucelive" target="_blank" rel="noopener" class="sauce-tag">AOS PIP</a>
+        <a href="https://docs.sauce.im/docs/ios-webview-saucelive" target="_blank" rel="noopener" class="sauce-tag">iOS PIP</a>
       </div>
       <div class="card-meta">
         <span class="effort-badge">⏱ 웹 1~2일 · 앱 각 3~5일</span>
@@ -391,10 +446,10 @@ next:
         <span class="effort-badge">⏱ 2일</span>
       </div>
     </div>
-    <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-coupon" target="_blank" class="guide-card">
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-coupon" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">쿠폰 시스템 연동</span></div>
       <span class="card-desc">라이브 혜택을 노출하고, 클릭 시 쿠폰 번호 연결 또는 링크 이동을 지원합니다.</span>
-      <span class="card-note">💡 고객사 쿠폰 API 연동 선택 시 별도 테스트가 필요합니다.</span>
+      <span class="card-note">💡 링크 이동형은 30분이면 충분하지만, 고객사 쿠폰 API 연동(다운로드/커스텀 타입) 선택 시 별도 개발·테스트가 필요합니다.</span>
       <div class="card-meta">
         <span class="effort-badge">⏱ 1~5일</span>
         <span class="link-arrow">가이드 →</span>
@@ -405,13 +460,22 @@ next:
       <span class="card-desc">시청 시간과 몰입도를 높이는 보상 시스템을 자사 쿠폰·포인트와 연동합니다.</span>
       <span class="card-note">💡 플레이어 설치 방식에 따라 브릿지 연동 작업이 필요합니다.</span>
       <div class="tag-container">
-        <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-payload" target="_blank" class="sauce-tag">Payload 정의</a>
-        <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-reward" target="_blank" class="sauce-tag">리워드 브릿지 가이드</a>
+        <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-reward" target="_blank" rel="noopener" class="sauce-tag">가이드 보기</a>
+        <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-payload" target="_blank" rel="noopener" class="sauce-tag">Payload 정의</a>
       </div>
       <div class="card-meta">
         <span class="effort-badge">⏱ 1일</span>
       </div>
     </div>
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-notification" target="_blank" rel="noopener" class="guide-card">
+      <div class="card-title-row"><span class="card-title">라이브 알림 버튼 연동</span></div>
+      <span class="card-desc">라이브 시작 전 예고 플레이어에 알림 신청 버튼을 노출하고, 신청/해제 이벤트를 받아 알림을 발송합니다.</span>
+      <span class="card-note">⚠️ 고객사가 자체 푸시/알림 구독 인프라를 이미 보유하고 있어야 합니다. 없는 경우 별도 개발 프로젝트 규모입니다.</span>
+      <div class="card-meta">
+        <span class="effort-badge">⏱ 별도 협의</span>
+        <span class="link-arrow">가이드 →</span>
+      </div>
+    </a>
   </div>
 
   <!-- ───── 4. 전시·운영 (선택) ───── -->
@@ -424,19 +488,19 @@ next:
 
   <div class="subgroup-label">🖥 전시 — 라이브·VOD 콘텐츠를 자사몰에 노출</div>
   <div class="card-grid">
-    <a href="https://docs.sauce.im/docs/showroom-library-manual" target="_blank" class="guide-card">
+    <a href="https://docs.sauce.im/docs/showroom-library-manual" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">쇼룸</span></div>
-      <span class="card-desc">기본 템플릿과 라이브러리로 간단한 코드 삽입만으로 전시 페이지를 구현합니다. 전체 페이지 또는 모듈 단위로 삽입할 수 있습니다.</span>
-      <span class="card-note">💡 플레이어를 Library·iframe으로 삽입한 경우 브릿지 설정이 필수이며, 플레이어와 동일한 로그인 연동 방식이 필요합니다.</span>
+      <span class="card-desc">기본 템플릿과 라이브러리로 간단한 코드 삽입만으로 전시 페이지를 구현합니다. 전체 페이지 또는 모듈(배너·큐레이션 등) 단위로 삽입할 수 있습니다.</span>
+      <span class="card-note">💡 플레이어를 Library·iframe으로 삽입한 경우 브릿지 설정이 필수이며, 플레이어와 동일한 로그인 연동 방식이 필요합니다. 전체 페이지만 쓰면 더 짧게 걸릴 수 있습니다.</span>
       <div class="card-meta">
         <span class="effort-badge">⏱ 2일</span>
         <span class="link-arrow">가이드 →</span>
       </div>
     </a>
-    <a href="https://docs.sauce.im/docs/showroom-bridge-guide" target="_blank" class="guide-card">
+    <a href="https://docs.sauce.im/docs/showroom-bridge-guide" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">쇼룸 확장 (브릿지)</span></div>
       <span class="card-desc">플레이어 이동, 배너, 상품, 라이브 알림 등 특정 이벤트 동작을 직접 구현해 기능을 확장합니다.</span>
-      <span class="card-note">💡 사용하는 쇼룸 기능에 맞는 브릿지 체크와 웹/앱별 처리가 필요합니다.</span>
+      <span class="card-note">💡 배너·상품·플레이어 이동 등 기본 이벤트는 반나절이면 충분하지만, 알림 받기/해제까지 포함하면 고객사 알림 API 유무에 따라 늘어날 수 있습니다.</span>
       <div class="card-meta">
         <span class="effort-badge">⏱ 1일</span>
         <span class="link-arrow">가이드 →</span>
@@ -445,11 +509,11 @@ next:
     <div class="guide-card">
       <div class="card-title-row"><span class="card-title">커스텀 전시 (API)</span></div>
       <span class="card-desc">라이브 정보 API로 라이브 전·중·후 정보를 받아 고객사 UI/UX에 특화된 자체 전시 지면을 제작합니다.</span>
-      <span class="card-note">💡 자체 기획·QA 등 플랫폼별 처리에 따라 기간이 늘어날 수 있습니다.</span>
+      <span class="card-note">💡 자체 기획·QA 등 플랫폼별 처리에 따라 기간이 늘어날 수 있습니다. (미검증 — 확인 필요)</span>
       <div class="tag-container">
-        <a href="https://docs.sauce.im/reference/%EC%B5%9C%EC%8B%A0-%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EB%B0%8F-vod-%EC%A1%B0%ED%9A%8C" target="_blank" class="sauce-tag">최신 라이브 조회</a>
-        <a href="https://docs.sauce.im/reference/%EC%98%88%EC%A0%95%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%A1%B0%ED%9A%8C" target="_blank" class="sauce-tag">예정 라이브 조회</a>
-        <a href="https://docs.sauce.im/reference/%ED%8A%B9%EC%A0%95%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%A1%B0%ED%9A%8C" target="_blank" class="sauce-tag">특정 라이브 조회</a>
+        <a href="https://docs.sauce.im/reference/%EC%B5%9C%EC%8B%A0-%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EB%B0%8F-vod-%EC%A1%B0%ED%9A%8C" target="_blank" rel="noopener" class="sauce-tag">최신 라이브 조회</a>
+        <a href="https://docs.sauce.im/reference/%EC%98%88%EC%A0%95%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%A1%B0%ED%9A%8C" target="_blank" rel="noopener" class="sauce-tag">예정 라이브 조회</a>
+        <a href="https://docs.sauce.im/reference/%ED%8A%B9%EC%A0%95%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%A1%B0%ED%9A%8C" target="_blank" rel="noopener" class="sauce-tag">특정 라이브 조회</a>
       </div>
       <div class="card-meta">
         <span class="effort-badge">⏱ 5일 이상</span>
@@ -462,17 +526,17 @@ next:
     <div class="guide-card">
       <div class="card-title-row"><span class="card-title">상품 정보 연동 (API)</span></div>
       <span class="card-desc">상품 API로 고객사 시스템과 상품 정보를 실시간 동기화해 운영 효율을 높입니다.</span>
-      <span class="card-note">💡 상품 페이지 크롤링을 통한 등록도 가능합니다. (별도 문의) 카페24·고도몰 등 일부 웹빌더는 즉시 사용 가능합니다.</span>
+      <span class="card-note">💡 상품 페이지 크롤링을 통한 등록도 가능합니다. (별도 문의) 카페24·고도몰 등 일부 웹빌더는 즉시 사용 가능합니다. (미검증 — 확인 필요)</span>
       <div class="tag-container">
-        <a href="https://docs.sauce.im/reference/%EC%83%81%ED%92%88-%EC%9D%BC%EA%B4%84-%EB%93%B1%EB%A1%9D" target="_blank" class="sauce-tag">일괄 등록</a>
-        <a href="https://docs.sauce.im/reference/%EC%83%81%ED%92%88-%EC%9D%BC%EA%B4%84-%EC%88%98%EC%A0%95" target="_blank" class="sauce-tag">일괄 수정</a>
-        <a href="https://docs.sauce.im/reference/%EC%83%81%ED%92%88-%EC%9D%BC%EA%B4%84-%EC%82%AD%EC%A0%9C" target="_blank" class="sauce-tag">일괄 삭제</a>
+        <a href="https://docs.sauce.im/reference/%EC%83%81%ED%92%88-%EC%9D%BC%EA%B4%84-%EB%93%B1%EB%A1%9D" target="_blank" rel="noopener" class="sauce-tag">일괄 등록</a>
+        <a href="https://docs.sauce.im/reference/%EC%83%81%ED%92%88-%EC%9D%BC%EA%B4%84-%EC%88%98%EC%A0%95" target="_blank" rel="noopener" class="sauce-tag">일괄 수정</a>
+        <a href="https://docs.sauce.im/reference/%EC%83%81%ED%92%88-%EC%9D%BC%EA%B4%84-%EC%82%AD%EC%A0%9C" target="_blank" rel="noopener" class="sauce-tag">일괄 삭제</a>
       </div>
       <div class="card-meta">
         <span class="effort-badge">⏱ 2~3일</span>
       </div>
     </div>
-    <a href="https://docs.sauce.im/reference/%EA%B2%B0%EC%A0%9C%ED%8A%B8%EB%9E%98%ED%82%B9%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0" target="_blank" class="guide-card">
+    <a href="https://docs.sauce.im/reference/%EA%B2%B0%EC%A0%9C%ED%8A%B8%EB%9E%98%ED%82%B9%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">결제 트래킹 연동</span></div>
       <span class="card-desc">라이브 매출 트래킹을 위해 QueryString 기반의 결제 데이터를 연동합니다.</span>
       <div class="card-meta">
@@ -486,12 +550,12 @@ next:
   <div class="help-section">
     <div class="help-title">🛠 연동 중 문제가 발생했다면</div>
     <div class="help-links">
-      <a href="https://docs.sauce.im/docs/saucelive-player-web-advanced-errors" target="_blank" class="help-link">에러 가이드 →</a>
-      <a href="https://docs.sauce.im/docs/saucelive-player-web-advanced-release-notes" target="_blank" class="help-link">업데이트 히스토리 →</a>
+      <a href="https://docs.sauce.im/docs/saucelive-player-web-advanced-errors" target="_blank" rel="noopener" class="help-link">에러 가이드 →</a>
+      <a href="https://docs.sauce.im/docs/saucelive-player-web-advanced-release-notes" target="_blank" rel="noopener" class="help-link">업데이트 히스토리 →</a>
     </div>
   </div>
 
-  <a href="https://docs.sauce.im/docs/saucelive-player-web" target="_blank" class="cta-banner">
+  <a href="https://docs.sauce.im/docs/saucelive-player-web" target="_blank" rel="noopener" class="cta-banner">
     <div>
       <div class="cta-text">연동 방식을 선택했다면, WEB 개발 가이드에서 시작하세요</div>
       <div class="cta-sub">설치 → 인증 → 브릿지 → 플로팅 순서로 전체 구현 과정을 안내합니다.</div>
@@ -500,8 +564,6 @@ next:
   </a>
 
 </div>
-</body>
-</html>
 `}</HTMLBlock>
 
 <br />

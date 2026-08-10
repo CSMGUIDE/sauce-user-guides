@@ -13,5 +13,3 @@ metadata:
 - [계정 이해하기](https://docs.sauce.im/docs/account-overview)
 - [계정 발급과 로그인](https://docs.sauce.im/docs/account-setup)
 - [엑셀 다운로드 비밀번호 설정](https://docs.sauce.im/docs/excel-password)
-
-<br />

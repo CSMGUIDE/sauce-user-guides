@@ -97,9 +97,9 @@ https://stage.sdk.saucelink.im/web/latest/saucelink.js
 
 소스링크 Web SDK를 통해 상품 상세 조회, 장바구니 담기 클릭, 회원가입 완료와 같은 주요 데이터 수집을 할 수 있습니다.
 
-<Callout icon="📘" theme="info">
-  현재 해당 데이터는 수집할 수 있으나, **소스어드민 > 분석** 메뉴에서 항목 표기는 추후 지원될 예정입니다.
-</Callout>
+> 📘
+>
+> 현재 해당 데이터는 수집할 수 있으나, **소스어드민 > 분석** 메뉴에서 항목 표기는 추후 지원될 예정입니다.
 
 ## 이벤트 전송 방법
 
@@ -113,8 +113,8 @@ https://stage.sdk.saucelink.im/web/latest/saucelink.js
 saucelink.sendEvent(eventName, eventProperties);
 ```
 
-* `eventName`: 추적할 이벤트의 이름입니다. (필수)
-* `eventProperties`: 이벤트와 함께 전송할 추가 데이터입니다. (선택)
+- `eventName`: 추적할 이벤트의 이름입니다. (필수)
+- `eventProperties`: 이벤트와 함께 전송할 추가 데이터입니다. (선택)
 
 ## 표준 이벤트
 
@@ -145,10 +145,174 @@ saucelink.sendEvent('PRODUCT_DETAIL', {
 
 사용자가 상품 구매를 완료했을 때 발생하는 이벤트입니다.
 
-| **옵션**        | **필수여부** | **타입**   | **설명**                              |
-| :------------ | :------- | :------- | :---------------------------------- |
-| `order_id`    | 필수       | `String` | 실제 상품 페이지 결제 완료 시 결제 ID 를 추가해야 합니다. |
-| `productInfo` | 필수       | `Array`  | 실제 상품 페이지에서 결제 완료된 상품 정보를 추가해야 합니다. |
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        **옵션**
+      </th>
+
+      <th>
+        **필수여부**
+      </th>
+
+      <th>
+        **타입**
+      </th>
+
+      <th>
+        **설명**
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        `order_id`
+      </td>
+
+      <td>
+        필수
+      </td>
+
+      <td>
+        `String`
+      </td>
+
+      <td>
+        실제 상품 페이지 결제 완료 시 결제 ID 를 추가해야 합니다.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `productInfo`
+      </td>
+
+      <td>
+        필수
+      </td>
+
+      <td>
+        `Array`
+      </td>
+
+      <td>
+        실제 상품 페이지에서 결제 완료된 상품 정보를 추가해야 합니다.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `productInfo[].product_id`
+      </td>
+
+      <td>
+        필수
+      </td>
+
+      <td>
+        `String`
+      </td>
+
+      <td>
+        상품ID로 어드민에서 등록한 제휴상품의 상품코드와 매칭이 필수입니다.&#x20;
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `productInfo[].product_name`
+      </td>
+
+      <td>
+        필수
+      </td>
+
+      <td>
+        `String`
+      </td>
+
+      <td>
+        상품 이름입니다.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `productInfo[].price`
+      </td>
+
+      <td>
+        필수
+      </td>
+
+      <td>
+        `Number`
+      </td>
+
+      <td>
+        할인전 상품 가격입니다.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `productInfo[].discount_price`
+      </td>
+
+      <td>
+        필수
+      </td>
+
+      <td>
+        `Number`
+      </td>
+
+      <td>
+        실제 결제,결제취소된 상품 할인 가격입니다.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `productInfo[].quantity`
+      </td>
+
+      <td>
+        필수
+      </td>
+
+      <td>
+        `Number`
+      </td>
+
+      <td>
+        실제 결제,결제 취소된 상품의 수량입니다.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `productInfo[].purchase_confirmed_at`
+      </td>
+
+      <td>
+        선택
+      </td>
+
+      <td>
+        `String`
+      </td>
+
+      <td>
+        구매 확정 일시입니다.<br />값을 전달할 경우 UTC
+        기준 ISO 8601 형식(예: `2026-06-12T15:00:00Z`)으로 반드시 작성해야 하며, 미입력 시 전송되지 않습니다.
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 ```javascript
 saucelink.sendEvent('ORDER_COMPLETE', {
@@ -160,6 +324,7 @@ saucelink.sendEvent('ORDER_COMPLETE', {
       price: 30000,
       discount_price: 25000,
       quantity: 2,
+      purchase_confirmed_at: '2026-06-12T15:00:00Z',
     },
     {
       product_id: 'P0002',
@@ -167,6 +332,7 @@ saucelink.sendEvent('ORDER_COMPLETE', {
       price: 5000,
       discount_price: 5000,
       quantity: 10,
+      purchase_confirmed_at: '2026-06-12T15:00:00Z',
     },
   ],
 });
@@ -229,6 +395,8 @@ saucelink.sendEvent('SIGN_UP', {
 
 <br />
 
-<Callout icon="📘" theme="info">
-  정산의 경우, [소스링크 정산 가이드](https://docs.sauce.im/docs/sauce-link-billing-guide) 를 참고해 진행합니다.
-</Callout>
+> 📘
+>
+> 정산의 경우, [소스링크 정산 가이드](https://docs.sauce.im/docs/sauce-link-billing-guide) 를 참고해 진행합니다.
+
+<br />

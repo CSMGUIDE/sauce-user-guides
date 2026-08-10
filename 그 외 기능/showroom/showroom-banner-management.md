@@ -48,9 +48,11 @@ next:
 
 **STEP 3.** **등록**을 클릭하면 배너 그룹이 생성됩니다.
 
-> 📘
->
-> 배너 그룹은 최대 20개까지 추가할 수 있습니다.
+<Callout icon="📘" theme="info">
+  ###
+
+  배너 그룹은 최대 20개까지 추가할 수 있습니다.
+</Callout>
 
 
 <Image src="https://files.readme.io/b7ca0f1cd4747d0eb1c746d7ad57c1ecb00d4fcdf2c70394cc91b5a1826219d1-___1.png" align="center" />
@@ -74,7 +76,10 @@ next:
 <Image src="https://files.readme.io/398ab104e81f97742270ce569c04f9dbaaee8d170cc075f46246491e3aa011cc-_.png" align="center" />
 
 
-**STEP 3.** **배너명**을 입력합니다. 2개 이상의 라이브 배너가 노출될 경우, 이 때 입력한 배너명이 하단 인디케이터에 함께 표기됩니다.
+**STEP 3.** **배너명**을 입력합니다.&#x20;
+
+- 공백 포함 최대 10자까지 입력할 수 있으며, 줄바꿈(Enter)을 사용해 최대 2줄로 구성할 수 있습니다.
+- 2개 이상의 라이브 배너가 노출될 경우, 입력한 배너명이 하단 인디케이터에 함께 표기됩니다.
 
 **STEP 4.** **라이브 정보** 항목에서 **예정된 라이브** 또는 **VOD** 선택 후 **추가**를 클릭하면 콘텐츠 목록을 확인할 수 있습니다.
 
@@ -84,10 +89,12 @@ next:
 
 <br />
 
-> 📘 선택 가능한 콘텐츠 조건
->
-> - 라이브 콘텐츠 : 승인 완료된 본방송인 경우에만 선택할 수 있습니다.
-> - VOD 콘텐츠 : 테스트 VOD, 5분 미만 VOD의 경우 선택할 수 없습니다.
+<Callout icon="📘" theme="info">
+  ### 선택 가능한 콘텐츠 조건
+
+  - 라이브 콘텐츠 : 승인 완료된 본방송인 경우에만 선택할 수 있습니다.
+  - VOD 콘텐츠 : 테스트 VOD, 5분 미만 VOD의 경우 선택할 수 없습니다.
+</Callout>
 
 <br />
 
@@ -98,9 +105,11 @@ next:
 
 **STEP 6.** **추가 설정**을 **사용함**으로 선택하면 라이브 설명, 버튼, 상품 등 추가 요소를 함께 노출할 수 있습니다.
 
-> 📘
->
-> **사용안함** 선택 시 **STEP 7. 공개 상태** 항목으로 이동합니다.
+<Callout icon="📘" theme="info">
+  ###
+
+  **사용안함** 선택 시 **STEP 7. 공개 상태** 항목으로 이동합니다.
+</Callout>
 
 
 <Image src="https://files.readme.io/882a6c9abd806935453884527e8b24cd8bbb47e4706f43fe485a92c981df382c-__.png" align="center" />
@@ -129,6 +138,12 @@ next:
 ## 구성 요소
 
 라이브 배너는 다음과 같은 요소로 구성됩니다.
+
+<Callout icon="🍀" theme="success">
+  ### 수정님, 아래 영상 콘트롤러를 넣을 수 있을까요 ? 영상 콘트롤러는 라이브 종료 후에만 나타나나요?!
+
+
+</Callout>
 
 
 <Image src="https://files.readme.io/1dc6826e8346a80bc74e3328e724530b5eb5be695f89d5c3aa315fc135f3d421-Frame_1171276233.png" align="center" />
@@ -264,9 +279,11 @@ next:
       <td>
         라이브 시작 알림 받기 기능을 사용 시 자동 노출됩니다.
 
-        > 📘
-        >
-        > 쇼룸에서의 알림 받기 구현은 [쇼룸 Web 개발 가이드 - 라이브 알림 기능 사용법](https://docs.sauce.im/docs/showroom-notification-guide) 에서 확인할 수 있습니다.
+        <Callout icon="📘" theme="info">
+          ###
+
+          쇼룸에서의 알림 받기 구현은 [쇼룸 Web 개발 가이드 - 라이브 알림 기능 사용법](https://docs.sauce.im/docs/showroom-notification-guide) 에서 확인할 수 있습니다.
+        </Callout>
       </td>
     </tr>
 
@@ -381,12 +398,32 @@ next:
         여러 라이브 배너가 있는 경우, 배너가 자동 전환 되는 것을 멈추거나 다시 재생되게 합니다.
       </td>
     </tr>
+
+    <tr>
+      <td>
+        13
+      </td>
+
+      <td>
+        영상 재생 컨트롤러
+      </td>
+
+      <td>
+        `자동`
+      </td>
+
+      <td>
+        라이브 종료 후에 다시보기 영상이 자동 재생되는 동안 일시 정지하거나 다시 재생할 수 있습니다.
+      </td>
+    </tr>
   </tbody>
 </Table>
 
-> 📘
->
-> **라이브 이벤트 뱃지**와 **라이브 상태 뱃지**, **알림 받기** 버튼 색상은 [쇼룸 > 테마설정 > 공통 스타일 > 라이브 뱃지, 알림, 이벤트 색상 설정](https://docs.sauce.im/docs/getting-started?isFramePreview=true#%ED%85%8C%EB%A7%88-%EC%84%A4%EC%A0%95)과 동일한 색으로 노출됩니다.
+<Callout icon="📘" theme="info">
+  ###
+
+  **라이브 이벤트 뱃지**와 **라이브 상태 뱃지**, **알림 받기** 버튼 색상은 [쇼룸 > 테마설정 > 공통 스타일 > 라이브 뱃지, 알림, 이벤트 색상 설정](https://docs.sauce.im/docs/getting-started?isFramePreview=true#%ED%85%8C%EB%A7%88-%EC%84%A4%EC%A0%95)과 동일한 색으로 노출됩니다.
+</Callout>
 
 <br />
 
@@ -410,9 +447,11 @@ next:
 
 **STEP 3.** **등록**을 클릭하면 배너 그룹이 생성됩니다.
 
-> 📘
->
-> 배너 그룹은 최대 20개까지 추가할 수 있습니다.
+<Callout icon="📘" theme="info">
+  ###
+
+  배너 그룹은 최대 20개까지 추가할 수 있습니다.
+</Callout>
 
 
 <Image src="https://files.readme.io/b7ca0f1cd4747d0eb1c746d7ad57c1ecb00d4fcdf2c70394cc91b5a1826219d1-___1.png" align="center" />
@@ -439,10 +478,12 @@ next:
 - **공개 상태** : **공개** 또는 **비공개**로 설정해 배너를 노출할 일정을 설정합니다.
 - **링크** : **사용함** 또는 **사용안함**을 선택합니다. 사용한다면 배너 클릭 시, 이동 URL과 방법을 선택합니다.
   - **Web URL** : 배너 클릭 시 입력 링크로 이동할 수 있으며 **현재창 이동** 또는 **새창 이동** 중 선택합니다.
-    > 📘
-    >
-    > - 링크는 http\:// 포함 형태로 입력합니다.
-    >   - 쇼룸에서는 앱 스킴 기능이 지원되지 않습니다.
+    <Callout icon="📘" theme="info">
+      ###
+
+      - 링크는 http\:// 포함 형태로 입력합니다.
+        - 쇼룸에서는 앱 스킴 기능이 지원되지 않습니다.
+    </Callout>
 
 <br />
 
@@ -477,9 +518,11 @@ next:
 
 - 설정한 기간이 되면, 배너가 쇼룸에 노출됩니다.
 
-> 📘
->
-> 각 배너마다 공개 기간을 다르게 설정하려면, [배너 상세 페이지](https://docs.sauce.im/v2.0_260415release/docs/showroom-vod?isFramePreview=true#%EB%B0%B0%EB%84%88-%EB%AA%A9%EB%A1%9D%EA%B3%BC-%EC%83%81%EC%84%B8)에서 하위 개별 콘텐츠의 공개 기간을 지정합니다.
+<Callout icon="📘" theme="info">
+  ###
+
+  각 배너마다 공개 기간을 다르게 설정하려면, [배너 상세 페이지](https://docs.sauce.im/v2.0_260415release/docs/showroom-vod?isFramePreview=true#%EB%B0%B0%EB%84%88-%EB%AA%A9%EB%A1%9D%EA%B3%BC-%EC%83%81%EC%84%B8)에서 하위 개별 콘텐츠의 공개 기간을 지정합니다.
+</Callout>
 
 ## 배너 그룹 삭제
 
@@ -487,7 +530,9 @@ next:
 
 **STEP 2.** **선택 삭제** 버튼을 클릭합니다.
 
-> 📘 배너 그룹의 [쇼룸 공개 상태](https://docs.sauce.im/docs/showroom-management#%EC%BD%98%ED%85%90%EC%B8%A0-%EA%B3%B5%EA%B0%9C-%EC%83%81%ED%83%9C-%EC%84%A4%EC%A0%95) 가 **대기** , **비공개** 또는 **미연결** 상태일 경우에만 삭제 가능합니다.
+<Callout icon="📘" theme="info">
+  ### 배너 그룹의 [쇼룸 공개 상태](https://docs.sauce.im/docs/showroom-management#%EC%BD%98%ED%85%90%EC%B8%A0-%EA%B3%B5%EA%B0%9C-%EC%83%81%ED%83%9C-%EC%84%A4%EC%A0%95) 가 **대기** , **비공개** 또는 **미연결** 상태일 경우에만 삭제 가능합니다.
+</Callout>
 
 
 <Image src="https://files.readme.io/52aa850e62105e6843e761ba29ff7d106c6a92a4a3b3dbcc33646e60d9011ec8-__.png" align="center" />
@@ -514,7 +559,9 @@ next:
 
 **STEP 2.** **순서 저장**을 클릭합니다.
 
-> 📘 공개 상태가 공개인 경우에만 순서 변경이 가능합니다.
+<Callout icon="📘" theme="info">
+  ### 공개 상태가 공개인 경우에만 순서 변경이 가능합니다.
+</Callout>
 
 ![](https://files.readme.io/4e92f96213e3c22a41c565643b754b540c6415f90714803ecd0cffe5f93d3420-image.png)
 
