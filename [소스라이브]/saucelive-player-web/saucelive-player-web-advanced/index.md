@@ -1,5 +1,6 @@
 ---
 title: 고급·문제해결
+excerpt: 'iframe 연동, 에러 대응, 자주 묻는 질문, 라이브러리 릴리즈 노트 등 심화 설정과 문제 해결을 위한 가이드입니다.'
 icon: 🔧
 deprecated: false
 hidden: false
@@ -55,17 +56,6 @@ body {
   color: inherit !important;
 }
 
-.intro {
-  padding: 0 0 28px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
-}
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 560px; line-height: 1.7; }
 
 .section { margin-bottom: 48px; }
 .section-title {
@@ -154,7 +144,6 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
 }
-[data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
 @media (prefers-color-scheme: dark){
   [data-color-mode="system"] .sl-wrap{
   --bg: #0d1117;
@@ -179,40 +168,53 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
   }
-  [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
 }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 </head>
 <body>
-<div class="sl-wrap">
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 
-<div class="intro">
-  <p>iframe 연동, 에러 대응, 자주 묻는 질문, 라이브러리 릴리즈 노트 등 심화 설정과 문제 해결을 위한 가이드입니다.</p>
-</div>
 
 <div class="section">
   <div class="section-title">가이드 목록</div>
-  <p class="section-sub">필요한 항목을 선택해 바로 이동하세요.</p>
+  <p class="section-sub">필요한 항목을 선택해 이동하세요.</p>
   <div class="guide-cards">
-    <a href="/docs/saucelive-player-web-advanced-iframe" class="guide-card" target="_blank" rel="noopener noreferrer">
+    <a href="/docs/saucelive-player-web-advanced-iframe" class="guide-card">
       <div class="gc-emoji">🖼️</div>
       <div class="gc-title">iframe 연동 가이드</div>
-      <div class="gc-desc">iframe으로 플레이어를 삽입할 때의 속성 설정, 양방향 통신, 성능 최적화 방법을 안내합니다.</div>
+      <div class="gc-desc">iframe으로 플레이어를 삽입할 때의 속성 설정, 양방향 통신, 성능 최적화 방법입니다.</div>
       <div class="gc-arrow">가이드 보기 →</div>
     </a>
-    <a href="/docs/saucelive-player-web-advanced-errors" class="guide-card" target="_blank" rel="noopener noreferrer">
+    <a href="/docs/saucelive-player-web-advanced-errors" class="guide-card">
       <div class="gc-emoji">🚨</div>
       <div class="gc-title">에러 가이드</div>
       <div class="gc-desc">iOS UI 깨짐, JWT 인증 오류, 브릿지 이벤트 미설정 등 자주 발생하는 오류의 원인과 해결 방법입니다.</div>
       <div class="gc-arrow">가이드 보기 →</div>
     </a>
-    <a href="/docs/saucelive-player-web-advanced-faq" class="guide-card" target="_blank" rel="noopener noreferrer">
+    <a href="/docs/saucelive-player-web-advanced-faq" class="guide-card">
       <div class="gc-emoji">❓</div>
       <div class="gc-title">자주 묻는 질문</div>
       <div class="gc-desc">설치, 인증, 브릿지 이벤트, 일반 사항별로 자주 묻는 질문과 답변을 모아놓았습니다.</div>
       <div class="gc-arrow">가이드 보기 →</div>
     </a>
-    <a href="/docs/saucelive-player-web-advanced-release-notes" class="guide-card" target="_blank" rel="noopener noreferrer">
+    <a href="/docs/saucelive-player-web-advanced-release-notes" class="guide-card">
       <div class="gc-emoji">📝</div>
       <div class="gc-title">릴리즈 노트</div>
       <div class="gc-desc">웹 라이브러리 버전별 변경사항과 신기능을 확인할 수 있습니다.</div>
@@ -221,7 +223,7 @@ body {
   </div>
 </div>
 
-<a href="/docs/saucelive-player-web-advanced-iframe" class="nav-next" target="_blank" rel="noopener noreferrer">
+<a href="/docs/saucelive-player-web-advanced-iframe" class="nav-next">
   <div>
     <div class="nav-next-label">첫 번째 가이드</div>
     <div class="nav-next-title">🖼️ iframe 연동 가이드</div>

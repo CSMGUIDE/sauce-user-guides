@@ -169,10 +169,12 @@ next:
 
 시청자가 쿠폰을 클릭했을 때 실행될 동작을 설정합니다.
 
-> 📘 **쿠폰 다운로드 (쿠폰 코드 / API), 사용자 정의** 설정의 경우, 아래 조건을 충족해야 합니다.
->
-> - 고객사 쿠폰 시스템과 연동이 되어야 합니다. 개발 연동 방법은 [소스라이브 Web 개발 가이드 > 쿠폰 연동 제어](https://docs.sauce.im/docs/saucelive-player-web-bridge-coupon)에서 확인할 수 있습니다.
-> - 로그인 연동이 되어야 합니다. 로그인 연동 방법은 [로그인 연동 가이드](https://docs.sauce.im/reference/%ED%9A%8C%EC%9B%90-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0)에서 확인할 수 있습니다.
+<Callout icon="📘" theme="info">
+  ### **쿠폰 다운로드 (쿠폰 코드 / API), 사용자 정의** 설정의 경우, 아래 조건을 충족해야 합니다.
+
+  - 고객사 쿠폰 시스템과 연동이 되어야 합니다. 개발 연동 방법은 [소스라이브 Web 개발 가이드 > 쿠폰 연동 제어](https://docs.sauce.im/docs/saucelive-player-web-bridge-coupon)에서 확인할 수 있습니다.
+  - 로그인 연동이 되어야 합니다. 로그인 연동 방법은 [로그인 연동 가이드](https://docs.sauce.im/reference/%ED%9A%8C%EC%9B%90-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0)에서 확인할 수 있습니다.
+</Callout>
 
 - **링크 이동**
 
@@ -182,7 +184,9 @@ next:
 
 단, 앱스킴 링크를 클릭했을 때, 앱이 설치되지 않은 경우에는 Web URL이 실행됩니다.
 
-> 📘 네이티브 앱에서 앱스킴 정보로 이동하기 위해서는 [브릿지 연동](https://docs.sauce.im/docs/saucelive-player-web-bridge)이 필수입니다.
+<Callout icon="📘" theme="info">
+  ### 네이티브 앱에서 앱스킴 정보로 이동하기 위해서는 [브릿지 연동](https://docs.sauce.im/docs/saucelive-player-web-bridge)이 필수입니다.
+</Callout>
 
 
 <Image src="https://files.readme.io/db14b5c72bcbf4c42b7a005ab3cf8bfa8cc755d4d2f675bebdda94d1e4227165-__.png" align="center" />
@@ -230,9 +234,11 @@ next:
 
 **필요** 선택 시 로그인 창이 먼저 노출되며, 로그인 후 클릭 이벤트가 진행됩니다.
 
-> 📘 로그인 기능을 설정하려면, 파트너사 로그인 URL이 컨피그로 설정되어있어야 합니다.
->
-> 설정이나 확인을 위해서는 모비두 담당자[csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
+<Callout icon="📘" theme="info">
+  ### 로그인 기능을 설정하려면, 파트너사 로그인 URL이 컨피그로 설정되어있어야 합니다.
+
+  설정이나 확인을 위해서는 모비두 담당자[csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
+</Callout>
 
 <br />
 
@@ -284,11 +290,13 @@ next:
 
 # 이벤트
 
-> 📘 비회원이 이벤트에 참여하려면 전화번호 또는 이메일 중 하나는 반드시 수집해야 합니다.
->
-> 회원의 경우, 로그인을 통해 참여 가능합니다.
->
-> 설정이나 확인을 위해서는 모비두 담당자[csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
+<Callout icon="📘" theme="info">
+  ### 비회원이 이벤트에 참여하려면 전화번호 또는 이메일 중 하나는 반드시 수집해야 합니다.
+
+  회원의 경우, 로그인을 통해 참여 가능합니다.
+
+  설정이나 확인을 위해서는 모비두 담당자[csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
+</Callout>
 
 라이브 중 시청자 참여를 유도하기 위해 이벤트 기능으로, **구매인증**, **메시지**,**퀴즈**, **투표**를 제공합니다.
 
@@ -351,6 +359,8 @@ next:
 #### 인증 완료 메시지<span style={{ color: "red" }}>*</span>
 
 인증을 마친 시청자에게 노출할 문구입니다. 최대 20자까지 입력 가능합니다.
+
+<br />
 
 
 <Image src="https://files.readme.io/1c6e086948b88471fe38fded8ce2f0bf5c8db4b8fcbb6d75f9d87b8ecaa91d31-_.png" alt="플레이어 예시" align="center" caption="플레이어 예시" />
@@ -479,7 +489,9 @@ next:
 
 사용 여부를 선택할 수 있습니다. **사용함** 선택 시 보기별 응답 인원 수를 시청자 화면에 표시합니다.
 
-> 📘 응답 비율과 응답 수는 개별 설정이며, 동시에 표시할 수도 있습니다.
+<Callout icon="📘" theme="info">
+  ### 응답 비율과 응답 수는 개별 설정이며, 동시에 표시할 수도 있습니다.
+</Callout>
 
 
 <Image src="https://files.readme.io/dee35fb70c8628cc711e79e53e5ab58e169b9c37f54c7ece76551704c0821a2e-.png" alt="정답 화면 예시" align="center" caption="정답 화면 예시" />
@@ -501,9 +513,11 @@ next:
 
 **STEP 3.** **투표 설정**탭에서 내용을 입력합니다. 미리보기 영역에서 메시지 입력창을 확인할 수 있습니다.
 
-> 📘 **투표 이벤트**는 퀴즈 이벤트와 설정 방법이 동일하며, 정답 설정 부분만 생략되었습니다.
->
-> 입력 내용에 대한 상세 설명은 [퀴즈 설정](https://docs.sauce.im/docs/live-scheduling-event#%ED%80%B4%EC%A6%88-%EC%84%A4%EC%A0%95)에서 확인할 수 있습니다.
+<Callout icon="📘" theme="info">
+  ### **투표 이벤트**는 퀴즈 이벤트와 설정 방법이 동일하며, 정답 설정 부분만 생략되었습니다.
+
+  입력 내용에 대한 상세 설명은 [퀴즈 설정](https://docs.sauce.im/docs/live-scheduling-event#%ED%80%B4%EC%A6%88-%EC%84%A4%EC%A0%95)에서 확인할 수 있습니다.
+</Callout>
 
 
 <Image src="https://files.readme.io/3327db29a8742611fc9df7b27f2bd40a20a190f2c938529a40b6c7747d7dee56-__.png" align="center" />
@@ -525,7 +539,9 @@ next:
 
 **당첨자**와 **비당첨자**에게 보이는 화면을 미리 볼 수 있습니다.
 
-> 📘 이벤트 종류에 따라 아래 화면과 다르게 보일 수 있습니다.
+<Callout icon="📘" theme="info">
+  ### 이벤트 종류에 따라 아래 화면과 다르게 보일 수 있습니다.
+</Callout>
 
 
 <Image src="https://files.readme.io/0b6b78adf5c22ff2c87596ebfdfc3deb8c9eb7ac1bedb65e7f21fc7ace196fbe-_.png" align="center" />
@@ -537,9 +553,17 @@ next:
 
 **전체**, **랜덤**, **선착순** 중 당첨 방식을 선택하고, 당첨자 수를 함께 설정합니다.
 
+라이브 이벤트 목록에 당첨자 수 설정에 따라 플레이어에서는 해당 문구가 노출됩니다.
+
+- **전체** : 전원 당첨
+- **랜덤** : 추첨 N명
+- **선착순** : 선착순 N명
+
 #### 이전 당첨자 제외
 
-진행된 이벤트(구매인증, 퀴즈 포함)에서 당첨 이력이 있는 시청자는 해당 이벤트 당첨에서 제외하는 기능입니다.
+진행된 이벤트(구매인증, 퀴즈 포함)에서 당첨 이력이 있는 시청자는 해당 이벤트 당첨에서 제외하는 기능입니다.&#x20;
+
+이전 당첨자 제외를 선택하면, 플레이어의 이벤트 목록 하단에 "중복 당첨자는 당첨 대상에서 제외될 수 있습니다." 라는 문구가 노출됩니다.
 
 #### 안내 제목<span style={{ color: "red" }}>*</span>
 
@@ -557,7 +581,9 @@ next:
 <Image src="https://files.readme.io/58bfa9da96fd2951898f4c53d4039ba1f8a018036c1409f151426a9ebb49831f-__.png" align="center" />
 
 
-> 📘 비당첨자의 경우, 기본 메시지가 노출되며 문구를 변경할 수 없습니다.
+<Callout icon="📘" theme="info">
+  ### 비당첨자의 경우, 기본 메시지가 노출되며 문구를 변경할 수 없습니다.
+</Callout>
 
 #### 클릭 이벤트<span style={{ color: "red" }}>*</span>
 
@@ -644,6 +670,3 @@ next:
 
 
 <Image src="https://files.readme.io/65dc9890c3853cce8667c0951851f6591e6d56fbd0a1b090a6f76cd59d338f20-_.png" align="center" />
-
-
-<br />

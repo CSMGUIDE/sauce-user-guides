@@ -1,5 +1,6 @@
 ---
 title: iframe 연동 가이드
+excerpt: '소스라이브 플레이어를 `iframe`으로 직접 삽입할 때 발생할 수 있는 성능 저하, 브릿지 이벤트 통신 오류, 브라우저 정책 이슈를 방지하기 위한 주의사항입니다.'
 icon: 🖼️
 deprecated: false
 hidden: false
@@ -70,18 +71,15 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
+/* ── 페이지 메타 바 ──
+   타이틀과 리드 문단은 ReadMe 네이티브(frontmatter title / excerpt)가 담당한다.
+   여기엔 '시작하기 전에 판단할 정보'(소요 시간·사전 조건)만 둔다. */
+.page-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
+  margin-bottom: 30px;
 }
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 580px; line-height: 1.7; }
 
 /* ── 섹션 ── */
 .section { margin-bottom: 48px; }
@@ -286,7 +284,6 @@ body {
 .divider { height: 1px; background: var(--border); margin: 36px 0; }
 
 /* ── 인트로 메타 ── */
-.intro-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .meta-chip {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: .78rem; font-weight: 600;
@@ -354,7 +351,6 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
 }
-[data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
 @media (prefers-color-scheme: dark){
   [data-color-mode="system"] .sl-wrap{
   --bg: #0d1117;
@@ -379,24 +375,38 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
   }
-  [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
 }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 </head>
 <body>
-<div class="sl-wrap">
-<!-- 인트로 -->
-<div class="intro">
-  <p>소스라이브 플레이어를 <code>iframe</code>으로 직접 삽입할 때 발생할 수 있는 성능 저하, 브릿지 이벤트 통신 오류, 브라우저 정책 이슈를 방지하기 위한 주의사항을 안내합니다.</p>
-  <div class="intro-meta">
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
+<div class="page-meta">
     <span class="meta-chip">⏱ 15~30분</span>
     <span class="meta-chip">📋 사전 조건: 플레이어 URL 확보</span>
   </div>
-</div>
+
 
 <div class="note-warn">
   🚫 <span><strong>신규 연동을 시작한다면 이 페이지는 적합하지 않습니다.</strong><br>
-  소스라이브는 <a href="/docs/saucelive-player-web-library-installation" style="color:var(--red);font-weight:600;" target="_blank" rel="noopener noreferrer">라이브러리 연동</a> 또는 <a href="/docs/saucelive-player-web-url" style="color:var(--red);font-weight:600;" target="_blank" rel="noopener noreferrer">URL 연동</a>을 권장합니다. 이 가이드는 기존에 iframe 방식으로 구현된 환경에서 주의사항과 제약을 안내하는 참고 문서입니다.</span>
+  소스라이브는 <a class="sl-link" href="/docs/saucelive-player-web-library-installation">라이브러리 연동</a> 또는 <a class="sl-link" href="/docs/saucelive-player-web-url">URL 연동</a>을 권장합니다. 이 가이드는 기존에 iframe 방식으로 구현된 환경에서 주의사항과 제약을 안내하는 참고 문서입니다.</span>
 </div>
 
 <!-- 1. 기본 삽입 -->
@@ -527,7 +537,7 @@ body {
   </div>
 
   <div class="note-info">
-    ⚡ <span>모든 이벤트 목록과 데이터 구조는 <a href="/docs/saucelive-player-web-bridge-payload" style="color:var(--dev);font-weight:600;" target="_blank" rel="noopener noreferrer">브릿지 이벤트 레퍼런스</a>를 참고하세요.</span>
+    ⚡ <span>이벤트 목록과 데이터 구조는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에 있습니다.</span>
   </div>
 </div>
 
@@ -561,7 +571,7 @@ body {
 <!-- 브라우저 제약사항 -->
 <div class="section">
   <div class="section-title">브라우저 환경별 제약사항</div>
-  <p class="section-sub">iframe 방식은 브라우저 보안 정책의 영향을 직접 받습니다. 아래 제약사항을 사전에 파악하고 대응 방안을 준비하세요.</p>
+  <p class="section-sub">iframe 방식은 브라우저 보안 정책의 영향을 직접 받습니다. 아래 제약사항이 적용됩니다.</p>
 
   <div class="limit-list">
     <div class="limit-card">
@@ -634,7 +644,7 @@ body {
 </div>
 
 <!-- 다음 단계 -->
-<a href="/docs/saucelive-player-web-advanced-errors" class="nav-next" target="_blank" rel="noopener noreferrer">
+<a href="/docs/saucelive-player-web-advanced-errors" class="nav-next">
   <div>
     <div class="nav-next-label">다음 단계</div>
     <div class="nav-next-title">🚨 에러 가이드 — 오류 코드별 원인과 해결 방법</div>

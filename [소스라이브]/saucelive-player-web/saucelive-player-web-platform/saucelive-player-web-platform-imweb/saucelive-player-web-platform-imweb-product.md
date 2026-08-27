@@ -1,5 +1,6 @@
 ---
 title: 상품 연동
+excerpt: '아임웹 상품을 소스 어드민으로 연동해 라이브에 노출합니다.'
 deprecated: false
 hidden: true
 icon: 📦
@@ -63,7 +64,6 @@ body {
    --code-bg: #11151f;
    --code-comment: #7d8da3;
  }
- [data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
  [data-color-mode="dark"] .sl-wrap .toc{ background: var(--surface); }
  @media (prefers-color-scheme: dark){
    [data-color-mode="system"] .sl-wrap{
@@ -89,7 +89,6 @@ body {
    --code-bg: #11151f;
    --code-comment: #7d8da3;
    }
-   [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
    [data-color-mode="system"] .sl-wrap .toc{ background: var(--surface); }
  }
 
@@ -120,21 +119,14 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
+/* ── 페이지 메타 바 ──
+   타이틀과 리드 문단은 ReadMe 네이티브(frontmatter title / excerpt)가 담당한다.
+   여기엔 '시작하기 전에 판단할 정보'(소요 시간·사전 조건)만 둔다. */
+.page-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
-}
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 560px; line-height: 1.7; }
-.intro-meta {
-  display: flex; gap: 10px; flex-wrap: wrap;
-  margin-top: 16px;
+  margin-bottom: 30px;
 }
 .meta-chip {
   display: flex; align-items: center; gap: 6px;
@@ -482,16 +474,41 @@ body {
   color: var(--code-text) !important;
 }
 
+
+
+/* ── ReadMe .markdown-body ul/ol/li+li 오버라이드 방어 (R23) ── */
+.sl-wrap.sl-wrap .step-list,
+.sl-wrap.sl-wrap .toc ol{
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 0 !important;
+}
+.sl-wrap.sl-wrap .step-list > li + li,
+.sl-wrap.sl-wrap .toc ol > li + li{ margin-top: 0 !important; }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 <body>
-<div class="sl-wrap">
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 
-<div class="intro">
-<p>아임웹 상품을 소스 어드민으로 연동해 라이브에 노출하는 방법을 안내합니다.</p>
-<div class="intro-meta">
+<div class="page-meta">
 <div class="meta-chip"><span>🛒</span> 아임웹</div>
 <div class="meta-chip"><span>🔗</span> 소스 어드민 연동</div>
-</div>
 </div>
 
 <div class="section" id="product">
@@ -538,10 +555,10 @@ body {
   </ul>
 </div>
 
-<a href="/docs/saucelive-player-web-platform-imweb-order" class="nav-next" target="_blank" rel="noopener noreferrer">
+<a href="/docs/saucelive-player-web-platform-imweb-order" class="nav-next">
   <div>
     <div class="nav-next-label">다음 단계</div>
-    <div class="nav-next-title">📦 주문 연동</div>
+    <div class="nav-next-title">🧾 주문 연동</div>
   </div>
   <div class="nav-next-arrow">→</div>
 </a>

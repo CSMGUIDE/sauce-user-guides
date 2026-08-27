@@ -1,5 +1,6 @@
 ---
 title: 플로팅 플레이어
+excerpt: 'Shopify 상품 페이지에서 다른 페이지로 이동해도 라이브를 계속 재생하는 프로필(이어보기) 플로팅 플레이어를 구현합니다.'
 deprecated: false
 hidden: true
 icon: 🪟
@@ -63,7 +64,6 @@ body {
    --code-bg: #11151f;
    --code-comment: #7d8da3;
  }
- [data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
  [data-color-mode="dark"] .sl-wrap .toc{ background: var(--surface); }
  @media (prefers-color-scheme: dark){
    [data-color-mode="system"] .sl-wrap{
@@ -89,7 +89,6 @@ body {
    --code-bg: #11151f;
    --code-comment: #7d8da3;
    }
-   [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
    [data-color-mode="system"] .sl-wrap .toc{ background: var(--surface); }
  }
 
@@ -120,21 +119,14 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
+/* ── 페이지 메타 바 ──
+   타이틀과 리드 문단은 ReadMe 네이티브(frontmatter title / excerpt)가 담당한다.
+   여기엔 '시작하기 전에 판단할 정보'(소요 시간·사전 조건)만 둔다. */
+.page-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
-}
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 560px; line-height: 1.7; }
-.intro-meta {
-  display: flex; gap: 10px; flex-wrap: wrap;
-  margin-top: 16px;
+  margin-bottom: 30px;
 }
 .meta-chip {
   display: flex; align-items: center; gap: 6px;
@@ -489,17 +481,42 @@ input[type="radio"] { display: none; }
   color: var(--code-text) !important;
 }
 
+
+
+/* ── ReadMe .markdown-body ul/ol/li+li 오버라이드 방어 (R23) ── */
+.sl-wrap.sl-wrap .step-list,
+.sl-wrap.sl-wrap .toc ol{
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 0 !important;
+}
+.sl-wrap.sl-wrap .step-list > li + li,
+.sl-wrap.sl-wrap .toc ol > li + li{ margin-top: 0 !important; }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 <body>
-<div class="sl-wrap">
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 
-<div class="intro">
-<p>Shopify 상품 페이지에서 다른 페이지로 이동해도 라이브를 계속 재생하는 프로필(이어보기) 플로팅 플레이어를 구현하는 방법을 안내합니다.</p>
-<div class="intro-meta">
+<div class="page-meta">
 <div class="meta-chip"><span>🛍️</span> Shopify</div>
 <div class="meta-chip"><span>📦</span> SauceLiveLib.js</div>
 <div class="meta-chip"><span>🧩</span> Custom Liquid</div>
-</div>
 </div>
 
 <div class="section" id="code-profile">
@@ -510,36 +527,36 @@ input[type="radio"] { display: none; }
 <span class="code-lang">HTML — 상품 페이지 프로필(이어보기) 스니펫</span>
 <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
 </div>
-<pre>&lt;div id=&quot;sauce_live&quot;&gt;&lt;/div&gt;
-&lt;script type=&quot;text/javascript&quot; id=&quot;sauce-live-lib&quot;
-        src=&quot;https://player.sauceflex.com/static/js/SauceLiveLib.js&quot;&gt;&lt;/script&gt;
-&lt;script&gt;
-(function () {
-  function getCookie(n){ var c=document.cookie.split(&#x27;; &#x27;).find(function(r){return r.indexOf(n+&#x27;=&#x27;)===0;}); return c?c.split(&#x27;=&#x27;)[1]:null; }
-  function setCookie(n,v,sec){ document.cookie=n+&#x27;=&#x27;+v+&#x27;; expires=&#x27;+new Date(Date.now()+sec*1000).toUTCString()+&#x27;; path=/&#x27;; }
-  var bid = getCookie(&#x27;saucelive_id&#x27;);
-  var el  = document.getElementById(&#x27;sauce_live&#x27;);
-  if (!bid || bid === &#x27;undefined&#x27;) { if (el) el.remove(); return; } // 쿠키 없으면 미표시
-  window.sauceflexFloatingModeFullscreen = function(){ window.location.href = &#x27;/pages/라이브-방송?broadcastId=&#x27; + bid; };
-  window.sauceflexFloatingModeExit = function(){ setCookie(&#x27;saucelive_id&#x27;,&#x27;&#x27;,-10); var n=document.getElementById(&#x27;sauce_live&#x27;); if(n) n.remove(); };
-  function start(){
-    if (window.SauceLiveLib &amp;&amp; window.SauceLiveLib.setInit) {
-      window.SauceLiveLib.setInit({ broadcastId: bid });
-      window.SauceLiveLib.setFloatingType({ type: &#x27;basic&#x27; });
-      window.SauceLiveLib.load();
-    } else { setTimeout(start, 100); }
+<pre><span class="t">&lt;div</span> id=<span class="s">&quot;sauce_live&quot;</span><span class="t">&gt;</span><span class="t">&lt;/div</span><span class="t">&gt;</span>
+<span class="t">&lt;script</span> type=<span class="s">&quot;text/javascript&quot;</span> id=<span class="s">&quot;sauce-live-lib&quot;</span>
+        src=<span class="s">&quot;https://player.sauceflex.com/static/js/SauceLiveLib.js&quot;</span><span class="t">&gt;</span><span class="t">&lt;/script</span><span class="t">&gt;</span>
+<span class="t">&lt;script</span><span class="t">&gt;</span>
+(<span class="k">function</span> () {
+  <span class="k">function</span> <span class="fn">getCookie</span>(n){ <span class="k">var</span> c=<span class="k">document</span>.cookie.<span class="fn">split</span>(<span class="s">&#x27;; &#x27;</span>).<span class="fn">find</span>(<span class="k">function</span>(r){<span class="k">return</span> r.<span class="fn">indexOf</span>(n+<span class="s">&#x27;=&#x27;</span>)===<span class="v">0</span>;}); <span class="k">return</span> c?c.<span class="fn">split</span>(<span class="s">&#x27;=&#x27;</span>)[<span class="v">1</span>]:<span class="k">null</span>; }
+  <span class="k">function</span> <span class="fn">setCookie</span>(n,v,sec){ <span class="k">document</span>.cookie=n+<span class="s">&#x27;=&#x27;</span>+v+<span class="s">&#x27;; expires=&#x27;</span>+<span class="k">new</span> <span class="fn">Date</span>(Date.<span class="fn">now</span>()+sec*<span class="v">1000</span>).<span class="fn">toUTCString</span>()+<span class="s">&#x27;; path=/&#x27;</span>; }
+  <span class="k">var</span> bid = <span class="fn">getCookie</span>(<span class="s">&#x27;saucelive_id&#x27;</span>);
+  <span class="k">var</span> el  = <span class="k">document</span>.<span class="fn">getElementById</span>(<span class="s">&#x27;sauce_live&#x27;</span>);
+  <span class="k">if</span> (!bid || bid === <span class="s">&#x27;undefined&#x27;</span>) { <span class="k">if</span> (el) el.<span class="fn">remove</span>(); <span class="k">return</span>; } <span class="c">// 쿠키 없으면 미표시</span>
+  <span class="k">window</span>.sauceflexFloatingModeFullscreen = <span class="k">function</span>(){ <span class="k">window</span>.location.href = <span class="s">&#x27;/pages/라이브-방송?broadcastId=&#x27;</span> + bid; };
+  <span class="k">window</span>.sauceflexFloatingModeExit = <span class="k">function</span>(){ <span class="fn">setCookie</span>(<span class="s">&#x27;saucelive_id&#x27;</span>,<span class="s">&#x27;&#x27;</span>,-<span class="v">10</span>); <span class="k">var</span> n=<span class="k">document</span>.<span class="fn">getElementById</span>(<span class="s">&#x27;sauce_live&#x27;</span>); <span class="k">if</span>(n) n.<span class="fn">remove</span>(); };
+  <span class="k">function</span> <span class="fn">start</span>(){
+    <span class="k">if</span> (<span class="k">window</span>.SauceLiveLib &amp;&amp; <span class="k">window</span>.SauceLiveLib.setInit) {
+      <span class="k">window</span>.SauceLiveLib.<span class="fn">setInit</span>({ broadcastId: bid });
+      <span class="k">window</span>.SauceLiveLib.<span class="fn">setFloatingType</span>({ type: <span class="s">&#x27;basic&#x27;</span> });
+      <span class="k">window</span>.SauceLiveLib.<span class="fn">load</span>();
+    } <span class="k">else</span> { <span class="fn">setTimeout</span>(start, <span class="v">100</span>); }
   }
-  start();
+  <span class="fn">start</span>();
 })();
-&lt;/script&gt;</pre>
+<span class="t">&lt;/script</span><span class="t">&gt;</span></pre>
 </div>
 </div>
 
 
-<a href="/docs/saucelive-player-web-platform" class="nav-next" target="_blank" rel="noopener noreferrer">
+<a href="/docs/saucelive-player-web-platform" class="nav-next">
   <div>
     <div class="nav-next-label">관련 가이드</div>
-    <div class="nav-next-title">🛒 플랫폼 연동 개요로 돌아가기</div>
+    <div class="nav-next-title">🛒 웹빌더 연동 개요로 돌아가기</div>
   </div>
   <div class="nav-next-arrow">→</div>
 </a>

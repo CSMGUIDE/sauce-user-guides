@@ -1,5 +1,6 @@
 ---
 title: 브릿지 이벤트 연동
+excerpt: '소스라이브 플레이어와 자사몰·네이티브 앱 사이의 양방향 이벤트 통신 구조입니다. 상품 클릭, 쿠폰 다운로드, 로그인 요청 등 플레이어 내 이벤트가 발생하면 자사몰에서 직접 처리할 수 있습니다. 브릿지 이벤트는 실행 환경(웹·Android·iOS)을 자동 감지하여 적합한 방식으로 이벤트를 전달합니다.'
 icon: 🌉
 deprecated: false
 hidden: false
@@ -68,18 +69,15 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
+/* ── 페이지 메타 바 ──
+   타이틀과 리드 문단은 ReadMe 네이티브(frontmatter title / excerpt)가 담당한다.
+   여기엔 '시작하기 전에 판단할 정보'(소요 시간·사전 조건)만 둔다. */
+.page-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
+  margin-bottom: 30px;
 }
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 560px; line-height: 1.7; }
 
 /* ── 섹션 ── */
 .section { margin-bottom: 48px; }
@@ -317,10 +315,6 @@ body {
 .divider { height: 1px; background: var(--border); margin: 36px 0; }
 
 /* ── intro-meta ── */
-.intro-meta {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  margin-top: 14px;
-}
 .meta-chip {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: .75rem; font-weight: 600;
@@ -412,6 +406,12 @@ body {
 @media (max-width: 640px) {
   .sl-wrap { padding: 0 16px 60px; }
   .simple-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  /* 스크롤이 실제로 생기도록 셀 최소폭 지정 (세션 37).
+     데스크톱에서는 표가 display:table + overflow:hidden 이라
+     이 미디어쿼리 밖에 두면 넓어진 열이 잘린다 */
+  .simple-table th:first-child, .simple-table td:first-child { min-width: 200px; }
+  .simple-table th:nth-child(4), .simple-table td:nth-child(4) { min-width: 240px; }
+  .simple-table th:last-child, .simple-table td:last-child { min-width: 140px; }
   /* 브릿지 이벤트 다이어그램 세로 적층 */
   .bridge-diagram { flex-direction: column; }
   .bd-box.left  { border-right: none; }
@@ -476,7 +476,6 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
 }
-[data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
 @media (prefers-color-scheme: dark){
   [data-color-mode="system"] .sl-wrap{
   --bg: #0d1117;
@@ -501,7 +500,6 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
   }
-  [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
 }
 
 /* ===== 다크 모드 컴포넌트 보정 (세션18) ===== */
@@ -511,23 +509,54 @@ body {
   [data-color-mode="system"] .sl-wrap .bd-env-method{ background:rgba(255,255,255,.08); }
   [data-color-mode="system"] .sl-wrap .bd-msg{ background:rgba(255,255,255,.08); }
 }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+
+
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
+
+/* ── 자동 처리 목록 (APP 가이드와 동일 컴포넌트) ── */
+.auto-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.auto-item { display: flex; align-items: flex-start; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.auto-item:last-child { border-bottom: none; }
+.auto-mark {
+  flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--green-light); color: var(--green);
+  font-size: 12px; font-weight: 800; line-height: 20px; text-align: center;
+}
+.auto-body { flex: 1; font-size: .92rem; color: var(--text-mid); line-height: 1.6; }
+.auto-body strong { color: var(--text-dark); font-weight: 700; }
+/* R23 방어 — ReadMe .markdown-body 리스트 룰 무력화 */
+.sl-wrap.sl-wrap .auto-list { list-style: none !important; padding-left: 0 !important; margin: 0 !important; }
+.sl-wrap.sl-wrap .auto-list > li + li { margin-top: 0 !important; }
 </style>
 </head>
 <body>
-<div class="sl-wrap">
-<!-- 인트로 -->
-<div class="intro">
-  <p>소스라이브 플레이어와 자사몰·네이티브 앱 사이의 <strong style="color:var(--text-dark);">양방향 이벤트 통신</strong> 구조입니다. 상품 클릭, 쿠폰 다운로드, 로그인 요청 등 플레이어 내 이벤트가 발생하면 자사몰에서 직접 처리할 수 있습니다. 브릿지 이벤트는 실행 환경(웹·Android·iOS)을 자동 감지하여 적합한 방식으로 이벤트를 전달합니다.</p>
-  <div class="intro-meta">
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
+<div class="page-meta">
     <div class="meta-chip"><span>⏱</span> 예상 소요 시간: 5분</div>
+
     <div class="meta-chip"><span>📋</span> 사전 조건: 라이브러리 기본 설정 또는 URL 연동 완료</div>
-  </div>
 </div>
 
 <!-- 브릿지 이벤트 동작 원리 -->
 <div class="section">
   <div class="section-title">브릿지 이벤트 동작 원리</div>
-  <p class="section-sub">플레이어에서 이벤트가 발생하면 실행 환경을 자동으로 감지하여 아래 세 가지 방식 중 하나로 전달합니다. 자사몰 또는 네이티브 앱은 해당 환경에 맞는 방식으로 수신 처리를 구현하면 됩니다.</p>
+  <p class="section-sub">플레이어에서 이벤트가 발생하면 실행 환경을 자동으로 감지하여 아래 세 가지 방식 중 하나로 전달합니다. 자사몰 또는 네이티브 앱은 해당 환경에 맞는 방식으로 수신 처리를 구현합니다.</p>
 
   <div class="bridge-diagram">
     <div class="bd-box left">
@@ -568,7 +597,7 @@ body {
 <!-- 적용 방법 -->
 <div class="section">
   <div class="section-title">적용 방법</div>
-  <p class="section-sub">실행 환경에 맞는 탭을 선택하세요. 구현해야 할 이벤트만 추가하면 됩니다.</p>
+  <p class="section-sub">실행 환경에 맞는 탭을 선택하세요. 구현해야 할 이벤트만 추가합니다.</p>
 
   <input type="radio" name="bridge-env" id="benv-web" checked hidden>
   <input type="radio" name="bridge-env" id="benv-aos" hidden>
@@ -596,6 +625,7 @@ body {
       window.location.href = params.linkUrl
       <span class="k">break</span>
     <span class="k">case</span> <span class="s">'sauceflexMoveLogin'</span>:
+      <span class="c">// params.broadcastId · shopId · shopName 로 요청 출처 식별 가능</span>
       window.location.href = <span class="s">'/login'</span>
       <span class="k">break</span>
     <span class="c">// 필요한 이벤트를 추가하세요</span>
@@ -627,7 +657,15 @@ body {
 
     <span class="c">// params가 없는 이벤트 — 인자 없이 호출됨</span>
     @JavascriptInterface
-    <span class="k">fun</span> <span class="fn">sauceflexMoveLogin</span>() {
+    <span class="k">fun</span> <span class="fn">sauceflexMoveExit</span>() {
+        <span class="c">// 이전 화면으로 이동</span>
+    }
+
+    <span class="c">// 로그인 요청 — params(broadcastId·shopId·shopName)와 함께 호출됨</span>
+    @JavascriptInterface
+    <span class="k">fun</span> <span class="fn">sauceflexMoveLogin</span>(payload: String?) {
+        <span class="k">val</span> params = JSONObject(payload ?: <span class="s">"{}"</span>)
+        <span class="k">val</span> shopId = params.<span class="fn">optString</span>(<span class="s">"shopId"</span>, <span class="s">""</span>)
         <span class="c">// 로그인 페이지로 이동</span>
     }
 
@@ -660,6 +698,7 @@ webView.<span class="fn">addJavascriptInterface</span>(<span class="fn">Saucefle
 <span class="k">let</span> contentController = <span class="fn">WKUserContentController</span>()
 contentController.<span class="fn">add</span>(self, name: <span class="s">"sauceflexMoveProduct"</span>)
 contentController.<span class="fn">add</span>(self, name: <span class="s">"sauceflexMoveLogin"</span>)
+contentController.<span class="fn">add</span>(self, name: <span class="s">"sauceflexMoveExit"</span>)
 <span class="c">// 필요한 이벤트를 추가하세요</span>
 config.userContentController = contentController
 <span class="k">let</span> webView = <span class="fn">WKWebView</span>(frame: .zero, configuration: config)</pre>
@@ -684,13 +723,16 @@ config.userContentController = contentController
             <span class="k">case</span> <span class="s">"sauceflexMoveProduct"</span>:
                 <span class="k">let</span> linkUrl = params[<span class="s">"linkUrl"</span>] <span class="k">as</span>? String
                 <span class="c">// 상품 페이지로 이동</span>
+            <span class="k">case</span> <span class="s">"sauceflexMoveLogin"</span>:
+                <span class="k">let</span> shopId = params[<span class="s">"shopId"</span>] <span class="k">as</span>? String
+                <span class="c">// 로그인 페이지로 이동</span>
             <span class="k">default</span>: <span class="k">break</span>
             }
         } <span class="k">else</span> {
             <span class="c">// params가 없는 이벤트</span>
             <span class="k">switch</span> message.name {
-            <span class="k">case</span> <span class="s">"sauceflexMoveLogin"</span>:
-                <span class="c">// 로그인 페이지로 이동</span>
+            <span class="k">case</span> <span class="s">"sauceflexMoveExit"</span>:
+                <span class="c">// 이전 화면으로 이동</span>
                 <span class="k">break</span>
             <span class="k">default</span>: <span class="k">break</span>
             }
@@ -707,13 +749,42 @@ config.userContentController = contentController
 <div class="divider"></div>
 
 <!-- 지원 이벤트 목록 & 상세 가이드 -->
+<!-- 브릿지 없이 동작하는 것 -->
+<div class="section">
+  <div class="section-title">브릿지 없이 동작하는 것</div>
+  <p class="section-sub">아래 동작에는 자사몰 코드가 필요하지 않습니다. 플레이어가 자체적으로 처리합니다.</p>
+
+  <ul class="auto-list">
+    <li class="auto-item">
+      <div class="auto-mark">&#10003;</div>
+      <div class="auto-body"><strong>채팅</strong> — 입력·전송·표시와 금칙어·차단 처리까지 플레이어 안에서 끝납니다</div>
+    </li>
+    <li class="auto-item">
+      <div class="auto-mark">&#10003;</div>
+      <div class="auto-body"><strong>상품·쿠폰·리워드 화면</strong> — 목록과 버튼을 그리는 것은 플레이어가 합니다. 브릿지가 필요한 지점은 <strong>클릭한 뒤의 동작</strong>입니다</div>
+    </li>
+    <li class="auto-item">
+      <div class="auto-mark">&#10003;</div>
+      <div class="auto-body"><strong>쿠폰 <code>apiDownload</code></strong> — 어드민에 등록한 고객사 API 를 플레이어가 직접 호출합니다</div>
+    </li>
+    <li class="auto-item">
+      <div class="auto-mark">&#10003;</div>
+      <div class="auto-body"><strong>쿠폰 <code>link</code>·<code>newWindow</code></strong> — 브릿지를 등록하지 않으면 플레이어가 해당 URL 로 직접 이동시킵니다</div>
+    </li>
+  </ul>
+
+  <div class="note-warn" style="margin-top:16px;">
+    ⚠️ <span>브릿지가 없으면 <strong>동작하지 않는 것</strong>도 있습니다. 쿠폰 <code>download</code>·<code>custom</code>, 로그인 이동, 상품 이동, 리워드 처리, 라이브 알림 신청·해제는 자사몰이 받아서 처리해야 합니다.</span>
+  </div>
+</div>
+
 <div class="section">
   <div class="section-title">지원 이벤트 목록</div>
-  <p class="section-sub">소스라이브 플레이어가 전송하는 이벤트 목록과 각 이벤트의 상세 가이드입니다. 전체 <code>params</code> 필드 구조는 <a href="/docs/saucelive-player-web-bridge-payload" style="color:var(--brand);font-weight:600;" target="_blank" rel="noopener noreferrer">브릿지 이벤트 레퍼런스</a>에서 확인하세요.</p>
+  <p class="section-sub">소스라이브 플레이어가 전송하는 이벤트 목록과 각 이벤트의 상세 가이드입니다. 전체 <code>params</code> 필드 구조는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에서 확인하세요.</p>
 
   <div class="note-info" style="margin-bottom:16px; margin-top:0;">
-    🧭 <span><strong>어떤 이벤트부터 구현해야 하나?</strong><br>
-    대부분의 쇼핑몰은 <strong>로그인 연동</strong>과 <strong>상품 클릭 연동</strong>이 필수입니다. 쿠폰·리워드는 해당 기능을 어드민에서 활성화한 경우에만 구현하면 됩니다.</span>
+    🧭 <span><strong>구현 우선순위</strong><br>
+    대부분의 쇼핑몰은 <strong>로그인 연동</strong>과 <strong>상품 클릭 연동</strong>이 필수입니다. 쿠폰·리워드는 해당 기능을 어드민에서 활성화한 경우에만 구현합니다.</span>
   </div>
 
   <table class="simple-table">
@@ -731,36 +802,36 @@ config.userContentController = contentController
         <td>sauceflexMoveLogin</td>
         <td>로그인 연동</td>
         <td><span class="priority-tag must">필수</span></td>
-        <td>게스트가 채팅·쿠폰 등 로그인 필요 기능에 접근할 때 전송됩니다.</td>
-        <td><a href="/docs/saucelive-player-web-bridge-login" style="color:var(--brand);font-weight:600;white-space:nowrap;" target="_blank" rel="noopener noreferrer">가이드 보기 →</a></td>
+        <td>게스트가 채팅·쿠폰 등 로그인 필요 기능에 접근할 때 전송됩니다. <code>params.broadcastId</code>·<code>shopId</code>·<code>shopName</code>으로 요청 출처를 식별할 수 있습니다.</td>
+        <td><a class="sl-link" href="/docs/saucelive-player-web-bridge-login" style="white-space:nowrap;">가이드 보기 →</a></td>
       </tr>
       <tr>
         <td>sauceflexMoveProduct</td>
         <td>상품 클릭</td>
         <td><span class="priority-tag must">필수</span></td>
         <td>플레이어 내 상품을 클릭했을 때 전송됩니다. <code>params.linkUrl</code>에 상품 페이지 URL이 포함됩니다.</td>
-        <td><a href="/docs/saucelive-player-web-bridge-product-click" style="color:var(--brand);font-weight:600;white-space:nowrap;" target="_blank" rel="noopener noreferrer">가이드 보기 →</a></td>
+        <td><a class="sl-link" href="/docs/saucelive-player-web-bridge-product-click" style="white-space:nowrap;">가이드 보기 →</a></td>
       </tr>
       <tr>
         <td>sauceflexMoveCoupon</td>
         <td>쿠폰 버튼 클릭</td>
         <td><span class="priority-tag recommend">쿠폰 사용 시</span></td>
         <td>쿠폰 버튼 클릭 시 전송됩니다. <code>couponType</code>으로 처리 방식을 구분합니다. 쿠폰 코드·ID 등이 포함됩니다.</td>
-        <td><a href="/docs/saucelive-player-web-bridge-coupon" style="color:var(--brand);font-weight:600;white-space:nowrap;" target="_blank" rel="noopener noreferrer">가이드 보기 →</a></td>
+        <td><a class="sl-link" href="/docs/saucelive-player-web-bridge-coupon" style="white-space:nowrap;">가이드 보기 →</a></td>
       </tr>
       <tr>
         <td>sauceflexMoveReward</td>
         <td>리워드 CLICK 버튼 클릭</td>
         <td><span class="priority-tag recommend">리워드 캠페인 시</span></td>
         <td>리워드 달성 후 CLICK 버튼을 클릭할 때 전송됩니다. 리워드 처리를 위한 링크 URL이 포함됩니다.</td>
-        <td><a href="/docs/saucelive-player-web-bridge-reward" style="color:var(--brand);font-weight:600;white-space:nowrap;" target="_blank" rel="noopener noreferrer">가이드 보기 →</a></td>
+        <td><a class="sl-link" href="/docs/saucelive-player-web-bridge-reward" style="white-space:nowrap;">가이드 보기 →</a></td>
       </tr>
       <tr>
         <td>sauceflexTurnOnNotification</td>
         <td>라이브 알림 버튼</td>
         <td><span class="priority-tag recommend">라이브 알림 사용 시</span></td>
         <td>라이브 예고 플레이어의 알림 버튼을 누를 때 전송됩니다. 알림 받기/해제 처리 후 콜백 이벤트를 다시 전송해야 합니다.</td>
-        <td><a href="/docs/saucelive-player-web-bridge-notification" style="color:var(--brand);font-weight:600;white-space:nowrap;" target="_blank" rel="noopener noreferrer">가이드 보기 →</a></td>
+        <td><a class="sl-link" href="/docs/saucelive-player-web-bridge-notification" style="white-space:nowrap;">가이드 보기 →</a></td>
       </tr>
     </tbody>
   </table>
@@ -768,14 +839,14 @@ config.userContentController = contentController
 
 <!-- 레퍼런스 안내 -->
 <div class="note-info" style="margin-top: 48px;">
-  📋 <span>각 이벤트의 전체 <code>params</code> 필드 구조와 타입은 <a href="/docs/saucelive-player-web-bridge-payload" style="color:var(--dev);font-weight:700;" target="_blank" rel="noopener noreferrer">브릿지 이벤트 레퍼런스</a>에서 확인하세요.</span>
+  📋 <span>각 이벤트의 전체 <code>params</code> 필드 구조와 타입은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에서 확인하세요.</span>
 </div>
 
 
-<a href="/docs/saucelive-player-web-bridge-login" class="nav-next" target="_blank" rel="noopener noreferrer">
+<a href="/docs/saucelive-player-web-bridge-login" class="nav-next">
   <div>
     <div class="nav-next-label">다음 단계</div>
-    <div class="nav-next-title">🔐 로그인 연동 — 게스트의 로그인 흐름을 자사몰과 연동하기</div>
+    <div class="nav-next-title">👤 로그인 연동 — 게스트의 로그인 흐름을 자사몰과 연동하기</div>
   </div>
   <div class="nav-next-arrow">→</div>
 </a>

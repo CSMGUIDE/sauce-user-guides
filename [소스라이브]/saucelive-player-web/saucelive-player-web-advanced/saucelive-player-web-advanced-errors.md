@@ -1,5 +1,6 @@
 ---
 title: 에러 가이드
+excerpt: '소스라이브 플레이어 연동 중 자주 발생하는 이슈와 해결 방법입니다. 증상에 맞는 항목을 확인하세요.'
 icon: 🚨
 deprecated: false
 hidden: false
@@ -70,18 +71,6 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
-}
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 580px; line-height: 1.7; }
 
 /* ── 에러 카드 ── */
 .error-card {
@@ -366,7 +355,6 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
 }
-[data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
 @media (prefers-color-scheme: dark){
   [data-color-mode="system"] .sl-wrap{
   --bg: #0d1117;
@@ -391,7 +379,6 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
   }
-  [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
 }
 
 /* ===== 다크 모드 컴포넌트 보정 (세션18) ===== */
@@ -410,26 +397,47 @@ body {
 .sl-wrap .diag-table td:first-child{ font-weight:600; color:var(--text-dark); }
 .sl-wrap .diag-table a{ color:var(--brand); font-weight:600; white-space:nowrap; }
 .sl-wrap .diag-title{ font-size:1.05rem; font-weight:700; color:var(--text-dark); margin:0 0 12px; }
+/* ── R29 방어: ReadMe .markdown-body table { display:block } 무력화 ──
+   main.css 가 모든 <table> 을 display:block 으로 만든다. 그러면 내부에
+   anonymous table box 가 생겨 **셀이 내용 크기로 축소**되고, width:100% 는
+   block 인 <table> 에만 적용돼 표가 좁게 그려진다.
+   내용이 긴 표는 우연히 넓어 보여 눈에 안 띄지만, 셀이 짧은 표에서 바로 드러난다.
+   ReadMe 자신도 .rdmd-table table { display:table } 로 되돌린다. */
+.sl-wrap.sl-wrap .diag-table{ display: table !important; width: 100% !important; }
+.sl-wrap.sl-wrap .param-table{ display: table !important; width: 100% !important; }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 </head>
 <body>
-<div class="sl-wrap">
-<!-- 인트로 -->
-<div class="intro">
-  <p>소스라이브 플레이어 연동 중 자주 발생하는 이슈와 해결 방법을 정리합니다. 증상에 맞는 항목을 확인하세요.</p>
-</div>
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 
 <!-- 빠른 진단 -->
-<div class="diag-title">빠른 진단 — 증상으로 찾기</div>
+<div class="diag-title">증상으로 찾는 빠른 진단</div>
 <div class="diag-scroll">
   <table class="diag-table">
     <thead><tr><th>증상</th><th>가장 흔한 원인</th><th>바로가기</th></tr></thead>
     <tbody>
-      <tr><td>채팅 입력 시 UI가 잘리거나 밀림 (iOS)</td><td>viewport 메타 태그 누락 또는 오설정</td><td><a href="#ios-ui">iOS · UI 해결 →</a></td></tr>
-      <tr><td>JWT를 설정했는데 게스트로 표시됨</td><td>토큰 payload 필드 누락 또는 형식 오류</td><td><a href="#jwt-guest">JWT · 인증 해결 →</a></td></tr>
-      <tr><td>상품 클릭·쿠폰·로그인 버튼이 무반응</td><td>자사몰에 브릿지 이벤트 리스너 미구현</td><td><a href="#bridge-missing">브릿지 이벤트 해결 →</a></td></tr>
-      <tr><td>브릿지 이벤트가 전혀 수신되지 않음</td><td>리스너 등록 위치 오류 또는 중첩 iframe 구조</td><td><a href="/docs/saucelive-player-web-advanced-faq" target="_blank" rel="noopener noreferrer">FAQ에서 확인 →</a></td></tr>
-      <tr><td>플로팅에서 전체 화면 전환이 안 됨</td><td>전체화면·종료 전역 콜백 미정의</td><td><a href="/docs/saucelive-player-web-advanced-faq" target="_blank" rel="noopener noreferrer">FAQ에서 확인 →</a></td></tr>
+      <tr><td>채팅 입력 시 UI가 잘리거나 밀림 (iOS)</td><td>viewport 메타 태그 누락 또는 오설정</td><td><a class="sl-link" href="#ios-ui">iOS · UI 해결 →</a></td></tr>
+      <tr><td>JWT를 설정했는데 게스트로 표시됨</td><td>토큰 payload 필드 누락 또는 형식 오류</td><td><a class="sl-link" href="#jwt-guest">JWT · 인증 해결 →</a></td></tr>
+      <tr><td>상품 클릭·쿠폰·로그인 버튼이 무반응</td><td>자사몰에 브릿지 이벤트 리스너 미구현</td><td><a class="sl-link" href="#bridge-missing">브릿지 이벤트 해결 →</a></td></tr>
+      <tr><td>브릿지 이벤트가 전혀 수신되지 않음</td><td>리스너 등록 위치 오류 또는 중첩 iframe 구조</td><td><a class="sl-link" href="/docs/saucelive-player-web-advanced-faq">FAQ에서 확인 →</a></td></tr>
+      <tr><td>플로팅에서 전체 화면 전환이 안 됨</td><td>전체화면·종료 전역 콜백 미정의</td><td><a class="sl-link" href="/docs/saucelive-player-web-advanced-faq">FAQ에서 확인 →</a></td></tr>
     </tbody>
   </table>
 </div>
@@ -469,7 +477,7 @@ body {
       </div>
 
       <div class="note-info">
-        ⚡ <span><strong>user-scalable=no</strong> 설정은 핀치 줌을 전면 비활성화합니다. 접근성 요구사항이 있는 서비스라면 플레이어 영역에만 제한적으로 적용하는 방식을 검토하세요.</span>
+        ⚡ <span><strong>user-scalable=no</strong> 설정은 핀치 줌을 전면 비활성화합니다. 접근성 요구사항이 있으면 플레이어 영역에만 제한적으로 적용합니다.</span>
       </div>
     </div>
 
@@ -606,7 +614,7 @@ window.SauceLiveLib.<span class="fn">load</span>(<span class="s">'sauce_live'</s
       </div>
 
       <div class="note-info" style="margin-top:12px;">
-        ⚡ <span>JWT 토큰 생성 전체 과정은 <a href="/docs/saucelive-player-web-library-authentication" style="color:var(--dev);font-weight:600;" target="_blank" rel="noopener noreferrer">사용자 인증 가이드</a>를 참고하세요.</span>
+        ⚡ <span>JWT 토큰 생성 전체 과정은 <a class="sl-link" href="/docs/saucelive-player-web-library-authentication">사용자 인증 가이드</a>에 있습니다.</span>
       </div>
 
     </div>
@@ -635,7 +643,7 @@ window.SauceLiveLib.<span class="fn">load</span>(<span class="s">'sauce_live'</s
     <div class="error-section">
       <div class="error-section-label">해결 방법</div>
       <div class="fix-box">
-        <a href="/docs/saucelive-player-web-bridge" style="color:var(--brand);font-weight:600;" target="_blank" rel="noopener noreferrer">브릿지 이벤트 가이드</a>를 참고하여 <code>window.addEventListener('message', ...)</code>를 구현하세요.
+        <a class="sl-link" href="/docs/saucelive-player-web-bridge">브릿지 이벤트 가이드</a>를 참고하여 <code>window.addEventListener('message', ...)</code>를 구현하세요.
       </div>
 
       <div class="code-block">
@@ -660,7 +668,7 @@ window.SauceLiveLib.<span class="fn">load</span>(<span class="s">'sauce_live'</s
       </div>
 
       <div class="note-info">
-        ⚡ <span>전체 이벤트 목록과 데이터 구조는 <a href="/docs/saucelive-player-web-bridge" style="color:var(--dev);font-weight:600;" target="_blank" rel="noopener noreferrer">브릿지 이벤트 연동</a> 및 <a href="/docs/saucelive-player-web-bridge-payload" style="color:var(--dev);font-weight:600;" target="_blank" rel="noopener noreferrer">브릿지 이벤트 레퍼런스</a>를 참고하세요.</span>
+        ⚡ <span>이벤트 목록과 데이터 구조는 <a class="sl-link" href="/docs/saucelive-player-web-bridge">브릿지 이벤트 연동</a> 및 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에 있습니다.</span>
       </div>
     </div>
 
@@ -668,10 +676,10 @@ window.SauceLiveLib.<span class="fn">load</span>(<span class="s">'sauce_live'</s
 </div>
 
 <!-- 다음 단계 -->
-<a href="/docs/saucelive-player-web-advanced-faq" class="nav-next" target="_blank" rel="noopener noreferrer">
+<a href="/docs/saucelive-player-web-advanced-faq" class="nav-next">
   <div>
     <div class="nav-next-label">다음 단계</div>
-    <div class="nav-next-title">💬 자주 묻는 질문 — 통합 연동 시 자주 겪는 문제 모음</div>
+    <div class="nav-next-title">❓ 자주 묻는 질문 (FAQ) — 통합 연동 시 자주 겪는 문제 모음</div>
   </div>
   <div class="nav-next-arrow">→</div>
 </a>

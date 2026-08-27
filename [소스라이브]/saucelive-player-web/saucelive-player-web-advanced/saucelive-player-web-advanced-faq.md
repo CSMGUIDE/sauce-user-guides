@@ -1,5 +1,6 @@
 ---
 title: 자주 묻는 질문 (FAQ)
+excerpt: '소스라이브 플레이어 연동 중 자주 묻는 질문과 답변을 카테고리별로 모았습니다. 질문을 클릭하면 답변이 펼쳐집니다.'
 icon: ❓
 deprecated: false
 hidden: false
@@ -13,7 +14,7 @@ metadata:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>자주 묻는 질문 — 소스라이브 플레이어</title>
+<title>자주 묻는 질문 (FAQ) — 소스라이브 플레이어</title>
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
 
@@ -68,18 +69,6 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
-}
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 580px; line-height: 1.7; }
 
 /* ── 카테고리 필터 탭 ── */
 .filter-tabs {
@@ -282,7 +271,6 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
 }
-[data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
 @media (prefers-color-scheme: dark){
   [data-color-mode="system"] .sl-wrap{
   --bg: #0d1117;
@@ -307,16 +295,28 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
   }
-  [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
 }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 </head>
 <body>
-<div class="sl-wrap">
-<!-- 인트로 -->
-<div class="intro">
-  <p>소스라이브 플레이어 연동 중 자주 묻는 질문과 답변을 카테고리별로 정리했습니다. 질문을 클릭하면 답변이 펼쳐집니다.</p>
-</div>
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 
 <!-- 카테고리 필터 -->
 <div class="filter-tabs">
@@ -344,7 +344,7 @@ body {
   <span class="t">&lt;script</span> <span class="k">src</span>=<span class="s">"https://player.sauceflex.com/static/js/SauceLiveLib.js"</span><span class="t">&gt;&lt;/script&gt;</span>
 <span class="t">&lt;/head&gt;</span></pre></div>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web-library-installation" class="faq-link-chip" target="_blank" rel="noopener noreferrer">📦 라이브러리 설치 →</a>
+        <a href="/docs/saucelive-player-web-library-installation" class="faq-link-chip">📦 라이브러리 설치 →</a>
       </div>
     </div>
   </div>
@@ -358,7 +358,7 @@ body {
     <div class="faq-body" hidden>
       <p><strong>소스라이브 어드민 → 라이브 편성 → 해당 라이브의 송출 정보</strong>에서 확인할 수 있습니다. 테스트 라이브는 stage 환경에서 생성하고, <code>env: 'stage'</code> 옵션을 함께 전달하세요.</p>
       <div class="faq-code"><pre>window.SauceLiveLib.<span class="fn">setInit</span>({
-  <span class="k">broadcastId</span>: <span class="s">'어드민에서_확인한_ID'</span>,
+  <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span>,
   <span class="k">env</span>: <span class="s">'stage'</span>  <span class="c">// 테스트 환경에서만 사용</span>
 })</pre></div>
     </div>
@@ -377,7 +377,7 @@ body {
         <li><strong>URL 방식</strong> — 설치 없이 라이브 URL만으로 빠르게 연동할 때. 단, 고급 기능 사용 불가.</li>
       </ul>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web" class="faq-link-chip" target="_blank" rel="noopener noreferrer">📋 WEB 개발 가이드 →</a>
+        <a href="/docs/saucelive-player-web" class="faq-link-chip">📋 WEB 개발 가이드 →</a>
       </div>
     </div>
   </div>
@@ -399,7 +399,7 @@ body {
   z-index: <span class="v">9999</span>;
 }</pre></div>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web-library-installation" class="faq-link-chip" target="_blank" rel="noopener noreferrer">⚙️ 라이브러리 설치 →</a>
+        <a href="/docs/saucelive-player-web-library-installation" class="faq-link-chip">⚙️ 라이브러리 설치 →</a>
       </div>
     </div>
   </div>
@@ -438,7 +438,7 @@ body {
         <li><strong>setMemberToken</strong> — 서버에서 RS256 개인키로 서명한 JWT를 전달. 위변조 방지가 적용된 <strong>권장 방식</strong>입니다.</li>
       </ul>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web-library-authentication" class="faq-link-chip" target="_blank" rel="noopener noreferrer">🔐 사용자 인증 가이드 →</a>
+        <a href="/docs/saucelive-player-web-library-authentication" class="faq-link-chip">🔐 사용자 인증 가이드 →</a>
       </div>
     </div>
   </div>
@@ -450,7 +450,7 @@ body {
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p><strong>반드시 서버에서 생성해야 합니다.</strong> JWT 서명에 사용하는 RS256 개인키(PEM)가 클라이언트에 노출되면 누구나 임의의 사용자로 위장할 수 있습니다. 서버에서 토큰을 생성한 뒤 클라이언트로 전달하는 방식으로 구현하세요.</p>
+      <p><strong>반드시 서버에서 생성해야 합니다.</strong> JWT 서명에 사용하는 RS256 개인키(PEM)가 클라이언트에 노출되면 누구나 임의의 사용자로 위장할 수 있습니다. 토큰은 서버에서 생성해 클라이언트로 전달합니다.</p>
       <div class="faq-code"><pre><span class="c">// ❌ 클라이언트에서 직접 PEM 키 사용 — 절대 금지</span>
 <span class="c">// ✅ 서버 API를 호출하여 토큰을 받아옴</span>
 <span class="k">const</span> { token } = <span class="k">await</span> <span class="fn">fetch</span>(<span class="s">'/api/live-token'</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>())
@@ -473,7 +473,7 @@ window.SauceLiveLib.<span class="fn">setMemberToken</span>(token)</pre></div>
         <li><code>setInit()</code> 호출 이후에 <code>setMemberToken()</code>을 호출했나요?</li>
       </ul>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web-advanced-errors" class="faq-link-chip" target="_blank" rel="noopener noreferrer">🔍 에러 가이드 →</a>
+        <a href="/docs/saucelive-player-web-advanced-errors" class="faq-link-chip">🔍 에러 가이드 →</a>
       </div>
     </div>
   </div>
@@ -487,7 +487,7 @@ window.SauceLiveLib.<span class="fn">setMemberToken</span>(token)</pre></div>
     <div class="faq-body" hidden>
       <p>네. 인증 없이 시청 가능합니다. <code>setMemberObject()</code>나 <code>setMemberToken()</code>을 호출하지 않으면 자동으로 로그인 하지 않은 상태로 동작합니다. 단, 채팅·쿠폰 등 로그인이 필요한 기능은 사용할 수 없습니다.</p>
       <div class="faq-code"><pre><span class="c">// 게스트 모드 — 인증 함수 없이 바로 load()</span>
-window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID'</span> })
+window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> })
 window.SauceLiveLib.<span class="fn">load</span>()</pre></div>
     </div>
   </div>
@@ -513,8 +513,8 @@ window.SauceLiveLib.<span class="fn">load</span>()</pre></div>
   }
 })</pre></div>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web-bridge-product-click" class="faq-link-chip" target="_blank" rel="noopener noreferrer">🛍️ 상품 클릭 연동 →</a>
-        <a href="/docs/saucelive-player-web-bridge" class="faq-link-chip" target="_blank" rel="noopener noreferrer">🔗 브릿지 이벤트 연동 →</a>
+        <a href="/docs/saucelive-player-web-bridge-product-click" class="faq-link-chip">🛍️ 상품 클릭 연동 →</a>
+        <a href="/docs/saucelive-player-web-bridge" class="faq-link-chip">🔗 브릿지 이벤트 연동 →</a>
       </div>
     </div>
   </div>
@@ -533,7 +533,7 @@ window.SauceLiveLib.<span class="fn">load</span>()</pre></div>
         <li><strong>메시지 검증 조건</strong> — <code>typeof e.data === 'string'</code> 조건이 잘못 설정된 경우 모든 메시지를 걸러낼 수 있습니다.</li>
       </ul>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web-advanced-iframe" class="faq-link-chip" target="_blank" rel="noopener noreferrer">📋 iframe 연동 가이드 →</a>
+        <a href="/docs/saucelive-player-web-advanced-iframe" class="faq-link-chip">📋 iframe 연동 가이드 →</a>
       </div>
     </div>
   </div>
@@ -552,7 +552,7 @@ window.SauceLiveLib.<span class="fn">load</span>()</pre></div>
         <li><code>apiDownload</code> — 어드민에 API URL이 등록된 경우 브릿지 이벤트 없이 자동 처리됩니다.</li>
       </ul>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web-bridge-coupon" class="faq-link-chip" target="_blank" rel="noopener noreferrer">🎟️ 쿠폰 연동 가이드 →</a>
+        <a href="/docs/saucelive-player-web-bridge-coupon" class="faq-link-chip">🎟️ 쿠폰 연동 가이드 →</a>
       </div>
     </div>
   </div>
@@ -574,7 +574,7 @@ window.<span class="fn">sauceflexFloatingModeExit</span> = () => {
   document.getElementById(<span class="s">'sauce_live'</span>).style.display = <span class="s">'none'</span>
 }</pre></div>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web-library-floating" class="faq-link-chip" target="_blank" rel="noopener noreferrer">🪄 플로팅 플레이어 가이드 →</a>
+        <a href="/docs/saucelive-player-web-library-floating" class="faq-link-chip">🪄 플로팅 플레이어 가이드 →</a>
       </div>
     </div>
   </div>
@@ -608,7 +608,7 @@ window.<span class="fn">sauceflexFloatingModeExit</span> = () => {
         <li><strong>Android</strong> — <code>WebSettings</code>에서 <code>javaScriptEnabled</code>, <code>mediaPlaybackRequiresUserGesture</code> 등 설정 필요</li>
       </ul>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web-library-floating" class="faq-link-chip" target="_blank" rel="noopener noreferrer">🪄 플로팅 플레이어 가이드 →</a>
+        <a href="/docs/saucelive-player-web-library-floating" class="faq-link-chip">🪄 플로팅 플레이어 가이드 →</a>
       </div>
     </div>
   </div>
@@ -624,7 +624,7 @@ window.<span class="fn">sauceflexFloatingModeExit</span> = () => {
       <div class="faq-code"><pre><span class="c">&lt;!-- iframe 방식: allow 속성 확인 --&gt;</span>
 <span class="t">&lt;iframe</span> <span class="k">allow</span>=<span class="s">"autoplay; fullscreen; picture-in-picture"</span> ...<span class="t">&gt;&lt;/iframe&gt;</span></pre></div>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web-advanced-iframe" class="faq-link-chip" target="_blank" rel="noopener noreferrer">📋 iframe 연동 가이드 →</a>
+        <a href="/docs/saucelive-player-web-advanced-iframe" class="faq-link-chip">📋 iframe 연동 가이드 →</a>
       </div>
     </div>
   </div>
@@ -634,13 +634,22 @@ window.<span class="fn">sauceflexFloatingModeExit</span> = () => {
 <div class="contact-banner">
   <div class="contact-text">
     <h3>여전히 해결이 안 되셨나요?</h3>
-    <p>위 FAQ에서 해결하지 못한 문제는 고객성공팀으로 문의해 주세요.<br>문의 시 오류 메시지, 사용 환경, 재현 단계를 함께 전달하시면 더 빠르게 도움드릴 수 있습니다.</p>
+    <p>위 FAQ에서 해결하지 못한 문제는 고객성공팀으로 문의해 주세요.<br>문의 시 오류 메시지, 사용 환경, 재현 단계를 함께 전달해 주세요.</p>
   </div>
   <div class="contact-btns">
     <a href="mailto:csm@mobidoo.co.kr" class="contact-btn primary" target="_blank" rel="noopener noreferrer">📧 이메일 문의</a>
     <a href="https://pf.kakao.com/_CKxeSG" class="contact-btn secondary" target="_blank" rel="noopener noreferrer">💬 카카오 채널</a>
   </div>
 </div>
+
+<!-- 다음 페이지 -->
+<a href="/docs/saucelive-player-web-advanced-release-notes" class="nav-next">
+  <div>
+    <div class="nav-next-label">다음 단계</div>
+    <div class="nav-next-title">📝 릴리즈 노트 — 버전별 변경 이력</div>
+  </div>
+  <div class="nav-next-arrow">→</div>
+</a>
 </div>
 </body>
 </html>

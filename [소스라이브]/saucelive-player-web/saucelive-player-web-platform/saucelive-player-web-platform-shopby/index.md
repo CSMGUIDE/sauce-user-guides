@@ -1,5 +1,6 @@
 ---
 title: 샵바이 연동
+excerpt: '샵바이 연동은 **플레이어 설치·회원 연동 → 플로팅 플레이어 → 상품 연동** 순으로 진행합니다.'
 deprecated: false
 hidden: true
 icon: 💬
@@ -63,7 +64,6 @@ body {
    --code-bg: #11151f;
    --code-comment: #7d8da3;
  }
- [data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
  [data-color-mode="dark"] .sl-wrap .toc{ background: var(--surface); }
  @media (prefers-color-scheme: dark){
    [data-color-mode="system"] .sl-wrap{
@@ -89,7 +89,6 @@ body {
    --code-bg: #11151f;
    --code-comment: #7d8da3;
    }
-   [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
    [data-color-mode="system"] .sl-wrap .toc{ background: var(--surface); }
  }
 
@@ -120,21 +119,14 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
+/* ── 페이지 메타 바 ──
+   타이틀과 리드 문단은 ReadMe 네이티브(frontmatter title / excerpt)가 담당한다.
+   여기엔 '시작하기 전에 판단할 정보'(소요 시간·사전 조건)만 둔다. */
+.page-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
-}
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 560px; line-height: 1.7; }
-.intro-meta {
-  display: flex; gap: 10px; flex-wrap: wrap;
-  margin-top: 16px;
+  margin-bottom: 30px;
 }
 .meta-chip {
   display: flex; align-items: center; gap: 6px;
@@ -460,17 +452,42 @@ body {
   color: var(--code-text) !important;
 }
 
+
+
+/* ── ReadMe .markdown-body ul/ol/li+li 오버라이드 방어 (R23) ── */
+.sl-wrap.sl-wrap .step-list,
+.sl-wrap.sl-wrap .toc ol{
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 0 !important;
+}
+.sl-wrap.sl-wrap .step-list > li + li,
+.sl-wrap.sl-wrap .toc ol > li + li{ margin-top: 0 !important; }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 <body>
-<div class="sl-wrap">
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 
-<div class="intro">
-  <p>샵바이에 소스라이브 플레이어를 연동하는 방법을 <strong>플레이어 설치·회원 연동 → 플로팅 플레이어 → 상품 연동</strong> 순으로 안내합니다.</p>
-  <div class="intro-meta">
+<div class="page-meta">
     <div class="meta-chip"><span>🛒</span> 샵바이</div>
     <div class="meta-chip"><span>📦</span> SauceLiveLib.js</div>
     <div class="meta-chip"><span>💡</span> platform 파라미터 없음</div>
-  </div>
 </div>
 
 <!-- 목차 -->
@@ -479,15 +496,15 @@ body {
 <div class="section-title">샵바이 연동 가이드</div>
 <p class="section-sub">샵바이 연동은 아래 항목으로 구성됩니다. 상품 연동은 필요 시 별도로 진행합니다.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
-<a href="/docs/saucelive-player-web-platform-shopby-install" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
+<a href="/docs/saucelive-player-web-platform-shopby-install" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
 <div style="font-size:1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px;">플레이어 설치·회원 연동 →</div>
 <div style="font-size:.85rem;color:var(--text-mid);line-height:1.6;">공통 영역 스크립트에 코드를 넣고 JS 전역 객체로 회원 연동</div>
 </a>
-<a href="/docs/saucelive-player-web-platform-shopby-floating" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
+<a href="/docs/saucelive-player-web-platform-shopby-floating" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
 <div style="font-size:1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px;">플로팅 플레이어 →</div>
 <div style="font-size:.85rem;color:var(--text-mid);line-height:1.6;">홈 노출·setFloatingType 옵션으로 플로팅 동작 제어</div>
 </a>
-<a href="/docs/saucelive-player-web-platform-shopby-commerce" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
+<a href="/docs/saucelive-player-web-platform-shopby-commerce" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
 <div style="font-size:1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px;">상품 연동 →</div>
 <div style="font-size:.85rem;color:var(--text-mid);line-height:1.6;">샵바이 상품을 소스 어드민과 연동 (앱스토어)</div>
 </a>
@@ -497,13 +514,13 @@ body {
 <hr class="divider">
 
 <div class="section" id="features">
-  <div class="section-title">플랫폼 기능 레퍼런스</div>
+  <div class="section-title">샵바이 기능 레퍼런스</div>
   <p class="section-sub">샵바이 연동 시 자동으로 활성화되는 기본 기능을 확인합니다. 샵바이는 <code>platform</code> 파라미터를 사용하지 않아도 소스라이브가 환경을 자동으로 감지합니다.</p>
 
   <div class="feature-grid">
     <div class="feature-card">
       <div class="fc-title">📱 플로팅</div>
-      <div class="fc-desc">상품·배너 클릭 시 플레이어가 작은 창으로 전환됩니다. 확대 버튼(⤢)으로 원래 크기로 복귀. 페이지를 이동해도 계속 따라다니는 플로팅은 추가 설정이 필요합니다 — <a href="/docs/saucelive-player-web-platform-shopby-floating" target="_blank" rel="noopener noreferrer">플로팅 플레이어</a> 페이지 참고.</div>
+      <div class="fc-desc">상품·배너 클릭 시 플레이어가 작은 창으로 전환됩니다. 확대 버튼(⤢)으로 원래 크기로 복귀. 페이지를 이동해도 계속 따라다니는 플로팅은 추가 설정이 필요합니다 — <a class="sl-link" href="/docs/saucelive-player-web-platform-shopby-floating">플로팅 플레이어</a> 페이지 참고.</div>
       <span class="fc-badge auto">자동 내장</span>
     </div>
     <div class="feature-card">
@@ -544,15 +561,15 @@ body {
   </div>
 
   <div class="sub-title" style="margin-top:24px;">브릿지 이벤트 커스터마이징</div>
-  <p style="font-size:.9rem; color:var(--text-mid); margin-bottom:14px; line-height:1.65;"><strong>플레이어 설치·회원 연동</strong> 페이지의 <code>setPlatformBridge(bridge)</code>에서 상품 클릭·로그인·종료·공유 등 각 이벤트의 동작을 정의합니다. 자사몰 상황에 맞게 <code>bridge</code> 객체 안의 함수만 수정하면 됩니다.</p>
+  <p style="font-size:.9rem; color:var(--text-mid); margin-bottom:14px; line-height:1.65;"><strong>플레이어 설치·회원 연동</strong> 페이지의 <code>setPlatformBridge(bridge)</code>에서 상품 클릭·로그인·종료·공유 등 각 이벤트의 동작을 정의합니다. 자사몰 상황에 맞게 <code>bridge</code> 객체 안의 함수만 수정합니다.</p>
   <div class="note-info">
-    💡 <span>사용 가능한 브릿지 이벤트 키 전체 목록은 <a href="/docs/saucelive-player-web-bridge-payload" target="_blank" rel="noopener noreferrer"><strong>브릿지 이벤트 레퍼런스</strong></a>를 참고하세요.</span>
+    💡 <span>사용 가능한 브릿지 이벤트 키 전체 목록은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload"><strong>브릿지 이벤트 레퍼런스</strong></a>에 있습니다.</span>
   </div>
 </div>
 
 <!-- 다음 단계 -->
 
-<a href="/docs/saucelive-player-web-platform-shopby-install" class="nav-next" target="_blank" rel="noopener noreferrer">
+<a href="/docs/saucelive-player-web-platform-shopby-install" class="nav-next">
   <div>
     <div class="nav-next-label">다음 단계</div>
     <div class="nav-next-title">🧩 플레이어 설치·회원 연동</div>

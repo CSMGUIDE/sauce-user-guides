@@ -1,5 +1,6 @@
 ---
 title: 릴리즈 노트
+excerpt: '소스라이브 플레이어 Web 라이브러리 버전별 변경 이력입니다. 새 버전을 적용하기 전에 주요 변경 사항을 확인하세요.'
 icon: 📝
 deprecated: false
 hidden: false
@@ -71,21 +72,17 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
+/* ── 페이지 메타 바 ──
+   타이틀과 리드 문단은 ReadMe 네이티브(frontmatter title / excerpt)가 담당한다.
+   여기엔 '시작하기 전에 판단할 정보'(소요 시간·사전 조건)만 둔다. */
+.page-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
+  margin-bottom: 30px;
 }
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 580px; line-height: 1.7; }
 
 /* ── 인트로 메타 ── */
-.intro-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .meta-chip {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: .78rem; font-weight: 600;
@@ -288,7 +285,6 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
 }
-[data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
 @media (prefers-color-scheme: dark){
   [data-color-mode="system"] .sl-wrap{
   --bg: #0d1117;
@@ -313,20 +309,34 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
   }
-  [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
 }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 </head>
 <body>
-<div class="sl-wrap">
-<!-- 인트로 -->
-<div class="intro">
-  <p>소스라이브 플레이어 Web 라이브러리 버전별 변경 이력입니다. 새 버전을 적용하기 전에 주요 변경 사항을 확인하세요.</p>
-  <div class="intro-meta">
-    <span class="meta-chip">🌐 최신 버전: v1.11.2</span>
-    <span class="meta-chip">📅 2026-05-20</span>
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
+<div class="page-meta">
+    <span class="meta-chip">🌐 최신 버전: v1.12.0</span>
+    <span class="meta-chip">📅 2026-08-05</span>
   </div>
-</div>
+
 
 
 
@@ -334,9 +344,113 @@ body {
 
   <div class="version-block latest">
     <div class="version-meta">
+      <div class="version-num">v1.12.0</div>
+      <div class="version-date">2026-08-05</div>
+      <span class="version-badge badge-latest">Latest</span>
+    </div>
+    <div class="version-content">
+      <div class="version-title">홈 플로팅 · 플로팅 UI 레이아웃 추가</div>
+      <div class="change-list">
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-new">NEW</span>
+            <span class="change-text">
+              <code>setOnAirInit()</code> 추가 — 파트너 ID로 진행 중인 라이브 자동 선택
+              <span class="sub">라이브 ID를 지정하지 않고, 진행 중인 라이브 중 가장 최근에 시작한 라이브를 자동으로 띄웁니다. 홈처럼 노출할 라이브가 정해져 있지 않은 화면에 사용합니다. <a class="sl-link" href="/docs/saucelive-player-web-library-floating">플로팅 플레이어 가이드</a></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-new">NEW</span>
+            <span class="change-text">
+              <code>setFloatingType()</code>에 <code>layout</code> 옵션 추가 — 작은 창 UI 레이아웃 선택
+              <span class="sub">기존 버튼 구성(<code>control</code>)에 더해, LIVE 배지와 닫기 버튼만 표시하는 <code>badge</code> 레이아웃을 선택할 수 있습니다. 배지 이미지도 교체할 수 있습니다. 기본값은 <code>control</code>이라 기존 설정은 그대로 동작합니다. <strong>노출할 버튼은 <code>layout.buttonList</code>로 지정</strong>합니다.</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-changed">변경</span>
+            <span class="change-text">
+              플로팅 플레이어 위치 이동(드래그)을 기본 플로팅(<code>basic</code>)으로 제한
+              <span class="sub">스크롤 플로팅(<code>scroll</code>)은 위치가 고정됩니다. <code>position</code>으로 노출 위치를 지정하는 것은 두 모드 모두 그대로 가능합니다.</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-fixed">수정</span>
+            <span class="change-text">
+              스크롤 플로팅 전환 시 플레이어가 다시 로드되며 내부 UI가 잠시 노출되던 문제 수정
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="version-block">
+    <div class="version-meta">
+      <div class="version-num">v1.11.3</div>
+      <div class="version-date">2026-06-17</div>
+      <span class="version-badge badge-patch">Patch</span>
+    </div>
+    <div class="version-content">
+      <div class="version-title">iOS 플로팅 표시 · 안정성 개선</div>
+      <div class="change-list">
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-fixed">수정</span>
+            <span class="change-text">
+              iOS 15·16에서 스크롤 플로팅 위치가 어긋나거나 투명한 UI가 노출되던 문제 수정
+              <span class="sub">노치·홈 인디케이터 영역(safe area) 처리를 보완했습니다.</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-fixed">수정</span>
+            <span class="change-text">
+              <code>env: 'stage'</code> 설정에도 일부 요청이 운영 환경으로 전송되던 문제 수정
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-fixed">수정</span>
+            <span class="change-text">
+              선언하지 않은 브릿지 이벤트가 처리되지 않던 문제 수정
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-improved">개선</span>
+            <span class="change-text">
+              스크롤 플로팅 감지 처리 정리로 성능 개선 및 이벤트 정리 누락 대응
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="version-block">
+    <div class="version-meta">
       <div class="version-num">v1.11.2</div>
       <div class="version-date">2026-05-20</div>
-      <span class="version-badge badge-latest">Latest</span>
+      <span class="version-badge badge-patch">Patch</span>
     </div>
     <div class="version-content">
       <div class="version-title">메시지 이벤트 처리 안정화</div>
@@ -484,7 +598,7 @@ body {
             <span class="change-tag tag-new">NEW</span>
             <span class="change-text">
               플로팅 컨트롤에 <code>data-action</code> 속성 추가
-              <span class="sub">플로팅 닫기·확대·음소거·재생 버튼에 <code>data-action</code>을 부여해 Adobe Analytics 등으로 인터랙션을 태깅할 수 있습니다. 자세한 내용은 <a href="/docs/saucelive-player-web-library-floating" target="_blank" rel="noopener noreferrer">플로팅 기능</a>을 참고하세요.</span>
+              <span class="sub">플로팅 닫기·확대·음소거·재생 버튼에 <code>data-action</code>을 부여해 Adobe Analytics 등으로 인터랙션을 태깅할 수 있습니다. 자세한 내용은 <a class="sl-link" href="/docs/saucelive-player-web-library-floating">플로팅 플레이어</a>에 있습니다.</span>
             </span>
           </div>
         </div>
@@ -608,7 +722,7 @@ body {
             <span class="change-tag tag-new">NEW</span>
             <span class="change-text">
               쿠폰·슬롯배너 앱스킴(앱 전용 링크) 이벤트 추가
-              <span class="sub">WebView 환경의 앱 전용 링크 이벤트는 <a href="/docs/saucelive-player-web-bridge-payload" target="_blank" rel="noopener noreferrer">브릿지 이벤트 레퍼런스</a>에서 확인할 수 있습니다.</span>
+              <span class="sub">WebView 환경의 앱 전용 링크 이벤트는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에서 확인할 수 있습니다.</span>
             </span>
           </div>
         </div>
@@ -693,7 +807,7 @@ body {
             <span class="change-tag tag-new">NEW</span>
             <span class="change-text">
               플로팅 버튼 단일 노출 — <code>buttonList</code> 옵션
-              <span class="sub">닫기·음소거·확대 버튼 중 원하는 버튼만 노출할 수 있습니다. 자세한 내용은 <a href="/docs/saucelive-player-web-library-floating" target="_blank" rel="noopener noreferrer">플로팅 기능</a>을 참고하세요.</span>
+              <span class="sub">닫기·음소거·확대 버튼 중 원하는 버튼만 노출할 수 있습니다. 자세한 내용은 <a class="sl-link" href="/docs/saucelive-player-web-library-floating">플로팅 플레이어</a>에 있습니다.</span>
             </span>
           </div>
         </div>
@@ -741,7 +855,7 @@ body {
             <span class="change-tag tag-new">NEW</span>
             <span class="change-text">
               <code>sauceflexMoveCoupon</code> 브릿지 이벤트 추가
-              <span class="sub">쿠폰 버튼 클릭 시 쿠폰 코드·타입·링크 등을 고객사로 전달합니다. <a href="/docs/saucelive-player-web-bridge-coupon" target="_blank" rel="noopener noreferrer">쿠폰 연동</a> 가이드가 함께 신설되었습니다.</span>
+              <span class="sub">쿠폰 버튼 클릭 시 쿠폰 코드·타입·링크 등을 고객사로 전달합니다. <a class="sl-link" href="/docs/saucelive-player-web-bridge-coupon">쿠폰 연동</a> 가이드가 함께 신설되었습니다.</span>
             </span>
           </div>
         </div>

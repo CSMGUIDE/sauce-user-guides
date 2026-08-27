@@ -1,5 +1,6 @@
 ---
 title: 카페24 연동
+excerpt: '카페24 연동은 **플레이어 설치·회원 연동 → 플로팅 플레이어 → 라이브 URL 확인 → 커머스** 순으로 진행합니다.'
 deprecated: false
 hidden: true
 icon: 🏪
@@ -63,7 +64,6 @@ body {
    --code-bg: #11151f;
    --code-comment: #7d8da3;
  }
- [data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
  [data-color-mode="dark"] .sl-wrap .toc{ background: var(--surface); }
  @media (prefers-color-scheme: dark){
    [data-color-mode="system"] .sl-wrap{
@@ -89,7 +89,6 @@ body {
    --code-bg: #11151f;
    --code-comment: #7d8da3;
    }
-   [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
    [data-color-mode="system"] .sl-wrap .toc{ background: var(--surface); }
  }
 
@@ -120,21 +119,14 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
+/* ── 페이지 메타 바 ──
+   타이틀과 리드 문단은 ReadMe 네이티브(frontmatter title / excerpt)가 담당한다.
+   여기엔 '시작하기 전에 판단할 정보'(소요 시간·사전 조건)만 둔다. */
+.page-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
-}
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 560px; line-height: 1.7; }
-.intro-meta {
-  display: flex; gap: 10px; flex-wrap: wrap;
-  margin-top: 16px;
+  margin-bottom: 30px;
 }
 .meta-chip {
   display: flex; align-items: center; gap: 6px;
@@ -481,23 +473,48 @@ input[type="radio"] { display: none; }
   color: var(--code-text) !important;
 }
 
+
+
+/* ── ReadMe .markdown-body ul/ol/li+li 오버라이드 방어 (R23) ── */
+.sl-wrap.sl-wrap .step-list,
+.sl-wrap.sl-wrap .toc ol{
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 0 !important;
+}
+.sl-wrap.sl-wrap .step-list > li + li,
+.sl-wrap.sl-wrap .toc ol > li + li{ margin-top: 0 !important; }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 </head>
 <body>
-<div class="sl-wrap">
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 
 <!-- ① 인트로 -->
-<div class="intro">
-  <p>카페24에 소스라이브 플레이어를 연동하는 방법을 <strong>플레이어 설치·회원 연동 → 플로팅 플레이어 → 라이브 URL 확인 → 커머스</strong> 순으로 안내합니다.</p>
-  <div class="intro-meta">
+<div class="page-meta">
     <div class="meta-chip"><span>🛒</span> 카페24</div>
     <div class="meta-chip"><span>📦</span> SauceLiveLib.js</div>
     <div class="meta-chip"><span>🔑</span> platform: CAFE24</div>
-  </div>
 </div>
 
 <div class="section">
-  <div class="section-title">시작 전 준비 — 상점 아이디 전달</div>
+  <div class="section-title">시작 전 상점 아이디 전달</div>
   <p class="section-sub">카페24와 소스라이브를 연동하려면 가장 먼저 <strong>카페24 상점 아이디</strong>를 모비두 담당자에게 전달해야 합니다. 담당자가 상점 아이디를 소스라이브 파트너 계정에 등록하면 이후 상품·주문 연동 기능을 사용할 수 있습니다. (보통 최초 계정 발급 시 제출하는 사전 설문지로 전달됩니다.)</p>
   <div class="note-info">
     💡 <span><strong>상점 아이디</strong>는 카페24 도메인 앞부분입니다. 예) <code>https://saucelive.cafe24.com</code> → 상점 아이디 <code>saucelive</code>. 카페24 대표운영자 로그인 아이디와 같습니다.</span>
@@ -517,30 +534,30 @@ input[type="radio"] { display: none; }
   <p class="section-sub">카페24 연동은 아래 항목으로 구성됩니다. 커머스(상품·주문·쿠폰)는 필요 시 별도로 진행합니다.</p>
   <div style="font-size:.72rem;font-weight:800;letter-spacing:.4px;color:var(--brand);margin:4px 0 8px;">기본 연동</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:20px;">
-    <a href="/docs/saucelive-player-web-platform-cafe24-install" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
+    <a href="/docs/saucelive-player-web-platform-cafe24-install" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
       <div style="font-size:1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px;">플레이어 설치·회원 연동 →</div>
       <div style="font-size:.85rem;color:var(--text-mid);line-height:1.6;">전용 페이지를 만들어 플레이어를 노출하고 로그인 회원을 자동 연동</div>
     </a>
-    <a href="/docs/saucelive-player-web-platform-cafe24-floating" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
+    <a href="/docs/saucelive-player-web-platform-cafe24-floating" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
       <div style="font-size:1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px;">플로팅 플레이어 →</div>
       <div style="font-size:.85rem;color:var(--text-mid);line-height:1.6;">작은 창으로 따라다니는 플로팅 플레이어 구현</div>
     </a>
-    <a href="/docs/saucelive-player-web-platform-cafe24-live-url" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
+    <a href="/docs/saucelive-player-web-platform-cafe24-live-url" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
       <div style="font-size:1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px;">라이브 URL 확인·사용 →</div>
       <div style="font-size:.85rem;color:var(--text-mid);line-height:1.6;">소스 어드민에서 라이브 URL 확인·노출</div>
     </a>
   </div>
   <div style="font-size:.72rem;font-weight:800;letter-spacing:.4px;color:var(--dev);margin:4px 0 8px;">커머스</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
-    <a href="/docs/saucelive-player-web-platform-cafe24-product" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
+    <a href="/docs/saucelive-player-web-platform-cafe24-product" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
     <div style="font-size:1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px;">상품 연동 →</div>
     <div style="font-size:.85rem;color:var(--text-mid);line-height:1.6;">카페24 상품을 소스 어드민으로 연동해 라이브에 노출</div>
     </a>
-    <a href="/docs/saucelive-player-web-platform-cafe24-order" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
+    <a href="/docs/saucelive-player-web-platform-cafe24-order" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
     <div style="font-size:1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px;">주문 연동 →</div>
     <div style="font-size:.85rem;color:var(--text-mid);line-height:1.6;">라이브 주문 데이터를 소스 어드민으로 연동해 매출 분석</div>
     </a>
-    <a href="/docs/saucelive-player-web-platform-cafe24-coupon" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
+    <a href="/docs/saucelive-player-web-platform-cafe24-coupon" style="display:block;padding:16px 18px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);">
     <div style="font-size:1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px;">쿠폰 설정 →</div>
     <div style="font-size:.85rem;color:var(--text-mid);line-height:1.6;">라이브 중 시청자에게 쿠폰을 발급</div>
     </a>
@@ -550,13 +567,13 @@ input[type="radio"] { display: none; }
 <hr class="divider">
 
 <div class="section" id="features">
-  <div class="section-title">플랫폼 기능 레퍼런스</div>
+  <div class="section-title">카페24 기능 레퍼런스</div>
   <p class="section-sub"><code>platform: 'CAFE24'</code>로 초기화하면 카페24 환경에 맞는 기본 동작이 자동으로 활성화됩니다. 아래 기능 중 대부분은 별도 코드 없이 동작하며, <strong>커스텀 플로팅·쿠폰</strong>은 추가 설정이 필요합니다(각 상세 페이지 참고).</p>
 
   <div class="feature-grid">
     <div class="feature-card">
       <div class="fc-title">📱 플로팅</div>
-      <div class="fc-desc">모바일에서 상품·배너 클릭 시 플레이어가 작은 창으로 전환됩니다. 확대 버튼(⤢)으로 원래 크기로 복귀. 상품 링크는 (PC·외부 URL이 아니라) 같은 쇼핑몰 도메인의 모바일 상품 페이지 URL로 등록해야 플로팅에서 정상 이동합니다. 페이지를 이동해도 계속 따라다니는 <strong>커스텀 플로팅</strong>은 <code>layout.html</code> 설치가 필요합니다 — 자세히는 <a href="/docs/saucelive-player-web-platform-cafe24-floating" target="_blank" rel="noopener noreferrer">플로팅 플레이어</a> 페이지를 참고하세요.</div>
+      <div class="fc-desc">모바일에서 상품·배너 클릭 시 플레이어가 작은 창으로 전환됩니다. 확대 버튼(⤢)으로 원래 크기로 복귀. 상품 링크는 (PC·외부 URL이 아니라) 같은 쇼핑몰 도메인의 모바일 상품 페이지 URL로 등록해야 플로팅에서 정상 이동합니다. 페이지를 이동해도 계속 따라다니는 <strong>커스텀 플로팅</strong>은 <code>layout.html</code> 설치가 필요합니다 — 자세히는 <a class="sl-link" href="/docs/saucelive-player-web-platform-cafe24-floating">플로팅 플레이어</a> 페이지에 있습니다.</div>
       <span class="fc-badge auto">자동 내장</span>
     </div>
     <div class="feature-card">
@@ -566,7 +583,7 @@ input[type="radio"] { display: none; }
     </div>
     <div class="feature-card">
       <div class="fc-title">🎟️ 쿠폰</div>
-      <div class="fc-desc">라이브 중 쿠폰 발급 기능. 카페24 쿠폰 설정 후 소스 어드민 편성에 등록 필요. 클릭 이벤트는 쿠폰 다운로드로 설정. 자세히는 <a href="/docs/saucelive-player-web-platform-cafe24-coupon" target="_blank" rel="noopener noreferrer">쿠폰 설정</a> 페이지 참고.</div>
+      <div class="fc-desc">라이브 중 쿠폰 발급 기능. 카페24 쿠폰 설정 후 소스 어드민 편성에 등록 필요. 클릭 이벤트는 쿠폰 다운로드로 설정. 자세히는 <a class="sl-link" href="/docs/saucelive-player-web-platform-cafe24-coupon">쿠폰 설정</a> 페이지 참고.</div>
       <span class="fc-badge opt">설정 필요</span>
     </div>
     <div class="feature-card">
@@ -601,11 +618,11 @@ input[type="radio"] { display: none; }
 window.SauceLiveLib.<span class="fn">setPlatformBridge</span>(bridge);</pre>
   </div>
   <div class="note-info">
-    💡 <span>사용 가능한 브릿지 이벤트 키 전체 목록은 <a href="/docs/saucelive-player-web-bridge-payload" target="_blank" rel="noopener noreferrer"><strong>브릿지 이벤트 레퍼런스</strong></a>를 참고하세요.</span>
+    💡 <span>사용 가능한 브릿지 이벤트 키 전체 목록은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload"><strong>브릿지 이벤트 레퍼런스</strong></a>에 있습니다.</span>
   </div>
 </div>
 
-<a href="/docs/saucelive-player-web-platform-cafe24-install" class="nav-next" target="_blank" rel="noopener noreferrer">
+<a href="/docs/saucelive-player-web-platform-cafe24-install" class="nav-next">
   <div>
     <div class="nav-next-label">다음 단계</div>
     <div class="nav-next-title">🧩 플레이어 설치</div>

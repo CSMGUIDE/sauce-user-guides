@@ -1,5 +1,5 @@
 ---
-title: APP 개발 가이드
+title: APP 개발 가이드 (기타)
 excerpt: ''
 deprecated: false
 hidden: false

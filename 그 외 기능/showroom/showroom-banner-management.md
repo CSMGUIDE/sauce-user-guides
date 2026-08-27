@@ -49,8 +49,6 @@ next:
 **STEP 3.** **등록**을 클릭하면 배너 그룹이 생성됩니다.
 
 <Callout icon="📘" theme="info">
-  ###
-
   배너 그룹은 최대 20개까지 추가할 수 있습니다.
 </Callout>
 
@@ -106,8 +104,6 @@ next:
 **STEP 6.** **추가 설정**을 **사용함**으로 선택하면 라이브 설명, 버튼, 상품 등 추가 요소를 함께 노출할 수 있습니다.
 
 <Callout icon="📘" theme="info">
-  ###
-
   **사용안함** 선택 시 **STEP 7. 공개 상태** 항목으로 이동합니다.
 </Callout>
 
@@ -138,12 +134,6 @@ next:
 ## 구성 요소
 
 라이브 배너는 다음과 같은 요소로 구성됩니다.
-
-<Callout icon="🍀" theme="success">
-  ### 수정님, 아래 영상 콘트롤러를 넣을 수 있을까요 ? 영상 콘트롤러는 라이브 종료 후에만 나타나나요?!
-
-
-</Callout>
 
 
 <Image src="https://files.readme.io/1dc6826e8346a80bc74e3328e724530b5eb5be695f89d5c3aa315fc135f3d421-Frame_1171276233.png" align="center" />
@@ -280,8 +270,6 @@ next:
         라이브 시작 알림 받기 기능을 사용 시 자동 노출됩니다.
 
         <Callout icon="📘" theme="info">
-          ###
-
           쇼룸에서의 알림 받기 구현은 [쇼룸 Web 개발 가이드 - 라이브 알림 기능 사용법](https://docs.sauce.im/docs/showroom-notification-guide) 에서 확인할 수 있습니다.
         </Callout>
       </td>
@@ -420,8 +408,6 @@ next:
 </Table>
 
 <Callout icon="📘" theme="info">
-  ###
-
   **라이브 이벤트 뱃지**와 **라이브 상태 뱃지**, **알림 받기** 버튼 색상은 [쇼룸 > 테마설정 > 공통 스타일 > 라이브 뱃지, 알림, 이벤트 색상 설정](https://docs.sauce.im/docs/getting-started?isFramePreview=true#%ED%85%8C%EB%A7%88-%EC%84%A4%EC%A0%95)과 동일한 색으로 노출됩니다.
 </Callout>
 
@@ -448,8 +434,6 @@ next:
 **STEP 3.** **등록**을 클릭하면 배너 그룹이 생성됩니다.
 
 <Callout icon="📘" theme="info">
-  ###
-
   배너 그룹은 최대 20개까지 추가할 수 있습니다.
 </Callout>
 
@@ -479,8 +463,6 @@ next:
 - **링크** : **사용함** 또는 **사용안함**을 선택합니다. 사용한다면 배너 클릭 시, 이동 URL과 방법을 선택합니다.
   - **Web URL** : 배너 클릭 시 입력 링크로 이동할 수 있으며 **현재창 이동** 또는 **새창 이동** 중 선택합니다.
     <Callout icon="📘" theme="info">
-      ###
-
       - 링크는 http\:// 포함 형태로 입력합니다.
         - 쇼룸에서는 앱 스킴 기능이 지원되지 않습니다.
     </Callout>
@@ -519,8 +501,6 @@ next:
 - 설정한 기간이 되면, 배너가 쇼룸에 노출됩니다.
 
 <Callout icon="📘" theme="info">
-  ###
-
   각 배너마다 공개 기간을 다르게 설정하려면, [배너 상세 페이지](https://docs.sauce.im/v2.0_260415release/docs/showroom-vod?isFramePreview=true#%EB%B0%B0%EB%84%88-%EB%AA%A9%EB%A1%9D%EA%B3%BC-%EC%83%81%EC%84%B8)에서 하위 개별 콘텐츠의 공개 기간을 지정합니다.
 </Callout>
 

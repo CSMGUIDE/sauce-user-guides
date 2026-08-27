@@ -1,5 +1,6 @@
 ---
 title: 플레이어 설치·회원 연동
+excerpt: '샵바이 서비스어드민의 외부 스크립트 > 공통 영역 스크립트에 코드를 한 번 넣어 PC·모바일 전체에 플레이어를 노출하고, 샵바이 JS 전역 객체로 회원을 자동 연동합니다.'
 deprecated: false
 hidden: true
 icon: 🧩
@@ -63,7 +64,6 @@ body {
    --code-bg: #11151f;
    --code-comment: #7d8da3;
  }
- [data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
  [data-color-mode="dark"] .sl-wrap .toc{ background: var(--surface); }
  @media (prefers-color-scheme: dark){
    [data-color-mode="system"] .sl-wrap{
@@ -89,7 +89,6 @@ body {
    --code-bg: #11151f;
    --code-comment: #7d8da3;
    }
-   [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
    [data-color-mode="system"] .sl-wrap .toc{ background: var(--surface); }
  }
 
@@ -120,21 +119,14 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
+/* ── 페이지 메타 바 ──
+   타이틀과 리드 문단은 ReadMe 네이티브(frontmatter title / excerpt)가 담당한다.
+   여기엔 '시작하기 전에 판단할 정보'(소요 시간·사전 조건)만 둔다. */
+.page-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
-}
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 560px; line-height: 1.7; }
-.intro-meta {
-  display: flex; gap: 10px; flex-wrap: wrap;
-  margin-top: 16px;
+  margin-bottom: 30px;
 }
 .meta-chip {
   display: flex; align-items: center; gap: 6px;
@@ -460,27 +452,52 @@ body {
   color: var(--code-text) !important;
 }
 
+
+
+/* ── ReadMe .markdown-body ul/ol/li+li 오버라이드 방어 (R23) ── */
+.sl-wrap.sl-wrap .step-list,
+.sl-wrap.sl-wrap .toc ol{
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 0 !important;
+}
+.sl-wrap.sl-wrap .step-list > li + li,
+.sl-wrap.sl-wrap .toc ol > li + li{ margin-top: 0 !important; }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 <body>
-<div class="sl-wrap">
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 
-<div class="intro">
-<p>샵바이 서비스어드민의 외부 스크립트 > 공통 영역 스크립트에 코드를 한 번 넣어 PC·모바일 전체에 플레이어를 노출하고, 샵바이 JS 전역 객체로 회원을 자동 연동하는 방법을 안내합니다.</p>
-<div class="intro-meta">
+<div class="page-meta">
 <div class="meta-chip"><span>🛒</span> 샵바이</div>
 <div class="meta-chip"><span>📦</span> SauceLiveLib.js</div>
 <div class="meta-chip"><span>💡</span> platform 파라미터 없음</div>
 </div>
-</div>
 
 <div class="section" id="install">
-  <div class="section-title">플레이어 설치와 회원 연동</div>
+  <div class="section-title">플레이어 설치·회원 연동</div>
   <p class="section-sub">샵바이는 별도 페이지 파일을 만들지 않습니다. 서비스어드민의 <strong>외부 서비스 설정 &gt; 외부 스크립트 &gt; 공통 영역 스크립트</strong>에 코드를 한 번 넣으면 전 페이지에 적용되고, 홈(<code>/</code>)에 <code>?broadcastId=라이브ID</code>로 접속하면 플레이어가 노출됩니다. 회원 정보는 샵바이가 제공하는 JS 전역 객체 <code>sb.profile</code>로 전달합니다.</p>
 
   <div class="diff-box" style="margin-bottom: 20px;">
     <div class="diff-title">🔑 샵바이 연동의 세 가지 특이사항</div>
     <p><strong>① 공통 영역 스크립트로 전역 삽입.</strong> 스킨 파일을 수정하지 않고 <strong>외부 스크립트</strong> 한 곳에 넣습니다. URL에 <code>broadcastId</code>가 있으면 <code>document.body</code>를 마운트(<code>id="sauce_live"</code>)로 사용하므로 별도 마운트 <code>&lt;div&gt;</code>가 필요 없습니다.<br>
-    <strong>② platform 파라미터 없음.</strong> 다른 플랫폼과 달리 <code>setInit()</code>에 <code>platform</code>을 지정하지 않습니다.<br>
+    <strong>② platform 파라미터 없음.</strong> 다른 웹빌더와 달리 <code>setInit()</code>에 <code>platform</code>을 지정하지 않습니다.<br>
     <strong>③ JS 전역 객체로 회원 조회.</strong> 샵바이는 페이지 로드 시 <code>sb.profile</code> 객체를 자동으로 주입합니다. 별도 API 호출이나 치환 태그 없이 회원 정보를 읽을 수 있습니다.</p>
   </div>
 
@@ -620,7 +637,7 @@ body {
 <!-- ③ 플로팅 구현 -->
 <!-- ──────────────────────────────────────── -->
 
-<a href="/docs/saucelive-player-web-platform-shopby-floating" class="nav-next" target="_blank" rel="noopener noreferrer">
+<a href="/docs/saucelive-player-web-platform-shopby-floating" class="nav-next">
   <div>
     <div class="nav-next-label">다음 단계</div>
     <div class="nav-next-title">🪟 플로팅 플레이어</div>

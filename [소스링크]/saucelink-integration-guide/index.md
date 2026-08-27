@@ -1,6 +1,5 @@
-﻿---
+---
 title: 외부 연동 가이드
-slug: saucelink-integration-guide
 deprecated: false
 hidden: false
 metadata:

@@ -1,5 +1,6 @@
 ---
 title: 리워드 연동
+excerpt: '시청자가 리워드 조건을 달성하고 버튼을 클릭하면 `sauceflexMoveReward` 이벤트가 전송됩니다. 이 이벤트를 수신하여 자사몰의 리워드 API 호출, 포인트 지급, 링크 이동 등 원하는 처리를 구현할 수 있습니다.'
 icon: 🎁
 deprecated: false
 hidden: false
@@ -68,20 +69,14 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
+/* ── 페이지 메타 바 ──
+   타이틀과 리드 문단은 ReadMe 네이티브(frontmatter title / excerpt)가 담당한다.
+   여기엔 '시작하기 전에 판단할 정보'(소요 시간·사전 조건)만 둔다. */
+.page-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
-}
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 560px; line-height: 1.7; }
-.intro-meta {
-  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px;
+  margin-bottom: 30px;
 }
 .meta-chip {
   display: inline-flex; align-items: center; gap: 5px;
@@ -382,7 +377,6 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
 }
-[data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
 @media (prefers-color-scheme: dark){
   [data-color-mode="system"] .sl-wrap{
   --bg: #0d1117;
@@ -407,20 +401,41 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
   }
-  [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
 }
+/* ── R29 방어: ReadMe .markdown-body table { display:block } 무력화 ──
+   main.css 가 모든 <table> 을 display:block 으로 만든다. 그러면 내부에
+   anonymous table box 가 생겨 **셀이 내용 크기로 축소**되고, width:100% 는
+   block 인 <table> 에만 적용돼 표가 좁게 그려진다.
+   내용이 긴 표는 우연히 넓어 보여 눈에 안 띄지만, 셀이 짧은 표에서 바로 드러난다.
+   ReadMe 자신도 .rdmd-table table { display:table } 로 되돌린다. */
+.sl-wrap.sl-wrap .param-table{ display: table !important; width: 100% !important; }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 </head>
 <body>
-<div class="sl-wrap">
-<!-- 인트로 -->
-<div class="intro">
-  <p>시청자가 리워드 조건을 달성하고 버튼을 클릭하면 <code>sauceflexMoveReward</code> 이벤트가 전송됩니다. 이 이벤트를 수신하여 자사몰의 리워드 API 호출, 포인트 지급, 링크 이동 등 원하는 처리를 구현할 수 있습니다.</p>
-  <div class="intro-meta">
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
+<div class="page-meta">
     <div class="meta-chip"><span>⏱</span> 예상 소요 시간: 20분</div>
-    <div class="meta-chip"><span>📋</span> 선행 조건: <a href="/docs/saucelive-player-web-bridge" target="_blank" rel="noopener noreferrer">브릿지 이벤트 연동</a> 완료</div>
+
+    <div class="meta-chip"><span>📋</span> 선행 조건: <a class="sl-link" href="/docs/saucelive-player-web-bridge">브릿지 이벤트 연동</a> 완료</div>
     <div class="meta-chip"><span>⚙️</span> 라이브콘솔에서 리워드 등록 필요</div>
-  </div>
 </div>
 
 <!-- 리워드 동작 흐름 -->
@@ -446,7 +461,7 @@ body {
     <div class="rt-row active">
       <div class="rt-num">3</div>
       <div class="rt-body">
-        <div class="rt-title">참가 후 1분 경과 — CLICK 버튼 노출</div>
+        <div class="rt-title">참가 후 1분 경과 · CLICK 버튼 노출</div>
         <div class="rt-desc">참가 클릭 이후 <strong>1분이 지나면</strong> 플레이어에 CLICK 버튼이 표시됩니다.</div>
         <div class="rt-badge">⏱ 1분 대기 필요</div>
       </div>
@@ -521,7 +536,7 @@ body {
 <!-- 구현 시나리오 -->
 <div class="section">
   <div class="section-title">처리 시나리오</div>
-  <p class="section-sub">리워드 클릭 시 로그인 상태에 따라 처리 방식이 달라집니다. 두 경우를 모두 고려하여 구현하세요.</p>
+  <p class="section-sub">리워드 클릭 시 로그인 상태에 따라 처리 방식이 달라집니다. 두 경우를 모두 처리해야 합니다.</p>
 
   <div class="scenario-cards">
     <div class="scenario-card">
@@ -665,14 +680,14 @@ body {
   </div>
 
   <div class="note-info" style="margin-top:12px;">
-    ⚡ <span><strong>디버깅 팁:</strong> 개발 단계에서는 이벤트 데이터를 먼저 로그로 찍어 전달값을 확인한 뒤 API 연동을 진행하세요.</span>
+    ⚡ <span>개발 단계에서는 이벤트 데이터를 로그로 출력해 전달값을 먼저 확인합니다. 값이 확인되면 API 연동을 붙입니다.</span>
   </div>
 </div>
 
 <!-- 전체 브릿지 이벤트 리스너 통합 예시 -->
 <div class="section">
   <div class="section-title">브릿지 이벤트 리스너 통합 예시</div>
-  <p class="section-sub">로그인 연동·상품 클릭·쿠폰·리워드를 하나의 리스너로 통합 관리하는 구조입니다. 실제 서비스에서 권장하는 패턴입니다.</p>
+  <p class="section-sub">로그인 연동·상품 클릭·쿠폰·리워드를 하나의 리스너로 통합 관리하는 구조입니다. 실제 서비스에서 많이 쓰는 구조입니다.</p>
 
   <input type="radio" id="r2env-web" name="renv2" checked style="display:none">
   <input type="radio" id="r2env-aos" name="renv2" style="display:none">
@@ -740,7 +755,9 @@ body {
 ) {
     <span class="c">// ── 로그인 연동 ─────────────────────────────────────</span>
     <span class="p">@</span><span class="fn">JavascriptInterface</span>
-    <span class="k">fun</span> <span class="fn">sauceflexMoveLogin</span>() {
+    <span class="k">fun</span> <span class="fn">sauceflexMoveLogin</span>(payload: String?) {
+        <span class="k">val</span> params    = JSONObject(payload ?: <span class="s">"{}"</span>)
+        <span class="k">val</span> shopId    = params.<span class="fn">optString</span>(<span class="s">"shopId"</span>, <span class="s">""</span>)
         <span class="k">val</span> returnUrl = webView.url ?: <span class="s">""</span>
         activity?.<span class="fn">runOnUiThread</span> {
             <span class="k">val</span> intent = Intent(context, LoginActivity::<span class="k">class</span>.java)
@@ -831,8 +848,9 @@ body {
 
     <span class="k">switch</span> message.name {
 
-    <span class="c">// 로그인 연동 — params 없음</span>
+    <span class="c">// 로그인 연동 — params(broadcastId·shopId·shopName)</span>
     <span class="k">case</span> <span class="s">"sauceflexMoveLogin"</span>:
+        <span class="k">let</span> shopId = <span class="fn">parseParams</span>()?[<span class="s">"shopId"</span>] <span class="k">as</span>? String ?? <span class="s">""</span>
         <span class="k">let</span> returnUrl = webView.url?.absoluteString ?? <span class="s">""</span>
         DispatchQueue.main.<span class="fn">async</span> {
             <span class="k">let</span> vc = LoginViewController(); vc.returnUrl = returnUrl
@@ -882,12 +900,12 @@ body {
   </div>
 
   <div class="note-green" style="margin-top:12px;">
-    ✅ <span>리워드 연동 구현이 완료되었습니다. 라이브 시작 알림이 필요하면 <a href="/docs/saucelive-player-web-bridge-notification" style="color:var(--green);font-weight:600;" target="_blank" rel="noopener noreferrer">라이브 알림 버튼 연동</a>를 이어서 확인하세요. 각 이벤트의 상세 데이터는 <a href="/docs/saucelive-player-web-bridge-payload" style="color:var(--green);font-weight:600;" target="_blank" rel="noopener noreferrer">브릿지 이벤트 레퍼런스</a>에 있습니다.</span>
+    ✅ <span>라이브 시작 알림은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-notification">라이브 알림 버튼 연동</a>에서 다룹니다. 각 이벤트의 상세 데이터는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에 있습니다.</span>
   </div>
 </div>
 
 <!-- 다음 단계 -->
-<a href="/docs/saucelive-player-web-bridge-notification" class="nav-next" target="_blank" rel="noopener noreferrer">
+<a href="/docs/saucelive-player-web-bridge-notification" class="nav-next">
   <div>
     <div class="nav-next-label">다음 단계</div>
     <div class="nav-next-title">🔔 라이브 알림 버튼 연동 — 라이브 시작 알림 신청·해제 연동</div>

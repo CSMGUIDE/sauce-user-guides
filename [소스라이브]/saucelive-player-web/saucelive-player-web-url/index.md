@@ -1,5 +1,6 @@
 ---
 title: URL 연동
+excerpt: '스크립트 설치 없이 어드민에서 발급된 라이브 URL 하나로 플레이어를 실행하는 연동 방식입니다. 개발 리소스가 제한적이거나 외부 채널 공유·빠른 검증이 목적인 경우 가장 빠르게 시작할 수 있습니다.'
 icon: 🔗
 deprecated: false
 hidden: false
@@ -70,21 +71,14 @@ body {
   color: var(--brand);
 }
 
-/* ── 인트로 ── */
-.intro {
-  padding: 0 0 28px;
+/* ── 페이지 메타 바 ──
+   타이틀과 리드 문단은 ReadMe 네이티브(frontmatter title / excerpt)가 담당한다.
+   여기엔 '시작하기 전에 판단할 정보'(소요 시간·사전 조건)만 둔다. */
+.page-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 36px;
-}
-.intro-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: .8px;
-  text-transform: uppercase; color: var(--brand); margin-bottom: 10px;
-}
-.intro h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.intro p  { font-size: 1.05rem; color: #3d4a60; max-width: 560px; line-height: 1.7; }
-.intro-meta {
-  display: flex; gap: 16px; flex-wrap: wrap;
-  margin-top: 16px;
+  margin-bottom: 30px;
 }
 .meta-chip {
   display: flex; align-items: center; gap: 6px;
@@ -429,7 +423,7 @@ body {
 }
 .flow-row {
   display: flex; align-items: center;
-  flex-wrap: wrap; gap: 0;
+  flex-wrap: wrap; gap: 10px 0;
 }
 .flow-box {
   display: flex; flex-direction: column; align-items: center;
@@ -544,7 +538,6 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
 }
-[data-color-mode="dark"] .sl-wrap .intro p{ color:#c4d2e0; }
 [data-color-mode="dark"] .sl-wrap .when-card.good .when-title{ color:#34d399; }
 @media (prefers-color-scheme: dark){
   [data-color-mode="system"] .sl-wrap{
@@ -570,27 +563,41 @@ body {
   --code-bg: #11151f;
   --code-comment: #7d8da3;
   }
-  [data-color-mode="system"] .sl-wrap .intro p{ color:#c4d2e0; }
   [data-color-mode="system"] .sl-wrap .when-card.good .when-title{ color:#34d399; }
 }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
 </style>
 </head>
 <body>
-<div class="sl-wrap">
-<!-- 인트로 -->
-<div class="intro">
-  <p>스크립트 설치 없이 어드민에서 발급된 라이브 URL 하나로 플레이어를 실행하는 연동 방식입니다. 개발 리소스가 제한적이거나 외부 채널 공유·빠른 검증이 목적인 경우 가장 빠르게 시작할 수 있습니다.</p>
-  <div class="intro-meta">
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
+<div class="page-meta">
     <div class="meta-chip"><span>⏱</span> 예상 소요 시간: 30분</div>
+
     <div class="meta-chip"><span>⚠️</span> 사전 협의 필요: 고객성공팀</div>
     <div class="meta-chip"><span>🔐</span> 회원 연동 시 JWT 필요</div>
-  </div>
 </div>
 
 <!-- ① 언제 URL 방식을 선택하나요 -->
 <div class="section">
-  <div class="section-title">언제 URL 방식을 선택하나요?</div>
-  <p class="section-sub">아래 상황 중 하나라도 해당하면 URL 방식이 적합합니다. 모두 해당하지 않는다면 라이브러리 방식을 먼저 검토하세요.</p>
+  <div class="section-title">URL 방식 선택 기준</div>
+  <p class="section-sub">아래 상황 중 하나라도 해당하면 URL 방식이 적합합니다. 모두 해당하지 않으면 라이브러리 방식이 적합합니다.</p>
 
   <div class="when-to-use">
     <div class="when-card good">
@@ -626,7 +633,7 @@ body {
 
 <!-- ② 전체 비교는 진입점(WEB 개발 가이드)으로 안내 — 중복 제거, 단일 출처화 -->
 <div class="note-info" style="margin-top:8px;">
-  ⚡ <span><strong>URL 방식과 라이브러리 방식의 전체 비교표</strong>는 <a href="/docs/saucelive-player-web" target="_blank" rel="noopener noreferrer" style="color:var(--dev);font-weight:700;">WEB 개발 가이드</a>에서 확인할 수 있습니다. 이 페이지는 URL 방식 연동에 집중합니다.</span>
+  ⚡ <span><strong>URL 방식과 라이브러리 방식의 전체 비교표</strong>는 <a class="sl-link" href="/docs/saucelive-player-web">WEB 개발 가이드</a>에서 확인할 수 있습니다. 이 페이지는 URL 방식 연동에 집중합니다.</span>
 </div>
 
 <div class="divider"></div>
@@ -645,6 +652,9 @@ body {
       <div class="url-label">플레이어 URL</div>
       <div class="url-value">https://player.sauceflex.com/broadcast/<span class="highlight">{라이브 ID}</span></div>
     </div>
+  <div class="note-info">
+    💡 <span><strong>스테이지 환경</strong>. 운영 도메인 앞에 <code>stage.</code> 를 붙입니다 — <code>https://stage.player.sauceflex.com/broadcast/{라이브 ID}</code></span>
+  </div>
     <div class="url-row">
       <div class="url-label">인증 URL</div>
       <div class="url-value">https://player.sauceflex.com/broadcast/<span class="highlight">{라이브 ID}</span>?accessToken=<span class="highlight">{JWT}</span></div>
@@ -676,7 +686,7 @@ body {
     <!-- 시나리오 A: 게스트 모드 -->
     <div class="tab-panel tab-panel-guest" style="display:block;">
       <p style="font-size:.9rem;color:var(--text-mid);line-height:1.7;margin-bottom:20px;">
-        로그인 없이 URL에 접속하면 누구나 라이브를 시청할 수 있습니다. <strong>별도 개발 작업이 필요 없으며</strong>, 어드민에서 URL을 확인하는 것만으로 바로 운영할 수 있습니다.
+        로그인 없이 URL에 접속하면 누구나 라이브를 시청할 수 있습니다. <strong>별도 개발 작업이 필요 없으며</strong>, 어드민에서 URL을 확인하면 운영할 수 있습니다.
       </p>
 
       <div class="flow-diagram">
@@ -723,7 +733,7 @@ body {
               라이브 시작 후 URL로 접속하여 정상 재생되는지 확인합니다.
             </div>
             <div class="note-green" style="margin-top:10px;">
-              ✅ <span>게스트 모드 시청은 별도 개발 없이 바로 운영 가능합니다. 채팅·쿠폰·구매 등 <strong>회원 기능은 비활성화</strong>된 상태로 제공됩니다.</span>
+              ✅ <span>게스트 모드 시청은 별도 개발 없이 운영할 수 있습니다. 채팅·쿠폰·구매 등 <strong>회원 기능은 비활성화</strong>된 상태로 제공됩니다.</span>
             </div>
           </div>
         </div>
@@ -827,7 +837,7 @@ body {
               <pre>https://player.sauceflex.com/broadcast/<span class="v">{라이브ID}</span>?accessToken=<span class="s">{JWT토큰}</span></pre>
             </div>
             <div class="note-info" style="margin-top:10px;">
-              🔐 <span>JWT 토큰은 소스라이브 어드민에서 발급받은 <strong>PEM 키</strong>로 서명해야 합니다. 토큰 생성 방법은 <a href="/docs/saucelive-player-web-library-authentication" style="color:var(--dev);font-weight:600;" target="_blank" rel="noopener noreferrer">사용자 인증 가이드</a>를 참고하세요.</span>
+              🔐 <span>JWT 토큰은 소스라이브 어드민에서 발급받은 <strong>PEM 키</strong>로 서명해야 합니다. 토큰 생성 방법은 <a class="sl-link" href="/docs/saucelive-player-web-library-authentication">사용자 인증 가이드</a>에 있습니다.</span>
             </div>
           </div>
         </div>
@@ -865,7 +875,7 @@ https://example.com/login?returnUrl=https://player.sauceflex.com/broadcast/<span
 https://player.sauceflex.com/broadcast/<span class="v">lkxxxx-xxxxxx</span>?accessToken=<span class="s">eyJhbGciOiJSUzI1NiJ9...</span></pre>
         </div>
         <div class="note">
-          ⚠️ <span><strong>accessToken 유효 기간:</strong> JWT 토큰은 발급 후 짧은 시간 내에 사용해야 합니다. 만료된 토큰으로 접속하면 인증에 실패합니다. 서버에서 리다이렉트 시점에 토큰을 생성하도록 구현하세요.</span>
+          ⚠️ <span><strong>accessToken 유효 기간:</strong> JWT 토큰은 발급 후 짧은 시간 내에 사용해야 합니다. 만료된 토큰으로 접속하면 인증에 실패합니다. 토큰은 서버에서 리다이렉트 시점에 생성합니다.</span>
         </div>
       </div>
 
@@ -950,7 +960,7 @@ https://player.sauceflex.com/broadcast/<span class="v">lkxxxx-xxxxxx</span>?acce
 <!-- ⑤ 라이브러리 방식으로 전환할 때 -->
 <div class="section">
   <div class="section-title">라이브러리 방식으로 전환할 때</div>
-  <p class="section-sub">URL 방식으로 시작했더라도, 아래 상황이 생기면 라이브러리 방식으로 전환을 검토하세요. URL 방식에서 쌓은 JWT 인증 경험은 그대로 재사용할 수 있습니다.</p>
+  <p class="section-sub">URL 방식으로 시작했더라도, 아래 상황에서는 라이브러리 방식으로 전환이 필요합니다. URL 방식에서 구현한 JWT 인증은 그대로 재사용합니다.</p>
 
   <div class="upgrade-triggers">
     <div class="upgrade-trigger">
@@ -972,12 +982,12 @@ https://player.sauceflex.com/broadcast/<span class="v">lkxxxx-xxxxxx</span>?acce
   </div>
 
   <div class="note-info">
-    🔄 <span><strong>전환 부담은 낮습니다.</strong> URL 방식에서 이미 구현한 JWT 생성 로직은 라이브러리 방식의 <code>setMemberToken()</code>에서 그대로 재사용할 수 있습니다. <a href="#" style="color:var(--dev);font-weight:600;">라이브러리 연동 가이드 →</a></span>
+    🔄 <span><strong>두 방식 사이 전환.</strong> URL 방식에서 구현한 JWT 생성 로직은 라이브러리 방식의 <code>setMemberToken()</code>에서 그대로 재사용합니다. <a class="sl-link" href="/docs/saucelive-player-web-library">라이브러리 연동 가이드</a></span>
   </div>
 </div>
 
 <!-- 다음 단계 -->
-<a href="/docs/saucelive-player-web-bridge" class="nav-next" target="_blank" rel="noopener noreferrer">
+<a href="/docs/saucelive-player-web-bridge" class="nav-next">
   <div>
     <div class="nav-next-label">다음 단계</div>
     <div class="nav-next-title">🌉 브릿지 이벤트 연동 — 플레이어와 자사몰 간 이벤트 연동하기</div>

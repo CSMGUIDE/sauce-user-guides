@@ -128,7 +128,7 @@ metadata:
 <div class="sauce-wrapper">
 
   <!-- 플레이북 배너 -->
-  <a href="https://www.app.guideflo.com/workspace/3114/process/917" target="_blank" class="guide-card playbook-full">
+  <a href="https://www.app.guideflo.com/workspace/3114/process/917" target="_blank" class="guide-card playbook-full" style="display:none;>
     <div class="step-label" style="background-color: #ff5f00; color: #ffffff;">STEP BY STEP</div>
     <div class="title-text" style="font-size: 18px;">메이크샵 연동 마스터 플레이북 <span style="float:right; color:#ff5f00;">→</span></div>
     <div class="desc-text" style="height: auto;">앱 설치부터 첫 라이브 방송 송출까지 모든 과정을 단계별로 안내합니다.</div>
@@ -144,7 +144,7 @@ metadata:
     <a href="https://docs.sauce.im/docs/makeshop-saucelive" target="_blank" class="guide-card">
       <div class="card-header">
         <div class="icon-bg">
-          <svg viewBox="0 0 448 512"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"/></svg>
+          <svg viewBox="0 0 448 512"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"></path></svg>
         </div>
         <div class="title-area">
           <div class="step-label">STEP 1</div>
@@ -158,7 +158,7 @@ metadata:
     <a href="https://docs.sauce.im/docs/makeshop-product" target="_blank" class="guide-card">
       <div class="card-header">
         <div class="icon-bg">
-          <svg viewBox="0 0 448 512"><path d="M160 112c0-35.3 28.7-64 64-64s64 28.7 64 64v48H160v-48zm-48 48H48c-26.5 0-48 21.5-48 48V416c0 53 43 96 96 96H352c53 0 96-43 96-96V208c0-26.5-21.5-48-48-48H336V112C336 50.1 285.9 0 224 0S112 50.1 112 112v48zm24 48a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm152 24a24 24 0 1 1 48 0 24 24 0 1 1-48 0z"/></svg>
+          <svg viewBox="0 0 448 512"><path d="M160 112c0-35.3 28.7-64 64-64s64 28.7 64 64v48H160v-48zm-48 48H48c-26.5 0-48 21.5-48 48V416c0 53 43 96 96 96H352c53 0 96-43 96-96V208c0-26.5-21.5-48-48-48H336V112C336 50.1 285.9 0 224 0S112 50.1 112 112v48zm24 48a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm152 24a24 24 0 1 1 48 0 24 24 0 1 1-48 0z"></path></svg>
         </div>
         <div class="title-area">
           <div class="step-label">STEP 2</div>
@@ -180,7 +180,7 @@ metadata:
     <a href="https://docs.sauce.im/docs/makeshop-showroom" target="_blank" class="guide-card">
       <div class="card-header">
         <div class="icon-bg">
-          <svg viewBox="0 0 576 512"><path d="M528 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-352 96h224v64H176v-64zm224 256H176v-64h224v64zm0-96H176v-64h224v64z"/></svg>
+          <svg viewBox="0 0 576 512"><path d="M528 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-352 96h224v64H176v-64zm224 256H176v-64h224v64zm0-96H176v-64h224v64z"></path></svg>
         </div>
         <div class="title-area">
           <span class="title-text">쇼룸 연동</span>
@@ -193,5 +193,3 @@ metadata:
 
 </div>
 `}</HTMLBlock>
-
-<br />
