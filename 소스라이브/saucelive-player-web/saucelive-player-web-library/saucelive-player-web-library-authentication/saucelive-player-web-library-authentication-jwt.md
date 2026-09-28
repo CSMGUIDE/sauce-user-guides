@@ -1,0 +1,712 @@
+---
+title: JWT 인증
+excerpt: '서버에서 RS256 개인키로 서명한 토큰으로 사용자를 인증합니다. ID 위변조를 방지하며, 대부분의 실제 서비스에 권장하는 방식입니다.'
+icon: 🔐
+deprecated: false
+hidden: false
+metadata:
+  robots: index
+---
+
+<HTMLBlock>{`
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JWT 인증 — 소스라이브 플레이어</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+
+html { scroll-behavior: smooth; }
+body {
+  --brand: #FF5F00;
+  --brand-light: rgba(255,95,0,0.06);
+  --brand-border: rgba(255,95,0,0.2);
+  --dev: #6366f1;
+  --dev-light: rgba(99,102,241,0.07);
+  --green: #10b981;
+  --green-light: rgba(16,185,129,0.07);
+  --amber: #f59e0b;
+  --amber-light: rgba(245,158,11,0.07);
+  --red: #ef4444;
+  --red-light: rgba(239,68,68,0.06);
+  --surface: #fff;
+  --bg: #f8fafc;
+  --border: #e8edf3;
+  --text-dark: #1a2332;
+  --text-mid: #52627a;
+  --text-light: #9aaab8;
+  --code-bg: #1e2637;
+  --code-text: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+.sl-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+.sl-wrap a, .sl-wrap a:link, .sl-wrap a:visited, .sl-wrap a:hover, .sl-wrap a:active, .sl-wrap a:focus{
+  text-decoration: none !important;
+  color: inherit !important;
+}
+.sl-wrap code{
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: .88em;
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: var(--brand);
+}
+
+/* ── 페이지 메타 바 ──
+   타이틀과 리드 문단은 ReadMe 네이티브(frontmatter title / excerpt)가 담당한다.
+   여기엔 '시작하기 전에 판단할 정보'(소요 시간·사전 조건)만 둔다. */
+.page-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+
+/* ── 인트로 메타 ── */
+.meta-chip span { font-size: 14px; }
+.meta-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .82rem; font-weight: 600; color: var(--text-mid);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px;
+}
+
+/* ── 섹션 ── */
+.section { margin-bottom: 44px; }
+.section-title {
+  font-size: 1.1rem; font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px; height: 18px;
+  background: var(--brand);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.section-sub {
+  font-size: .92rem; color: var(--text-mid);
+  margin-bottom: 16px; line-height: 1.7;
+  padding-left: 11px;
+}
+
+/* ── 인증 방식 선택 카드 ── */
+.auth-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.auth-card {
+  padding: 18px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+}
+.auth-card.recommended {
+  border-color: var(--brand);
+  background: var(--brand-light);
+}
+.auth-card-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.auth-emoji { font-size: 20px; }
+.auth-rec-tag {
+  font-size: 10px; font-weight: 800;
+  color: var(--brand); background: rgba(255,95,0,.12);
+  padding: 2px 8px; border-radius: 20px;
+  letter-spacing: .4px; text-transform: uppercase;
+}
+.auth-card h3 { font-size: .95rem; font-weight: 800; margin-bottom: 5px; }
+.auth-card p { font-size: .83rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 10px; }
+.auth-pill-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+.auth-pill {
+  font-size: .75rem; font-weight: 600;
+  padding: 2px 9px; border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--text-mid);
+}
+.auth-pill.good { background: var(--green-light); color: var(--green); border-color: rgba(16,185,129,.2); }
+.auth-pill.warn { background: var(--amber-light); color: var(--amber); border-color: rgba(245,158,11,.2); }
+
+/* ── 비교 테이블 ── */
+.compare-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: .88rem;
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+.compare-table th {
+  padding: 11px 14px;
+  background: var(--bg);
+  font-weight: 700;
+  color: var(--text-mid);
+  text-align: left;
+  border-bottom: 1.5px solid var(--border);
+  font-size: .82rem;
+  white-space: nowrap;
+}
+.compare-table th.brand { color: var(--brand); }
+.compare-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-mid);
+  vertical-align: middle;
+  line-height: 1.6;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+/* 인증 방식 비교 — 카드 내용을 헤더로 통합 (merged) */
+.compare-table { min-width: 680px; }
+.compare-table thead th { vertical-align: top; }
+.compare-table thead th:not(:first-child) { white-space: normal; min-width: 150px; }
+.ct-head { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 6px; }
+.ct-emoji { font-size: 16px; }
+.ct-name { font-size: .9rem; font-weight: 800; color: var(--text-dark); }
+.compare-table th.brand .ct-name { color: var(--brand); }
+.ct-rec { font-size: 9px; font-weight: 800; color: var(--brand); background: rgba(255,95,0,.12); padding: 2px 7px; border-radius: 20px; letter-spacing: .3px; }
+.ct-desc { display: block; font-size: .76rem; font-weight: 400; color: var(--text-mid); line-height: 1.5; white-space: normal; }
+.compare-table td:first-child {
+  font-weight: 600; color: var(--text-dark);
+  background: var(--bg); white-space: nowrap;
+}
+.dot-yes { color: var(--green); font-weight: 700; }
+.dot-no  { color: var(--text-light); }
+
+/* ── 탭 (CSS-only) ── */
+input[type="radio"] { display: none; }
+.tab-wrap { margin-bottom: 8px; }
+.tabs {
+  display: flex; gap: 4px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 24px;
+}
+.tab-label {
+  padding: 9px 20px;
+  font-size: .9rem; font-weight: 700;
+  color: var(--text-light);
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -2px;
+  transition: color .15s, border-color .15s;
+  display: flex; align-items: center; gap: 6px;
+  white-space: nowrap;
+}
+.tab-label:hover { color: var(--brand); }
+/* 라이브 환경 fallback (CSS-only :checked 깨질 때 onclick IIFE가 .is-active 토글) */
+.sl-wrap.sl-wrap .tab-label.is-active {
+  color: var(--brand) !important;
+  border-bottom-color: var(--brand) !important;
+}
+#tab-guest:checked ~ .tabs label[for="tab-guest"], #tab-simple:checked ~ .tabs label[for="tab-simple"], #tab-jwt:checked ~ .tabs label[for="tab-jwt"], #tab-inplayer:checked ~ .tabs label[for="tab-inplayer"]{
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+.panel { display: none; }
+#tab-guest:checked    ~ .panels #p-guest, #tab-simple:checked   ~ .panels #p-simple, #tab-jwt:checked      ~ .panels #p-jwt, #tab-inplayer:checked ~ .panels #p-inplayer{ display: block; }
+
+/* ── 적합 상황 callout ── */
+.fit-callout {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 8px;
+  font-size: .88rem; color: var(--text-mid);
+  margin-bottom: 20px; line-height: 1.65;
+}
+.fit-callout.guest-fit  { background: var(--bg); border: 1.5px solid var(--border); }
+.fit-callout.simple-fit { background: var(--amber-light); border: 1.5px solid rgba(245,158,11,.25); }
+.fit-callout.jwt-fit      { background: var(--green-light); border: 1.5px solid rgba(16,185,129,.25); }
+.fit-callout.inplayer-fit { background: var(--dev-light); border: 1.5px solid rgba(99,102,241,.25); }
+.fit-callout strong { color: var(--text-dark); }
+.fit-callout.simple-fit strong { color: #b45309; }
+.fit-callout.jwt-fit    strong { color: #0d9e72; }
+.fit-callout.inplayer-fit strong { color: var(--dev); }
+
+/* ── 업그레이드 트리거 ── */
+.upgrade-triggers {
+  display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 0;
+}
+.upgrade-trigger {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 15px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+}
+.upgrade-trigger:hover { border-color: var(--dev); }
+.ut-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+.ut-text { font-size: .87rem; color: var(--text-mid); line-height: 1.6; }
+.ut-text strong { color: var(--text-dark); font-weight: 700; }
+
+/* ── 파라미터 테이블 ── */
+.param-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .87rem;
+  margin: 16px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+.param-table th:nth-child(4), .param-table td:nth-child(4) { min-width: 120px; }
+.param-table th:nth-child(5), .param-table td:nth-child(5) { min-width: 280px; }
+.param-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.param-table th {
+  padding: 10px 14px;
+  background: var(--bg);
+  font-weight: 700;
+  color: var(--text-mid);
+  text-align: left;
+  border-bottom: 1.5px solid var(--border);
+  font-size: .81rem;
+  text-transform: uppercase; letter-spacing: .3px;
+}
+.param-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-mid);
+  vertical-align: top; line-height: 1.6;
+}
+.param-table tr:last-child td { border-bottom: none; }
+.param-table td:first-child {
+  font-family: 'SF Mono','Fira Code',monospace;
+  font-size: .82rem; color: var(--brand);
+  font-weight: 600; white-space: nowrap;
+}
+.param-table td:nth-child(2) {
+  font-family: 'SF Mono','Fira Code',monospace;
+  font-size: .81rem; color: var(--dev);
+}
+.req { display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 1px 7px; border-radius: 20px;
+  background: rgba(255,95,0,.1); color: var(--brand); white-space: nowrap; }
+.opt-badge { display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 1px 7px; border-radius: 20px;
+  background: var(--bg); color: var(--text-light);
+  border: 1px solid var(--border); white-space: nowrap; }
+
+/* ── 코드 블록 ── */
+.code-block {
+  position: relative;
+  background: var(--code-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.code-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(255,255,255,.04);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.code-lang {
+  font-size: 11px; font-weight: 700; letter-spacing: .6px;
+  text-transform: uppercase; color: var(--text-light);
+}
+.copy-btn {
+  font-size: 11px; font-weight: 600;
+  color: var(--text-light);
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 6px; padding: 3px 10px;
+  cursor: pointer; transition: background .15s, color .15s;
+  font-family: inherit;
+}
+.copy-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+.copy-btn.copied { color: var(--green); border-color: var(--green); }
+.sl-wrap pre{
+  padding: 18px 20px; overflow-x: auto;
+  font-family: 'SF Mono','Fira Code','Cascadia Code',monospace;
+  font-size: .84rem; line-height: 1.75; color: var(--code-text);
+}
+.c  { color: #64748b; font-style: italic; }
+.s  { color: #86efac; }
+.k  { color: #93c5fd; }
+.v  { color: #fca5a5; }
+.t  { color: #f0abfc; }
+.p  { color: #94a3b8; }
+.fn { color: #fde68a; }
+
+/* ── note ── */
+.note {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 8px;
+  background: var(--amber-light);
+  border: 1px solid rgba(245,158,11,.2);
+  font-size: .88rem; color: var(--text-mid);
+  margin-top: 16px; line-height: 1.65;
+}
+.note strong { color: var(--text-dark); }
+.note-info {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 8px;
+  background: var(--dev-light);
+  border: 1px solid rgba(99,102,241,.18);
+  font-size: .88rem; color: var(--text-mid);
+  margin-top: 16px; line-height: 1.65;
+}
+.note-info strong { color: var(--dev); }
+.note-green {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 8px;
+  background: var(--green-light);
+  border: 1px solid rgba(16,185,129,.2);
+  font-size: .88rem; color: var(--text-mid);
+  margin-top: 16px; line-height: 1.65;
+}
+.note-green strong { color: var(--green); }
+
+/* ── nav-next ── */
+.nav-next {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 20px; border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface); margin-top: 48px;
+  transition: border-color .18s, box-shadow .18s;
+}
+.nav-next:hover { border-color: var(--brand); box-shadow: 0 4px 18px rgba(255,95,0,.08); }
+.nav-next-label { font-size: .82rem; color: var(--text-light); margin-bottom: 3px; }
+.nav-next-title { font-size: 1rem; font-weight: 800; color: var(--text-dark); }
+.nav-next-arrow { font-size: 20px; color: var(--brand); flex-shrink: 0; }
+
+.divider { height: 1px; background: var(--border); margin: 36px 0; }
+.subsection-title {
+  font-size: .95rem; font-weight: 700; color: var(--text-dark);
+  margin: 24px 0 10px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .sl-wrap { padding: 0 16px 60px; }
+  .auth-cards { grid-template-columns: 1fr; }
+  .tabs { flex-wrap: wrap; gap: 2px; }
+  .tab-label { padding: 7px 12px; font-size: .82rem; }
+}
+.note-warn {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--red-light, rgba(239,68,68,0.06));
+  border: 1px solid rgba(239,68,68,.2);
+  font-size: .88rem; color: var(--text-mid);
+  margin-top: 16px; line-height: 1.65;
+}
+.note-warn strong { color: var(--red, #ef4444); }
+
+/* ── 인증 방식 선택 도우미 ── */
+.wizard {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 24px;
+}
+.wiz-progress {
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 28px;
+}
+.wiz-step-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--border); color: var(--text-light);
+  font-size: .8rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background .2s, color .2s;
+}
+.wiz-step-dot.active {
+  background: var(--brand); color: #fff;
+}
+.wiz-step-dot.done {
+  background: var(--green); color: #fff;
+}
+.wiz-step-line {
+  flex: 1; height: 2px;
+  background: var(--border);
+}
+.wiz-q-text {
+  font-size: 1.05rem; font-weight: 800;
+  color: var(--text-dark); margin-bottom: 16px;
+}
+.wiz-options {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.wiz-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer; text-align: left;
+  transition: border-color .18s, box-shadow .18s, transform .15s;
+  font-family: inherit;
+}
+.wiz-btn:hover {
+  border-color: var(--brand);
+  box-shadow: 0 4px 14px rgba(255,95,0,.08);
+  transform: translateY(-1px);
+}
+.wiz-btn-emoji { font-size: 20px; margin-bottom: 2px; }
+.wiz-btn-label { font-size: .95rem; font-weight: 800; color: var(--text-dark); }
+.wiz-btn-sub   { font-size: .82rem; color: var(--text-mid); line-height: 1.5; }
+.wiz-result-inner {
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  padding: 22px 22px 18px;
+  background: var(--surface);
+}
+.wiz-result-inner.jwt-result    { border-color: var(--brand); background: var(--brand-light); }
+.wiz-result-inner.simple-result { border-color: var(--dev); background: var(--dev-light); }
+.wiz-result-inner.guest-result    { border-color: var(--border); background: var(--surface); }
+.wiz-result-inner.inplayer-result { border-color: var(--purple, #8b5cf6); background: rgba(139,92,246,0.07); }
+.wiz-result-top {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 12px;
+}
+.wiz-result-emoji { font-size: 28px; flex-shrink: 0; }
+.wiz-result-label { font-size: .8rem; color: var(--text-mid); font-weight: 600; margin-bottom: 3px; }
+.wiz-result-title { font-size: 1.15rem; font-weight: 800; color: var(--text-dark); }
+.wiz-rec-badge {
+  display: inline-block;
+  font-size: .72rem; font-weight: 700;
+  color: #fff; background: var(--brand);
+  border-radius: 4px; padding: 1px 7px;
+  margin-left: 6px; vertical-align: middle;
+}
+.wiz-result-reason {
+  font-size: .9rem; color: var(--text-mid); line-height: 1.7;
+  margin-bottom: 16px;
+}
+.wiz-result-actions { display: flex; gap: 10px; align-items: center; }
+.wiz-goto-btn {
+  padding: 9px 20px;
+  background: var(--brand); color: #fff;
+  border: none; border-radius: 8px;
+  font-size: .88rem; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+  transition: opacity .15s;
+}
+.wiz-goto-btn:hover { opacity: .88; }
+.wiz-reset-btn {
+  padding: 9px 16px;
+  background: transparent; color: var(--text-mid);
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-size: .85rem; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+  transition: border-color .15s, color .15s;
+}
+.wiz-reset-btn:hover { border-color: var(--text-mid); color: var(--text-dark); }
+.wiz-inplayer-note {
+  margin-top: 14px;
+  font-size: .82rem; color: var(--text-light); line-height: 1.6;
+}
+@media (max-width: 640px) {
+  .wizard { padding: 20px 16px; }
+  .wiz-options { grid-template-columns: 1fr; }
+}
+
+/* ── ReadMe.io main.css 'pre' override defense (2026-05-26) ── */
+.sl-wrap.sl-wrap pre{
+  background: transparent !important;
+  color: var(--code-text) !important;
+}
+
+/* ── ReadMe.io CSS-only radio 탭 노출 방어 (2026-05-26 · R17) ── */
+.sl-wrap.sl-wrap input[type="radio"]{
+  display: none !important;
+  position: absolute !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ===== 다크 모드 (ReadMe data-color-mode) ===== */
+[data-color-mode="dark"] .sl-wrap{
+  --bg: #0d1117;
+  --surface: #161b26;
+  --border: #2a3340;
+  --text-dark: #e6edf3;
+  --text-mid: #9bacc0;
+  --text-light: #6b7a8d;
+  color: var(--text-dark);
+  --brand-light: rgba(255,122,51,.14);
+  --brand-border: rgba(255,122,51,.32);
+  --dev: #818cf8;
+  --dev-light: rgba(129,140,248,.15);
+  --green: #34d399;
+  --green-light: rgba(52,211,153,.15);
+  --amber: #fbbf24;
+  --amber-light: rgba(251,191,36,.15);
+  --red: #f87171;
+  --red-light: rgba(248,113,113,.15);
+  --purple: #a78bfa;
+  --purple-light: rgba(167,139,250,.15);
+  --code-bg: #11151f;
+  --code-comment: #7d8da3;
+}
+[data-color-mode="dark"] .sl-wrap .fit-callout.simple-fit strong{ color:#fbbf24; }
+[data-color-mode="dark"] .sl-wrap .fit-callout.jwt-fit strong{ color:#34d399; }
+@media (prefers-color-scheme: dark){
+  [data-color-mode="system"] .sl-wrap{
+  --bg: #0d1117;
+  --surface: #161b26;
+  --border: #2a3340;
+  --text-dark: #e6edf3;
+  --text-mid: #9bacc0;
+  --text-light: #6b7a8d;
+  color: var(--text-dark);
+  --brand-light: rgba(255,122,51,.14);
+  --brand-border: rgba(255,122,51,.32);
+  --dev: #818cf8;
+  --dev-light: rgba(129,140,248,.15);
+  --green: #34d399;
+  --green-light: rgba(52,211,153,.15);
+  --amber: #fbbf24;
+  --amber-light: rgba(251,191,36,.15);
+  --red: #f87171;
+  --red-light: rgba(248,113,113,.15);
+  --purple: #a78bfa;
+  --purple-light: rgba(167,139,250,.15);
+  --code-bg: #11151f;
+  --code-comment: #7d8da3;
+  }
+  [data-color-mode="system"] .sl-wrap .fit-callout.simple-fit strong{ color:#fbbf24; }
+  [data-color-mode="system"] .sl-wrap .fit-callout.jwt-fit strong{ color:#34d399; }
+}
+
+/* ===== 다크 모드 컴포넌트 보정 (세션18) ===== */
+[data-color-mode="dark"] .sl-wrap .wiz-step-dot:not(.active):not(.done){ background:#39475a; color:#c4d2e0; }
+[data-color-mode="dark"] .sl-wrap .wiz-step-line{ background:#39475a; }
+@media (prefers-color-scheme: dark){
+  [data-color-mode="system"] .sl-wrap .wiz-step-dot:not(.active):not(.done){ background:#39475a; color:#c4d2e0; }
+  [data-color-mode="system"] .sl-wrap .wiz-step-line{ background:#39475a; }
+}
+/* ── R29 방어: ReadMe .markdown-body table { display:block } 무력화 ──
+   main.css 가 모든 <table> 을 display:block 으로 만든다. 그러면 내부에
+   anonymous table box 가 생겨 **셀이 내용 크기로 축소**되고, width:100% 는
+   block 인 <table> 에만 적용돼 표가 좁게 그려진다.
+   내용이 긴 표는 우연히 넓어 보여 눈에 안 띄지만, 셀이 짧은 표에서 바로 드러난다.
+   ReadMe 자신도 .rdmd-table table { display:table } 로 되돌린다. */
+.sl-wrap.sl-wrap .compare-table{ display: table !important; width: 100% !important; }
+/* ── 본문 텍스트 링크 확정 스타일 ── */
+.sl-wrap.sl-wrap a.sl-link{
+  color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  transition: color .15s ease;
+}
+.sl-wrap.sl-wrap a.sl-link:hover{
+  color: #e65600 !important;
+  text-decoration: none !important;
+}
+
+/* -- 긴 인라인 code 줄바꿈 (세션 37 렌더 감사) -- */
+/* URL 이나 긴 API 이름이 든 인라인 code 가 안 쪼개져 본문이 가로로 밀리던 문제.
+   코드 블록 안은 자체 가로 스크롤이 정본이므로 제외한다.
+   ⚠ 이 주석에 꺾쇠 태그 토큰을 넣지 말 것 — 린터가 실제 마크업으로 오인한다 (세션 37 실측) */
+.sl-wrap.sl-wrap code{ overflow-wrap: anywhere; word-break: break-word; }
+.sl-wrap.sl-wrap pre code{ overflow-wrap: normal; word-break: normal; }
+</style>
+</head>
+<body>
+<div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
+<div class="page-meta">
+    <div class="meta-chip"><span>⏱</span> 예상 소요 시간: 30분</div>
+    <div class="meta-chip"><span>📋</span> 사전 조건: <a class="sl-link" href="/docs/saucelive-player-web-library-authentication">인증 방식</a> 선택</div>
+    <div class="meta-chip"><span>🔑</span> 사전 조건: PEM 키(RS256 개인키) 발급</div>
+</div>
+
+<div class="section" id="sl-jwt">
+  <div class="section-title">JWT 인증 적용</div>
+        <div class="fit-callout jwt-fit">
+          🔐 <span><strong>이 방식이 적합한 상황</strong> — 채팅·쿠폰·리워드 등 회원 기능을 모두 활용하는 경우, ID 위변조·악용 방지가 필요한 경우. <strong>대부분의 실제 서비스에는 JWT 인증을 권장합니다.</strong></span>
+        </div>
+
+        <div class="note" style="margin-bottom:16px;">
+          📌 <span><strong>사전 조건 — PEM 키(RS256 개인키) 발급 필요</strong><br>
+          JWT 인증은 소스라이브가 발급한 RS256 개인키(PEM)로 토큰에 서명해야 합니다.
+          아직 발급받지 않았다면 <strong>고객성공팀에 문의</strong>하여 PEM 키를 먼저 발급받으세요.
+          발급받은 키는 반드시 <strong>서버에서만</strong> 보관하고, 클라이언트 코드에 포함하지 마세요.</span>
+        </div>
+
+        <p style="font-size:.92rem;color:var(--text-mid);margin-bottom:16px;line-height:1.7;">
+          서버에서 발급한 JWT 토큰을 <code>setMemberToken()</code>으로 전달합니다.
+          토큰은 서버에서만 생성되므로 ID 위변조를 방지할 수 있습니다.
+          JWT 토큰 생성 방법은 <a class="sl-link" href="https://docs.sauce.im/reference/saucelive-auth-create-jwt">JWT 토큰 생성 가이드</a>에 있습니다.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">HTML — JWT 인증</span>
+            <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
+          </div>
+          <pre><span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">'sauce_live'</span><span class="t">&gt;&lt;/div&gt;</span>
+<span class="t">&lt;script</span> <span class="k">type</span><span class="p">=</span><span class="s">"text/javascript"</span>
+        <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/js/SauceLiveLib.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+<span class="t">&lt;script&gt;</span>
+  window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
+  window.SauceLiveLib.<span class="fn">setMemberToken</span>(<span class="s">'서버에서 발급한 JWT 토큰'</span>);
+  window.SauceLiveLib.<span class="fn">load</span>();
+<span class="t">&lt;/script&gt;</span></pre>
+        </div>
+
+        <div class="table-scroll">
+        <table class="param-table">
+          <thead>
+            <tr><th>파라미터</th><th>타입</th><th>필수</th><th>기본값</th><th>설명</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>token</td><td>String</td><td><span class="req">필수</span></td><td>—</td><td>서버에서 RSA Private Key로 서명한 JWT 토큰 (Base64 인코딩)</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <div class="note-green">
+          ✅ <span>
+            <strong>JWT 토큰 생성 체크리스트</strong><br>
+            JWT 토큰 설정 후에도 로그인 하지 않은 상태로 처리되는 경우 아래 항목을 확인하세요.<br><br>
+            ① JWT Header에 <code>"typ": "JWT", "alg": "RS256"</code>을 추가했나요?<br>
+            ② 발급받은 PEM 키로 토큰을 생성했나요?<br>
+            ③ 생성된 토큰을 Base64로 인코딩했나요?<br>
+            ④ payload 필수값(<code>partnerId</code>, <code>memberId</code>, <code>nickName</code>, <code>memberType</code>)이 모두 포함되어 있나요?
+          </span>
+        </div>
+      </div>
+
+<!-- 다음 페이지 -->
+<a href="/docs/saucelive-player-web-library-authentication-inplayer" class="nav-next">
+  <div>
+    <div class="nav-next-label">다음 단계</div>
+    <div class="nav-next-title">🪟 플레이어 내 로그인 — 개발 코드 없이 플레이어 안에서 처리하기</div>
+  </div>
+  <div class="nav-next-arrow">→</div>
+</a>
+</div>
+</body>
+</html>
+
+`}</HTMLBlock>
