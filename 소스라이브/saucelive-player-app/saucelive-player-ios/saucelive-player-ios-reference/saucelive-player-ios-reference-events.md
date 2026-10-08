@@ -1,6 +1,6 @@
 ---
 title: Event handler
-excerpt: '플레이어가 앱에 알려 주는 콜백 14개의 전체 목록입니다. 앱 전체 콜백과 인스턴스별 클로저 두 가지 등록 방식, 등록하지 않았을 때 플레이어가 무엇을 하는지 함께 다룹니다.'
+excerpt: '플레이어가 앱에 알려 주는 콜백 14개의 전체 목록입니다. 앱 전체 콜백과 인스턴스별 클로저 두 가지 등록 방식, 등록하지 않았을 때 플레이어가 무엇을 하는지, `setOnAirInit()` 작은 창의 상태·닫힘 콜백을 함께 다룹니다.'
 icon: 📡
 deprecated: false
 hidden: false
@@ -523,6 +523,46 @@ player.<span class="fn">startPlayer</span>()</pre>
 
   <div class="note-info">
     📘 <span><strong>등록하지 않은 콜백은 위 표의 「등록하지 않았을 때」 동작을 합니다.</strong> 단 게스트 시청을 허용한다면 <code>onLoginRequest</code> 는 반드시 구현하세요. 없으면 시청자가 로그인을 눌러도 아무 일이 일어나지 않습니다.</span>
+  </div>
+</div>
+
+<div class="section" id="sl-onair">
+  <div class="section-title">setOnAirInit 콜백</div>
+  <p class="section-sub"><code>setOnAirInit()</code> 으로 띄운 창의 상태와 닫힘을 받습니다. 위의 플레이어 콜백과 별개인 <code>SauceLivePlayerClient</code> static 속성입니다. → <a class="sl-link" href="/docs/saucelive-player-ios-features-pip-direct#sl-onair">E. PIP로 바로 시작하기</a></p>
+
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>속성</th><th>타입</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td><code>onFloatingStateChanged</code></td><td><code>((SauceFloatingState) -&gt; Void)?</code></td><td>상태가 바뀔 때마다 호출됩니다</td></tr>
+        <tr><td><code>onFloatingClosed</code></td><td><code>((SauceFloatingCloseReason) -&gt; Void)?</code></td><td>닫힘 원인을 전달합니다. <code>onFloatingStateChanged(.closed)</code> 직후에 호출됩니다</td></tr>
+        <tr><td><code>onFloatingExit</code></td><td><code>(() -&gt; Bool)?</code></td><td>작은 창 닫기(X). <code>true</code> 를 반환하면 SDK 가 닫지 않습니다</td></tr>
+        <tr><td><code>onFloatingFullscreen</code></td><td><code>(() -&gt; Bool)?</code></td><td>작은 창 탭. <code>true</code> 를 반환하면 SDK 가 전체화면으로 전환하지 않습니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-sub"><code>SauceFloatingState</code></p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>값</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><td><code>.mini</code></td><td>앱 화면 위 작은 창</td></tr>
+        <tr><td><code>.full</code></td><td>전체 플레이어</td></tr>
+        <tr><td><code>.systemPIP</code></td><td>시스템 PIP</td></tr>
+        <tr><td><code>.closed</code></td><td>닫힘</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-sub"><code>SauceFloatingCloseReason</code></p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>값</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><td><code>.user</code></td><td>사용자가 닫음</td></tr>
+        <tr><td><code>.host</code></td><td>앱이 <code>closeOnAirFloating()</code> 을 호출함</td></tr>
+        <tr><td><code>.broadcastEnded</code></td><td>방송이 LIVE 가 아니게 됨(종료 등)</td></tr>
+      </tbody>
+    </table>
   </div>
 </div>
 

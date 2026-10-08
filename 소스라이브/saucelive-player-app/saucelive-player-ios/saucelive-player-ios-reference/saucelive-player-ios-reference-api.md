@@ -431,8 +431,8 @@ body {
           <td><code>with</code> <span class="tag-req">필수</span><br>
               <code>completion</code> <span class="tag-opt">선택</span></td>
           <td>플레이어를 <strong>앱 화면 위에 떠 있는 창</strong>으로 표시합니다.<br>
-              <strong>전체화면으로 시작</strong>합니다 — 작은 창으로 시작할 수 없습니다<br>
-              → <a class="sl-link" href="/docs/saucelive-player-ios-features-pip">D. PIP 설정하기</a></td>
+              <strong>전체화면으로 시작</strong>합니다. 이어서 <code>startPIPMode()</code> 를 부르면 작은 창으로 바로 시작합니다<br>
+              → <a class="sl-link" href="/docs/saucelive-player-ios-features-pip-switch">D. PIP로 전환하기</a> · <a class="sl-link" href="/docs/saucelive-player-ios-features-pip-direct">E. PIP로 바로 시작하기</a></td>
         </tr>
         <tr>
           <td><code>PIPKit.dismiss</code></td>
@@ -451,6 +451,56 @@ body {
           <td>없음</td>
           <td>작은 창 → <strong>전체화면</strong>으로 복귀합니다</td>
         </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ref-group" id="sl-onair">ONAIR — 진행 중인 방송 띄우기</div>
+  <p class="section-sub"><code>SauceLivePlayerClient.setOnAirInit(partnerID:env:options:token:completion:)</code> (static) — 파트너의 LIVE 방송 중 가장 최근에 시작한 방송 하나를 골라 작은 창으로 띄웁니다. <code>SauceClient</code> 초기화 이후 호출합니다. → <a class="sl-link" href="/docs/saucelive-player-ios-features-pip-direct#sl-onair">E. PIP로 바로 시작하기</a></p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>파라미터</th><th>타입</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td><code>partnerID</code> <span class="tag-req">필수</span></td><td><code>String</code></td><td>비어 있으면 <code>.none</code></td></tr>
+        <tr><td><code>env</code> <span class="tag-opt">선택</span></td><td><code>SauceOnAirEnv</code></td><td><code>.production</code>(기본) 또는 <code>.stage</code>.<br>LIVE 방송 목록의 조회 환경만 정합니다. 초기화의 <code>apiHost</code> 와 별개이며, 생략하면 항상 운영입니다</td></tr>
+        <tr><td><code>options</code> <span class="tag-opt">선택</span></td><td><code>SauceOnAirFloatingOptions</code></td><td>작은 창 옵션 (아래 표)</td></tr>
+        <tr><td><code>token</code> <span class="tag-opt">선택</span></td><td><code>String?</code></td><td>사용자 토큰</td></tr>
+        <tr><td><code>completion</code> <span class="tag-opt">선택</span></td><td><code>((SauceOnAirResult) -&gt; Void)?</code></td><td>방송 선택 결과 (아래 표)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-sub"><code>SauceOnAirFloatingOptions</code></p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>속성</th><th>타입</th><th>기본값</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td><code>width</code></td><td><code>CGFloat</code></td><td><code>150</code></td><td>창 너비(pt)</td></tr>
+        <tr><td><code>height</code></td><td><code>CGFloat?</code></td><td><code>nil</code></td><td>창 높이(pt). <code>nil</code> 이면 너비의 16/9</td></tr>
+        <tr><td><code>position</code></td><td><code>Position</code></td><td><code>.bottomRight</code></td><td>처음 뜨는 모서리.<br><code>.topLeft</code> · <code>.topRight</code> · <code>.bottomLeft</code> · <code>.bottomRight</code></td></tr>
+        <tr><td><code>offsetX</code></td><td><code>CGFloat</code></td><td><code>0</code></td><td>기본 여백 20pt 에 더하는 가로 여백</td></tr>
+        <tr><td><code>offsetY</code></td><td><code>CGFloat</code></td><td><code>0</code></td><td>기본 여백 20pt 에 더하는 세로 여백</td></tr>
+        <tr><td><code>badgeImageUrl</code></td><td><code>String?</code></td><td><code>nil</code></td><td>뱃지 이미지(PNG·SVG). 없으면 기본 LIVE 뱃지</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-sub"><code>SauceOnAirResult</code></p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>값</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td><code>.selected(broadcastID:state:)</code></td><td>방송을 골라 띄웠습니다</td></tr>
+        <tr><td><code>.none</code></td><td>아무것도 띄우지 않았습니다.<br>LIVE 방송 없음 · 조회 실패 · 잘못된 입력(파트너 ID 없음, <code>SauceClient</code> 미초기화 등)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-sub">제어</p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>메서드</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td><code>SauceLivePlayerClient.activeClient?.startPIPMode()</code></td><td>전체 플레이어 → 작은 창</td></tr>
+        <tr><td><code>SauceLivePlayerClient.activeClient?.stopPIPMode()</code></td><td>작은 창 → 전체 플레이어</td></tr>
+        <tr><td><code>SauceLivePlayerClient.closeOnAirFloating()</code></td><td><code>setOnAirInit</code> 으로 띄운 창(작은 창·전체 플레이어·시스템 PIP)만 완전히 닫습니다. 떠 있지 않으면 아무 동작도 하지 않습니다.<br>닫힘 원인은 <code>.host</code>. 전체 플레이어로 되돌리는 <code>stopPIPMode()</code> 와 다릅니다</td></tr>
       </tbody>
     </table>
   </div>

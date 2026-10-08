@@ -508,7 +508,7 @@ body {
   </div>
 
   <div class="note-info">
-    📘 <span><strong>이동 중에도 시청을 이어가려면</strong> — 화면을 벗어날 때 플레이어를 작은 창으로 유지할 수 있습니다. 설정 방법은 <a class="sl-link" href="/docs/saucelive-player-android-features-pip">D. PIP 설정하기</a>에 있습니다.</span>
+    📘 <span><strong>이동 중에도 시청을 이어가려면</strong> — 화면을 벗어날 때 플레이어를 작은 창으로 유지할 수 있습니다. 설정 방법은 <a class="sl-link" href="/docs/saucelive-player-android-features-pip-switch">D. PIP로 전환하기</a>에 있습니다.</span>
   </div>
 </div>
 

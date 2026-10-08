@@ -371,16 +371,16 @@ body {
       <div class="gc-title">C. 방송 링크 공유하기</div>
       <div class="gc-desc">방송 링크를 앱에서 공유합니다</div>
     </a>
-    <a href="/docs/saucelive-player-android-features-pip" class="guide-card">
+    <a href="/docs/saucelive-player-android-features-pip-switch" class="guide-card">
       <div class="gc-emoji">🖼️</div>
-      <div class="gc-title">D. PIP 설정하기</div>
+      <div class="gc-title">D. PIP로 전환하기</div>
       <div class="gc-desc">다른 화면으로 이동해도 작은 창으로 시청을 이어갑니다</div>
       <div class="gc-arrow">가이드 보기 →</div>
     </a>
-    <a href="/docs/saucelive-player-android-features-floating" class="guide-card">
+    <a href="/docs/saucelive-player-android-features-pip-direct" class="guide-card">
       <div class="gc-emoji">🪟</div>
-      <div class="gc-title">E. 홈플로팅 설정하기</div>
-      <div class="gc-desc">앱 홈 화면에 작은 플레이어를 띄웁니다</div>
+      <div class="gc-title">E. PIP로 바로 시작하기</div>
+      <div class="gc-desc">보기 전에 PIP 로 방송을 바로 시작합니다</div>
     </a>
     <a href="/docs/saucelive-player-android-features-deeplink" class="guide-card">
       <div class="gc-emoji">🧭</div>

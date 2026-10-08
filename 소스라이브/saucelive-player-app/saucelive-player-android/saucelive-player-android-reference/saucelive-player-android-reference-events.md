@@ -1,6 +1,6 @@
 ---
 title: Event handler
-excerpt: '플레이어가 앱에 알려 주는 콜백 14개의 전체 목록입니다. 각 콜백이 언제 호출되고 어떤 값이 오는지, 등록하지 않았을 때 플레이어가 무엇을 하는지 함께 다룹니다.'
+excerpt: '플레이어가 앱에 알려 주는 콜백 14개의 전체 목록입니다. 각 콜백이 언제 호출되고 어떤 값이 오는지, 등록하지 않았을 때 플레이어가 무엇을 하는지, `setOnAirInit()` 작은 창의 상태·닫힘 리스너를 함께 다룹니다.'
 icon: 📡
 deprecated: false
 hidden: false
@@ -489,6 +489,47 @@ body {
     <span class="k">override</span> <span class="k">fun</span> <span class="fn">onCart</span>(productId: String) { }
     <span class="k">override</span> <span class="k">fun</span> <span class="fn">onError</span>(error: SdkError) { <span class="fn">Log</span>.<span class="fn">w</span>(<span class="s">"MyApp"</span>, <span class="s">"${error.code}: ${error.message}"</span>) }
 })</pre>
+  </div>
+</div>
+
+<div class="section" id="sl-onair">
+  <div class="section-title">setOnAirInit 리스너</div>
+  <p class="section-sub"><code>setOnAirInit()</code> 으로 띄운 창의 상태와 닫힘을 받습니다. 위의 플레이어 콜백과 별개입니다.<br>
+  <code>SauceLivePlayerClient.setOnAirFloatingListener()</code> 로 등록하고 <code>null</code> 로 해제합니다 → <a class="sl-link" href="/docs/saucelive-player-android-features-pip-direct#sl-onair">E. PIP로 바로 시작하기</a></p>
+
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>콜백</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td><code>onStateChanged(state, broadcastId)</code></td><td>상태가 바뀔 때마다 호출됩니다</td></tr>
+        <tr><td><code>onFloatingClosed(broadcastId, reason)</code></td><td>닫힘 원인을 전달합니다.<br>호출 순서: 플레이어 닫힘 콜백 → <code>onStateChanged(CLOSED)</code> → <code>onFloatingClosed</code></td></tr>
+        <tr><td><code>onFloatingExit(broadcastId): Boolean</code></td><td>작은 창 닫기 버튼. <code>true</code> 를 반환하면 SDK 가 닫지 않습니다</td></tr>
+        <tr><td><code>onFloatingFullscreen(broadcastId): Boolean</code></td><td>작은 창 탭. <code>true</code> 를 반환하면 SDK 가 전체화면으로 전환하지 않습니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-sub"><code>OnAirFloatingState</code></p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>값</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><td><code>MINI</code></td><td>앱 화면 위 작은 창</td></tr>
+        <tr><td><code>FULL</code></td><td>전체 플레이어</td></tr>
+        <tr><td><code>OS_PIP</code></td><td>시스템 PIP</td></tr>
+        <tr><td><code>CLOSED</code></td><td>닫힘</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-sub"><code>OnAirCloseReason</code></p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>값</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><td><code>USER</code></td><td>사용자가 닫음 — 작은 창 닫기 버튼, 전체 플레이어·OS PIP 닫기</td></tr>
+        <tr><td><code>HOST</code></td><td>앱이 <code>closeOnAirFloating()</code> 을 호출함</td></tr>
+        <tr><td><code>BROADCAST_ENDED</code></td><td>방송이 LIVE 가 아니게 됨(종료 등)</td></tr>
+      </tbody>
+    </table>
   </div>
 </div>
 

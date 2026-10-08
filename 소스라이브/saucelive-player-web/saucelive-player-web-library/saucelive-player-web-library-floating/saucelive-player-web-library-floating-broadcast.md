@@ -482,7 +482,7 @@ input[type="radio"] { display: none; }
         <tr><td>방송 결정 시점</td><td>호출하는 순간 확정</td><td><code>load()</code> 시점에 자동 조회 후 확정</td></tr>
         <tr><td>진행 중인 라이브가 없으면</td><td>해당 없음</td><td><strong>아무것도 표시하지 않음</strong> (오류 아님)</td></tr>
         <tr><td>페이지마다 할 일</td><td>페이지별로 라이브 ID를 넣어야 함</td><td><strong>코드 수정 없이</strong> 라이브가 열릴 때마다 자동 반영</td></tr>
-        <tr><td>추천 상황</td><td>기획전·상품 상세처럼 <strong>보여줄 라이브가 정해진</strong> 페이지</td><td>홈·목록처럼 <strong>지금 하는 라이브를 항상 노출</strong>하고 싶을 때 (홈 플로팅)</td></tr>
+        <tr><td>추천 상황</td><td>기획전·상품 상세처럼 <strong>보여줄 라이브가 정해진</strong> 페이지</td><td>홈·목록처럼 <strong>지금 하는 라이브를 항상 노출</strong>하고 싶을 때</td></tr>
       </tbody>
     </table>
   </div>
@@ -499,7 +499,7 @@ window.SauceLiveLib.<span class="fn">load</span>();</pre>
 
   <div class="code-block">
     <div class="code-header">
-      <span class="code-lang">JavaScript — 진행 중인 라이브 자동 선택 (홈 플로팅)</span>
+      <span class="code-lang">JavaScript — 진행 중인 라이브 자동 선택</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
     <pre>window.SauceLiveLib.<span class="fn">setOnAirInit</span>({ <span class="k">partnerId</span>: <span class="s">'파트너ID를 입력해주세요'</span> });
@@ -520,15 +520,15 @@ window.SauceLiveLib.<span class="fn">load</span>();</pre>
   </div>
 </div>
 
-<!-- 홈 플로팅 예시 -->
+<!-- 진행 중인 라이브 자동 선택 완성 예시 -->
 <div class="section">
-  <div class="section-title">홈 플로팅 완성 예시</div>
+  <div class="section-title">진행 중인 라이브 자동 선택 완성 예시</div>
 
   <p class="section-sub">홈처럼 "지금 하는 라이브가 있으면 알려주는" 화면에 적합한 구성입니다. <code>partnerId</code>를 교체하면 실행됩니다.</p>
 
   <div class="code-block">
     <div class="code-header">
-      <span class="code-lang">HTML — 홈 플로팅 완성 예시</span>
+      <span class="code-lang">HTML — 진행 중인 라이브 자동 선택 완성 예시</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
     <pre><span class="t">&lt;html&gt;</span>

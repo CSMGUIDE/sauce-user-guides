@@ -18,7 +18,9 @@ next:
 
 <br />
 
-<Image align="center" src="https://files.readme.io/a8664aef833c31842f91ef6d94a4a1d99ab2f39274e86a795125f33407f41133-.png" />
+
+<Image src="https://files.readme.io/a8664aef833c31842f91ef6d94a4a1d99ab2f39274e86a795125f33407f41133-.png" align="center" />
+
 
 ① **소리켜기** : 기본적으로 음소거 상태입니다. 시청자는 해당 버튼을 클릭해 소리를 켤 수 있습니다.
 
@@ -34,15 +36,19 @@ next:
 
 ⑦ **클립 소개** : 클립에 대한 설명을 입력할 수 있습니다.
 
-⑧ **해시태그** : 클립 등록 시 입력한 태그 내용을 표시합니다. 비노출 선택 시 표시하지 않습니다.
+⑧ **해시태그** : 클립 등록 시 입력한 해시태그를 표시합니다. **비노출**을 선택하면 표시하지 않습니다.
 
 ⑨ **좋아요** : 기본적으로 좋아요 UI를 제공합니다. 시청자가 클릭 시 좋아요 애니메이션 팝업이 노출되며, 플레이어 커스텀 설정을 통해 비노출 처리할 수 있습니다.
 
 ⑩ **댓글** : 댓글 기능을 사용할 경우 표시됩니다. 시청자는 댓글 작성, 수정, 삭제, 답글 추가, 댓글 신고를 할 수 있습니다.
 
-> 📘 댓글은 로그인한 회원만 작성할 수 있습니다.
+<Callout icon="📘" theme="info">
+  ### 댓글은 로그인한 회원만 작성할 수 있습니다.
+</Callout>
 
-<Image align="center" src="https://files.readme.io/9cdc479b920e7611781610969637ee8c929b99330d74fd2aaaa76a93af7fe27c-_.png" />
+
+<Image src="https://files.readme.io/9cdc479b920e7611781610969637ee8c929b99330d74fd2aaaa76a93af7fe27c-_.png" align="center" />
+
 
 <br />
 
@@ -50,7 +56,9 @@ next:
 
 ⑫ **상품 정보** : 상품 이미지, 상품명, 할인율, 구매가, 옵션 등 클립에 연결된 상품 관련 정보를 표시합니다.
 
-<Image align="center" src="https://files.readme.io/74c17cd53bc196a3b4b006f6096135d8e6ceb6f1176c2f766f729800d6ece98e-__.png" />
+
+<Image src="https://files.readme.io/74c17cd53bc196a3b4b006f6096135d8e6ceb6f1176c2f766f729800d6ece98e-__.png" align="center" />
+
 
 <br />
 
@@ -66,6 +74,7 @@ next:
 
 기기를 가로로 회전하면 자동으로 가로 모드 플레이어가 적용됩니다.
 
-3단의 레이아웃 구조로 콘텐츠 정보 영역 (제목, 태그, 상품), 영상, 액션 버튼 구조로 구성됩니다.
+3단의 레이아웃 구조로 콘텐츠 정보 영역 (제목, 해시태그, 상품), 영상, 액션 버튼 구조로 구성됩니다.
 
-<Image align="center" alt="기본 플레이어" src="https://files.readme.io/03272e8978d3c037b43421e0b64224729f0f3317e8bfe8aa7c0b7bac5d046c68-.png" />
+
+<Image src="https://files.readme.io/03272e8978d3c037b43421e0b64224729f0f3317e8bfe8aa7c0b7bac5d046c68-.png" alt="기본 플레이어" align="center" />

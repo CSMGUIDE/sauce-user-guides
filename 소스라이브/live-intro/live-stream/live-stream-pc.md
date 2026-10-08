@@ -35,21 +35,21 @@ next:
   <Callout icon="📘" theme="info">
     초저지연 모드의 경우 별도의 신청을 통해 사용이 가능합니다.
   </Callout>
-  | 송출 모드   | OBS                             | PRISM Live Studio              |
-  | ------- | ------------------------------- | ------------------------------ |
-  | 표준 모드   | 스트림 URL, 스트림 Key를 사용해 RTMP로 송출  | 스트림 URL, 스트림 Key를 사용해 RTMP로 송출 |
-  | 초저지연 모드 | 서버, Bearer Token을 사용해 WHIP으로 송출 | SRT URL을 사용해 송출                |
+  | 송출 모드   | OBS                             | PRISM Live Studio            |
+  | ------- | ------------------------------- | ---------------------------- |
+  | 표준 모드   | 스트림 URL, 스트림 키를 사용해 RTMP로 송출    | 스트림 URL, 스트림 키를 사용해 RTMP로 송출 |
+  | 초저지연 모드 | 서버, Bearer Token을 사용해 WHIP으로 송출 | SRT URL을 사용해 송출              |
 - **LIVE** > **예정된 라이브** > **타이틀** > **상세 정보** > **송출정보**에서 확인합니다.
 
 
-<Image src="https://files.readme.io/2926545f94d8d2d03c3b7395d09ac9d4751973fb88287acee5e867efc7f61d69-__1_1.png" align="center" />
+<Image src="https://files.readme.io/41be09db7276f28b5718bf810810e8ae80a98f268e62e47cb1122128f4c4286c-__1_2.png" align="center" />
 
 
 <br />
 
 - **라이브콘솔** > **사이드바** > **송출정보**에서 송출 모드에 따른 정보를 확인합니다.
 
-![](https://files.readme.io/fe1cef8f9326f5287199b10867e71aa0228e499b74e9fbf4f9cf39061bf75dac-image.png)
+![](https://files.readme.io/67812e393fcf2a246f372e6595b79696d457c4e3572de0588eaa5de885503574-111_1.png)
 
 <br />
 
@@ -71,7 +71,7 @@ OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드�
 
 ### 표준 모드로 송출하기(RTMP)
 
-라이브 편성 시 **송출 모드**를 표준 모드로 편성한 라이브는 어드민 또는 라이브콘솔에서 확인한 스트림 URL과 스트림 Key를 사용합니다.
+라이브 편성 시 **송출 모드**를 표준 모드로 편성한 라이브는 어드민 또는 라이브콘솔에서 확인한 스트림 URL과 스트림 키를 사용합니다.
 
 **STEP 1.** OBS 프로그램을 실행합니다.
 
@@ -84,10 +84,10 @@ OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드�
 | OBS 항목 | 입력할 송출정보                   |
 | ------ | -------------------------- |
 | 서버     | 라이브 편성표 > 송출 정보 >  스트림 URL |
-| 스트림 키  | 라이브 편성표 > 송출 정보 > 스트림 Key  |
+| 스트림 키  | 라이브 편성표 > 송출 정보 > 스트림 키    |
 
 
-<Image src="https://files.readme.io/8ae1b24d4bda7c0a236b2af2c31ff0026ab2415d8d3b7ac5dadf63474fca845a-____1-1_OBS_1.png" align="center" />
+<Image src="https://files.readme.io/6a4c86c7170237fab96217d90956aaad4e32b7dabb3339812bd128cfbf68faf0-____1-1_OBS_2.png" align="center" />
 
 
 ### 초저지연 모드로 송출하기(WHIP)
@@ -253,9 +253,9 @@ OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드�
 
 ### 표준 모드로 송출하기(RTMP)
 
-라이브 편성 시 **송출 모드**를 표준 모드로 편성한 라이브는 어드민 또는 라이브콘솔에서 확인한 스트림 URL과 스트림 Key를 사용합니다.
+라이브 편성 시 **송출 모드**를 표준 모드로 편성한 라이브는 어드민 또는 라이브콘솔에서 확인한 스트림 URL과 스트림 키를 사용합니다.
 
-위에서 확인한 **스트림 URL**과 **스트림 Key**를 복사해 송출 프로그램 설정 화면에 입력합니다.
+위에서 확인한 **스트림 URL**과 **스트림 키**를 복사해 송출 프로그램 설정 화면에 입력합니다.
 
 **STEP 1.** **PRISM Live Studio** 프로그램을 실행합니다.
 
@@ -268,10 +268,10 @@ OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드�
 | PRISM Live Studio 항목 | 입력할 송출정보                  |
 | -------------------- | ------------------------- |
 | URL                  | 라이브 편성표 > 송출정보 >  스트림 URL |
-| 스트림 키                | 라이브 편성표 > 송출정보 > 스트림 Key  |
+| 스트림 키                | 라이브 편성표 > 송출정보 > 스트림 키    |
 
 
-<Image src="https://files.readme.io/5577587e9fca943dea27a1b3c18eb443eef16107a66ce8052c93ddb1b0ee0904-____2-1_Prism.png" align="center" />
+<Image src="https://files.readme.io/5d18fd2c28cf60b321f7ce98434050522628da16e2c6e444f7f12e181a4c4e82-____2-1_Prism_1.png" align="center" />
 
 
 ### 초저지연 모드로 송출하기(SRT)

@@ -12,27 +12,32 @@ next:
 ---
 대시보드는 소스클립 콘텐츠의 기간 별 **조회수, 평균 시청 시간, 총 시청 시간, 상품 클릭 수, 상품 클릭률, 좋아요 수, 클립 댓글 수**의 통계 지표를 확인할 수 있고, 각 항목별 상위 클립 순위를 함께 제공합니다.
 
- **CLIP** > **대시보드** 메뉴를 클릭해서 확인할 수 있습니다.
+**CLIP** > **대시보드** 메뉴를 클릭해서 확인할 수 있습니다.
 
-> 📘
->
-> 클립 별 상세 데이터는 클립의 상세 페이지에서 확인할 수 있습니다. 👉 [상세 데이터 보기](https://docs.sauce.im/docs/clip-list-detail#%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%99%95%EC%9D%B8)
+<Callout icon="📘" theme="info">
+  클립 별 상세 데이터는 클립의 상세 페이지에서 확인할 수 있습니다. 👉 [상세 데이터 보기](https://docs.sauce.im/docs/clip-list-detail#%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%99%95%EC%9D%B8)
+</Callout>
 
 <br />
 
-> 📘 데이터 표기 방식
->
-> * 대시보드 내 데이터는 10,000 이상일 경우 축약해 나타냅니다.\
->   예를 들어 18,500은 1.8만, 235,000은 23.5만 입니다. 
-> * 축약된 값에 마우스를 올리면, 전체 수치를 보여줍니다.
+<Callout icon="📘" theme="info">
+  ### 데이터 표기 방식
 
-<Image align="center" src="https://files.readme.io/c5cc6cba2e25bd0ce383c45c4a05a4a7fa27e9c6321418329c012d2ac84aedf0--1.png" />
+  * 대시보드 내 데이터는 10,000 이상일 경우 축약해 나타냅니다.<br />예를 들어 18,500은 1.8만, 235,000은 23.5만 입니다.
+  * 축약된 값에 마우스를 올리면, 전체 수치를 보여줍니다.
+</Callout>
+
+
+<Image src="https://files.readme.io/c5cc6cba2e25bd0ce383c45c4a05a4a7fa27e9c6321418329c012d2ac84aedf0--1.png" align="center" />
+
 
 ***
 
 # 조회 영역
 
-<Image align="center" src="https://files.readme.io/6bac625887a0a419501c63b8f3073c0015039f9172d7f1dfa137019a8e471cdd--2.png" />
+
+<Image src="https://files.readme.io/6bac625887a0a419501c63b8f3073c0015039f9172d7f1dfa137019a8e471cdd--2.png" align="center" />
+
 
 ## 조회 기간
 
@@ -64,8 +69,9 @@ next:
 * 각 항목 상위 5개 클립을 표시하며, 클립을 클릭하면 해당 클립의 상세 화면으로 이동합니다.
 * **상품 클릭 수**와  **상품 클릭률**의 경우 상품을 클릭하면 상품 상세 화면이 나타납니다.
 * 더 많은 클립 데이터를 보려면, 각 항목의 **더보기** 버튼을 클릭합니다.
-* **더보기** 팝업 화면에서 조회 기간을 설정할 수 있고 TOP5 이 외의 클립 데이터를 확인할 수 있습니다.
+* **더보기** 팝업 화면에서 조회 기간을 설정할 수 있고 TOP5 이외의 클립 데이터를 확인할 수 있습니다.
 
-  <Image align="center" src="https://files.readme.io/95b43fef59dbf39c995ac15c05cdc5ec052539c6a5c47c6c08bd7e8aad203352--4.png" />
 
-  <br />
+  <Image src="https://files.readme.io/95b43fef59dbf39c995ac15c05cdc5ec052539c6a5c47c6c08bd7e8aad203352--4.png" align="center" />
+
+

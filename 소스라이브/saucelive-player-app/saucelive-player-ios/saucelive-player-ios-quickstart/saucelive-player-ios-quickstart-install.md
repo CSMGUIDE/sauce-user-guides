@@ -373,7 +373,7 @@ body {
     </div>
     <pre>.<span class="fn">package</span>(
     url: <span class="s">"https://github.com/mobidoo-official/SauceSDK_iOS-Binary"</span>,
-    from: <span class="s">"1.0.2"</span>
+    from: <span class="s">"1.0.4"</span>
 )</pre>
   </div>
 
@@ -386,7 +386,7 @@ body {
       <span class="code-lang">CocoaPods — Podfile</span>
       <button class="copy-btn" onclick="(function(b){var p=b.parentElement.parentElement.querySelector('pre');if(!p)return;navigator.clipboard.writeText(p.innerText).then(function(){b.textContent='복사됨 ✓';b.classList.add('copied');setTimeout(function(){b.textContent='복사';b.classList.remove('copied')},2000)},function(){b.textContent='복사 실패'})})(this)">복사</button>
     </div>
-    <pre><span class="fn">pod</span> <span class="s">'SauceSDK'</span>, <span class="s">'1.0.2'</span></pre>
+    <pre><span class="fn">pod</span> <span class="s">'SauceSDK'</span>, <span class="s">'1.0.4'</span></pre>
   </div>
 
   <div class="table-scroll">
@@ -396,13 +396,13 @@ body {
         <tr><td>배포 형식</td><td>바이너리 <code>.xcframework</code> — <strong>별도 인증이 필요하지 않습니다</strong></td></tr>
         <tr><td>SPM 저장소</td><td><code>mobidoo-official/SauceSDK_iOS-Binary</code></td></tr>
         <tr><td>Pod 이름</td><td><code>SauceSDK</code></td></tr>
-        <tr><td>현재 버전</td><td><code>1.0.2</code></td></tr>
+        <tr><td>현재 버전</td><td><code>1.0.4</code></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="note-info">
-    📘 <span><strong>버전을 고정하는 범위가 다릅니다.</strong> 위 SPM 설정의 <code>from: "1.0.2"</code> 는 <strong>1.x 업데이트를 받아들이고</strong>, Podfile 의 <code>'1.0.2'</code> 는 <strong>그 버전에 고정</strong>합니다. 정책에 맞게 조정하세요.</span>
+    📘 <span><strong>버전을 고정하는 범위가 다릅니다.</strong> 위 SPM 설정의 <code>from: "1.0.4"</code> 는 <strong>1.x 업데이트를 받아들이고</strong>, Podfile 의 <code>'1.0.4'</code> 는 <strong>그 버전에 고정</strong>합니다. 정책에 맞게 조정하세요.</span>
   </div>
 </div>
 

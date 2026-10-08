@@ -587,7 +587,7 @@ body {
   <div class="fn-header">
     <div class="fn-name-wrap">
       <div class="fn-name"><span>SauceLiveLib.</span>setOnAirInit()</div>
-      <div class="fn-desc">라이브 ID 대신 <strong>파트너 ID</strong>로 초기화합니다. 진행 중인 라이브 중 가장 최근에 시작한 라이브를 자동으로 선택합니다. 홈·목록처럼 띄울 라이브가 정해져 있지 않은 화면(홈 플로팅)에 사용합니다. <code>setInit()</code>과 <strong>둘 중 하나만</strong> 호출합니다.</div>
+      <div class="fn-desc">라이브 ID 대신 <strong>파트너 ID</strong>로 초기화합니다. 진행 중인 라이브 중 가장 최근에 시작한 라이브를 자동으로 선택합니다. 홈·목록처럼 띄울 라이브가 정해져 있지 않은 화면에 사용합니다. <code>setInit()</code>과 <strong>둘 중 하나만</strong> 호출합니다.</div>
     </div>
     <a href="/docs/saucelive-player-web-library-floating" class="fn-link">사용 예시 →</a>
   </div>

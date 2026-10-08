@@ -493,7 +493,7 @@ body {
       <thead><tr><th>하고 싶은 것</th><th>참고</th></tr></thead>
       <tbody>
         <tr><td>회원으로 시청하게 하기</td><td><a class="sl-link" href="/docs/saucelive-player-android-quickstart-auth">3. 사용자 인증하기</a></td></tr>
-        <tr><td>다른 화면으로 이동해도 시청 유지</td><td><a class="sl-link" href="/docs/saucelive-player-android-features-pip">D. PIP 설정하기</a></td></tr>
+        <tr><td>다른 화면으로 이동해도 시청 유지</td><td><a class="sl-link" href="/docs/saucelive-player-android-features-pip-switch">D. PIP로 전환하기</a></td></tr>
         <tr><td>콜백·메서드 전체 목록</td><td><a class="sl-link" href="/docs/saucelive-player-android-reference">API Reference</a></td></tr>
       </tbody>
     </table>

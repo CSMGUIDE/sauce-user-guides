@@ -20,7 +20,9 @@ next:
 
 캠페인은 신청 후 아래 순서로 단계별 진행됩니다.
 
-<Image align="center" src="https://files.readme.io/1b52453440e6e106efd07249bc84b5ee3e2cc88e4e909477a716b60f63c3ffb0-_.png" />
+
+<Image src="https://files.readme.io/1b52453440e6e106efd07249bc84b5ee3e2cc88e4e909477a716b60f63c3ffb0-_.png" align="center" />
+
 
 * **신청 완료** : 캠페인 신청을 완료해 모비두 담당자의 심사 단계로 넘어간 상태입니다.
 * **캠페인 삭제** : 모비두 담당자가 캠페인을 심사하기 전 파트너가 해당 캠페인을 삭제한 상태입니다. 신청 완료 상태에서 가능합니다.
@@ -32,13 +34,17 @@ next:
 * **집행중** : 실제 캠페인이 운영 중 상태입니다.
 * **집행종료** : 캠페인 집행이 종료된 상태입니다.
 
-> 📘 부득이한 사유로 클립부스터를 중단하거나 재집행 하는 경우, 반드시 모비두 담당자에게 문의해 주세요.
+<Callout icon="📘" theme="info">
+  ### 부득이한 사유로 클립부스터를 중단하거나 재집행 하는 경우, 반드시 모비두 담당자에게 문의해 주세요.
+</Callout>
 
 # 상세 화면
 
 ## 캠페인 상태가 신청 완료, 수정 요청, 수정 완료인 경우
 
-<Image align="center" src="https://files.readme.io/5768a4badf4708fa591784373265961b6a148f98f1b837f6754f6e6366fc45a8-___.png" />
+
+<Image src="https://files.readme.io/5768a4badf4708fa591784373265961b6a148f98f1b837f6754f6e6366fc45a8-___.png" align="center" />
+
 
 ### 캠페인 수정
 
@@ -59,7 +65,9 @@ next:
 
 ## 캠페인 상태가 집행 중인 경우
 
-<Image align="center" src="https://files.readme.io/38ee3defda429d2fe4337f5f05582942ff565c71fa4c84ec30258ac01e6fc551-__.png" />
+
+<Image src="https://files.readme.io/38ee3defda429d2fe4337f5f05582942ff565c71fa4c84ec30258ac01e6fc551-__.png" align="center" />
+
 
 ### 캠페인 수정
 
@@ -68,9 +76,11 @@ next:
 #### 수정 가능 항목
 
 * 상품의 트래킹 링크와 상품 정보
-  > 📘 집행 종료 1시간 전에 수정한 상품 트래킹 링크는 반영이 되지 않을 수도 있습니다.
-  >
-  > 충분한 시간을 가지고 수정해주세요.
+  <Callout icon="📘" theme="info">
+    ### 트래킹 링크는 집행 시작 1시간 전까지 수정하는 것을 권장합니다.
+
+    집행 중에 수정한 트래킹 링크는 반영되지 않을 수 있습니다.
+  </Callout>
 * 클립 영상 : 클립부스터 상세 화면에서는 직접 수정할 수 없습니다. 대신, [클립 상세 화면](https://docs.sauce.im/docs/clip-list-detail#%ED%81%B4%EB%A6%BD-%EA%B8%B0%EB%B3%B8-%EC%A0%95%EB%B3%B4%EC%99%80-%EC%88%98%EC%A0%95)에서 클립 영상을 교체하면 해당 캠페인에도 자동 반영됩니다.
 
 수정을 완료한 후에는 **저장** 버튼을 클릭합니다.

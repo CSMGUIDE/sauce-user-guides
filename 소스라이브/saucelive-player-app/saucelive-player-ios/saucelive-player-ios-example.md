@@ -522,9 +522,9 @@ vc.modalPresentationStyle = .fullScreen
       <div class="order-text"><strong>쿠폰 연동</strong><span>쿠폰 타입별로 앱에서 처리하기</span></div>
       <span class="order-arrow">→</span>
     </a></li>
-    <li><a href="/docs/saucelive-player-ios-features-pip" class="order-item">
+    <li><a href="/docs/saucelive-player-ios-features-pip-switch" class="order-item">
       <div class="order-num">📱</div>
-      <div class="order-text"><strong>PIP · 홈플로팅</strong><span>작은 창으로 시청 이어가기</span></div>
+      <div class="order-text"><strong>PIP</strong><span>작은 창으로 시청 이어가기 · 바로 시작하기</span></div>
       <span class="order-arrow">→</span>
     </a></li>
     <li><a href="/docs/saucelive-player-ios-reference" class="order-item">

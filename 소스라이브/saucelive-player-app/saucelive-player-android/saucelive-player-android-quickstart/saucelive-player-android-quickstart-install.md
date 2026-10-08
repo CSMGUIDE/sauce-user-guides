@@ -385,7 +385,7 @@ body {
       <button class="copy-btn" onclick="(function(b){var p=b.parentElement.parentElement.querySelector('pre');if(!p)return;navigator.clipboard.writeText(p.innerText).then(function(){b.textContent='복사됨 ✓';b.classList.add('copied');setTimeout(function(){b.textContent='복사';b.classList.remove('copied')},2000)},function(){b.textContent='복사 실패'})})(this)">복사</button>
     </div>
     <pre><span class="fn">dependencies</span> {
-    <span class="fn">implementation</span>(<span class="s">"io.github.mobidoo-official:Sauce:1.0.1"</span>)
+    <span class="fn">implementation</span>(<span class="s">"io.github.mobidoo-official:Sauce:1.0.3"</span>)
 }</pre>
   </div>
 
@@ -396,7 +396,7 @@ body {
         <tr><td>저장소</td><td>Maven Central — <strong>별도 인증이 필요하지 않습니다</strong></td></tr>
         <tr><td>그룹</td><td><code>io.github.mobidoo-official</code></td></tr>
         <tr><td>아티팩트</td><td><code>Sauce</code></td></tr>
-        <tr><td>현재 버전</td><td><code>1.0.1</code></td></tr>
+        <tr><td>현재 버전</td><td><code>1.0.3</code></td></tr>
       </tbody>
     </table>
   </div>

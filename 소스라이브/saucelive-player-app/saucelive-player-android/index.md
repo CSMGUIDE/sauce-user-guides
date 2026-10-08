@@ -474,8 +474,8 @@ body {
     <tr><td><a class="sl-link" href="/docs/saucelive-player-android-features-coupon">A. 쿠폰 사용하기</a></td><td>시청자가 받은 쿠폰을 앱에서 처리</td></tr>
     <tr><td><a class="sl-link" href="/docs/saucelive-player-android-features-reward">B. 리워드 사용하기</a></td><td>지급까지 플레이어가 처리</td></tr>
     <tr><td><a class="sl-link" href="/docs/saucelive-player-android-features-share">C. 방송 링크 공유하기</a></td><td>방송 링크를 앱에서 공유</td></tr>
-    <tr><td><a class="sl-link" href="/docs/saucelive-player-android-features-pip">D. PIP 설정하기</a></td><td>다른 화면으로 이동해도 작은 창으로 시청 유지</td></tr>
-    <tr><td><a class="sl-link" href="/docs/saucelive-player-android-features-floating">E. 홈플로팅 설정하기</a></td><td>앱 홈 화면에 작은 플레이어를 노출</td></tr>
+    <tr><td><a class="sl-link" href="/docs/saucelive-player-android-features-pip-switch">D. PIP로 전환하기</a></td><td>다른 화면으로 이동해도 작은 창으로 시청 유지</td></tr>
+    <tr><td><a class="sl-link" href="/docs/saucelive-player-android-features-pip-direct">E. PIP로 바로 시작하기</a></td><td>보기 전에 PIP 로 방송을 바로 시작</td></tr>
     <tr><td><a class="sl-link" href="/docs/saucelive-player-android-features-deeplink">F. 딥링크 연동하기</a></td><td>링크로 앱을 실행하고 특정 방송으로 이동</td></tr>
       </tbody>
     </table>

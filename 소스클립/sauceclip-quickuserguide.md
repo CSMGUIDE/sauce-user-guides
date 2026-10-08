@@ -7,9 +7,9 @@ icon: ⚡
 metadata:
   robots: index
 ---
-소스클립이 처음이라면, 아래 퀵 가이드를 참고해 더 쉽고 빠르게 시작해 보세요.
+소스클립이 처음이라면, 아래 퀵 가이드를 참고해 더 쉽고 빠르게 시작할 수 있습니다.
 
-각 버튼을 클릭🖱️하면 상세 가이드를 확인하실 수 있습니다.
+각 버튼을 클릭🖱️하면 상세 가이드를 확인할 수 있습니다.
 
 <br />
 
@@ -207,7 +207,7 @@ metadata:
     border-radius: 6px;
     padding: 3px 0;
     white-space: nowrap;
-    width: 60px;
+    min-width: 60px;
     text-align: center;
     flex-shrink: 0;
   }
@@ -369,7 +369,7 @@ metadata:
     <svg width="22" height="22" viewBox="0 0 24 24" fill="#FF5F00"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"></path></svg>
     소스클립 퀵 가이드 ⚡
   </div>
-  <p class="guide-desc">어드민 계정 발급 후 숏폼 클립 채널을 생성하고 콘텐츠를 업로드할 수 있습니다.<br>상품 연결과 리워드 설정으로 구매 전환을 높이고, 대시보드에서 성과를 분석해 보세요.</p>
+  <p class="guide-desc">어드민 계정 발급 후 클립 채널 정보를 생성하고 콘텐츠를 업로드할 수 있습니다.<br>상품 연결과 리워드 설정으로 구매 전환을 높이고, 대시보드에서 성과를 분석할 수 있습니다.</p>
 
   <!-- 사전 준비 -->
   <div class="section-title section-prep" style="margin-top:0;">사전 준비</div>
@@ -392,7 +392,7 @@ metadata:
         <div class="step-num">2</div>
         <div class="step-info">
           <span class="step-name">상품 등록</span>
-          <p class="step-desc">클립에 연결할 판매 상품을 미리 등록합니다. 상품 노출 순서와 대표 상품을 지정할 수 있습니다.</p>
+          <p class="step-desc">클립에 연결할 판매 상품을 미리 등록합니다. 연결한 상품의 노출 순서도 지정할 수 있습니다.</p>
           <div class="tag-container">
             <a href="clip-product-management" class="sauce-tag">상품 등록/관리</a>
           </div>
@@ -411,12 +411,14 @@ metadata:
       </div>
       <p class="dev-box-desc">고객사 개발팀에서 자사몰에 소스클립 플레이어를 설치하고 노출 방식을 구성합니다.</p>
       <a href="https://docs.sauce.im/v1.9/docs/sauceclip-web-develop-guide" target="_blank" class="dev-link">
+
         🔗 클립 플레이어 가이드 <span class="dev-link-arrow">→</span>
       </a>
     </div>
   </div>
 
   <div class="merge-banner">
+
     ✅ 채널 설정과 자사몰 연동(선택)이 완료되면 클립을 업로드할 수 있습니다
   </div>
 
@@ -603,7 +605,8 @@ metadata:
   <div class="support-header-container">
     <b class="support-header">도움이 필요하신가요?</b>
     <span class="support-subtext">
-      궁금하신 내용은 모비두 담당자에게 문의해주세요.
+
+      궁금하신 내용은 모비두 담당자에게 문의하세요.
     </span>
   </div>
 
@@ -620,5 +623,3 @@ metadata:
   </div>
 </div>
 `}</HTMLBlock>
-
-<br />

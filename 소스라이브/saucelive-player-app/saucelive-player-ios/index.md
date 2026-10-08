@@ -394,7 +394,7 @@ body {
       <li><strong>채팅</strong> — 설정에서 허용하면 게스트도 닉네임만 입력하고 참여합니다</li>
       <li><strong>상품 목록</strong> — 방송 중 상품을 보여 주고 구매 화면으로 보냅니다</li>
       <li><strong>쿠폰</strong> — 시청자가 받은 쿠폰을 앱이 처리할 수 있습니다</li>
-      <li><strong>작은 창(PIP)·홈플로팅</strong> — 앱 화면 위에 띄워 시청을 이어갑니다</li>
+      <li><strong>작은 창(PIP)</strong> — 보던 방송을 작은 창으로 이어 보거나, 보기 전에 PIP 로 바로 시작합니다</li>
       <li><strong>회원 연동</strong> — 토큰 하나로 회원 이름·이벤트 참여가 연결됩니다</li>
     </ul>
   </div>
@@ -479,8 +479,8 @@ player.<span class="fn">startPlayer</span>()</pre>
     <tr><td><a class="sl-link" href="/docs/saucelive-player-ios-features-coupon">A. 쿠폰 사용하기</a></td><td>시청자가 받은 쿠폰을 앱에서 처리</td></tr>
     <tr><td><a class="sl-link" href="/docs/saucelive-player-ios-features-reward">B. 리워드 사용하기</a></td><td>지급까지 플레이어가 처리</td></tr>
     <tr><td><a class="sl-link" href="/docs/saucelive-player-ios-features-share">C. 방송 링크 공유하기</a></td><td>방송 링크를 앱에서 공유</td></tr>
-    <tr><td><a class="sl-link" href="/docs/saucelive-player-ios-features-pip">D. PIP 설정하기</a></td><td>다른 화면으로 이동해도 작은 창으로 시청 유지</td></tr>
-    <tr><td><a class="sl-link" href="/docs/saucelive-player-ios-features-floating">E. 홈플로팅 설정하기</a></td><td>앱 홈 화면에 작은 플레이어를 노출</td></tr>
+    <tr><td><a class="sl-link" href="/docs/saucelive-player-ios-features-pip-switch">D. PIP로 전환하기</a></td><td>다른 화면으로 이동해도 작은 창으로 시청 유지</td></tr>
+    <tr><td><a class="sl-link" href="/docs/saucelive-player-ios-features-pip-direct">E. PIP로 바로 시작하기</a></td><td>보기 전에 PIP 로 방송을 바로 시작</td></tr>
     <tr><td><a class="sl-link" href="/docs/saucelive-player-ios-features-deeplink">F. 딥링크 연동하기</a></td><td>링크로 앱을 실행하고 특정 방송으로 이동</td></tr>
       </tbody>
     </table>

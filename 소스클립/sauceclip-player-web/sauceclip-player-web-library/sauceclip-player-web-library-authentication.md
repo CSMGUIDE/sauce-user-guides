@@ -4,12 +4,13 @@ excerpt: >-
   로그인한 시청자를 회원으로 이어 주는 방법입니다. 댓글 기능을 사용하려면 발급한 소스 JWT 토큰을 `accessToken` 쿼리로
   넘깁니다.
 deprecated: false
-hidden: false
+hidden: true
 icon: 🔑
+link:
+  new_tab: false
 metadata:
   robots: index
 ---
-
 <HTMLBlock>{`
 <!DOCTYPE html>
 <html lang="ko">
@@ -446,9 +447,11 @@ body {
     </table>
   </div>
   <div class="note">
+
     📌 <span><strong>댓글 기능은 두 설정이 모두 되어 있어야 노출됩니다.</strong> 고객성공팀의 컨피그 설정과, 소스 어드민 &gt; 클립 업로드 시 설정이 함께 되어 있어야 플레이어에 댓글 영역이 노출됩니다.</span>
   </div>
   <div class="note-info">
+
     📘 <span>토큰 없이 댓글 입력란을 누르면 로그인 안내 모달이 뜨고, 확인하면 소스 어드민에 등록한 <strong>자사몰 로그인 주소</strong>로 이동합니다.</span>
   </div>
 </div>
@@ -459,6 +462,7 @@ body {
   <div class="section-title">토큰 발급</div>
   <p class="section-sub">토큰 규격은 소스라이브 플레이어·쇼룸과 같은 <strong>소스 JWT</strong> 입니다. 이미 다른 소스 제품에 토큰을 발급하고 있다면 그 토큰을 그대로 씁니다.</p>
   <div class="note-info">
+
     📘 <span>발급 방법은 <a href="https://docs.sauce.im/reference/saucelive-auth-create-jwt" class="sl-link">JWT 토큰 생성 API</a>에 있습니다.</span>
   </div>
 </div>
@@ -486,9 +490,11 @@ body {
 https://자사몰/clip?accessToken=발급받은 JWT 토큰
 
 <span class="c">// URL 연동 — 플레이어 주소에 붙인다</span>
+
 https://player.sauceclip.com/player?<span class="k">partnerUniqueId</span>=<span class="s">파트너 ID</span>&amp;<span class="k">clipId</span>=<span class="s">클립 ID</span>&amp;<span class="k">accessToken</span>=<span class="s">발급받은 JWT 토큰</span></pre>
   </div>
   <div class="note-info">
+
     📘 <span>쇼룸에서 클립 카드를 눌러 이동할 때는 <strong>쇼룸이 이 토큰을 자동으로 붙입니다</strong>. 이동을 브릿지 이벤트로 직접 처리하면 붙지 않으므로 직접 붙여야 합니다 — <a href="https://docs.sauce.im/docs/showroom-web-bridge-move" class="sl-link">쇼룸 이동 연동</a> 참조.</span>
   </div>
 </div>
@@ -510,6 +516,7 @@ https://player.sauceclip.com/player?<span class="k">partnerUniqueId</span>=<span
     </table>
   </div>
   <div class="note-warn">
+
     ⚠️ <span>시청자가 자사몰에서 로그아웃해도 플레이어의 보관 토큰은 그대로 남습니다. 토큰 없이 다시 열면 보관된 이전 토큰으로 검증하므로, 계정이 바뀌면 <strong>새 토큰을 주소에 붙여</strong> 교체합니다.</span>
   </div>
 </div>
@@ -524,5 +531,4 @@ https://player.sauceclip.com/player?<span class="k">partnerUniqueId</span>=<span
 </div>
 </body>
 </html>
-
 `}</HTMLBlock>

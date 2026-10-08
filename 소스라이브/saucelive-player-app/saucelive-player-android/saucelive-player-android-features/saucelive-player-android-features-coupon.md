@@ -446,7 +446,7 @@ body {
   <p class="section-sub">아래 두 타입은 앱 코드 없이도 동작합니다. 다만 <strong>준비가 필요한 경우</strong>가 있습니다.</p>
 
   <div class="note-info">
-    📘 <span><strong><code>link</code> · <code>newWindow</code></strong> — <code>onCouponLinkClick</code> 을 등록하지 않으면 등록된 주소가 <strong>외부 브라우저로 열립니다.</strong> 앱 안에서 열려면 콜백을 등록하고 <code>true</code> 를 돌려줍니다. 이동 중에도 시청을 이어가려면 <a class="sl-link" href="/docs/saucelive-player-android-features-pip">PIP 설정</a>을 사용하세요.</span>
+    📘 <span><strong><code>link</code> · <code>newWindow</code></strong> — <code>onCouponLinkClick</code> 을 등록하지 않으면 등록된 주소가 <strong>외부 브라우저로 열립니다.</strong> 앱 안에서 열려면 콜백을 등록하고 <code>true</code> 를 돌려줍니다. 이동 중에도 시청을 이어가려면 <a class="sl-link" href="/docs/saucelive-player-android-features-pip-switch">PIP 설정</a>을 사용하세요.</span>
   </div>
 
   <div class="code-block">

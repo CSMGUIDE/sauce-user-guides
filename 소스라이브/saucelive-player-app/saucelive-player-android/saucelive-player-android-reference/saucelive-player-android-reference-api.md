@@ -410,6 +410,59 @@ body {
     </table>
   </div>
 
+  <div class="ref-group" id="sl-onair">ONAIR — 진행 중인 방송 띄우기</div>
+  <p class="section-sub"><code>SauceLivePlayerClient.setOnAirInit</code> — 파트너의 LIVE 방송 중 가장 최근에 시작한 방송 하나를 골라 작은 창으로 띄웁니다.<br>이 그룹의 메서드는 모두 <code>SauceLivePlayerClient</code> 에 있습니다(<code>import com.mobidoo.saucelive.player.SauceLivePlayerClient</code>). <code>Sauce</code> 의존성에 함께 들어 있어 따로 설치하지 않습니다. → <a class="sl-link" href="/docs/saucelive-player-android-features-pip-direct#sl-onair">E. PIP로 바로 시작하기</a></p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>파라미터</th><th>타입</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td><code>context</code> <span class="tag-req">필수</span></td><td><code>Context</code></td><td>가능하면 현재 화면 Activity. 해당 화면에 작은 창을 바로 붙입니다</td></tr>
+        <tr><td><code>partnerId</code> <span class="tag-req">필수</span></td><td><code>String</code></td><td>비어 있으면 호출이 무시됩니다</td></tr>
+        <tr><td><code>env</code> <span class="tag-opt">선택</span></td><td><code>String</code></td><td><code>"production"</code>(기본) 또는 <code>"stage"</code>.<br>LIVE 방송 목록의 조회 환경만 정합니다. 초기화의 <code>environment</code> 와 별개이며, 생략하면 항상 운영입니다</td></tr>
+        <tr><td><code>options</code> <span class="tag-opt">선택</span></td><td><code>OnAirFloatingOptions</code></td><td>작은 창 옵션 (아래 표)</td></tr>
+        <tr><td><code>token</code> <span class="tag-opt">선택</span></td><td><code>String?</code></td><td>사용자 토큰. 전체 플레이어로 전환할 때 전달합니다</td></tr>
+        <tr><td><code>onResult</code> <span class="tag-opt">선택</span></td><td><code>((OnAirResult) -&gt; Unit)?</code></td><td>방송 선택 결과 (아래 표)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-sub"><code>OnAirFloatingOptions</code></p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>속성</th><th>타입</th><th>기본값</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td><code>widthDp</code></td><td><code>Int</code></td><td><code>150</code></td><td>창 너비(dp). 높이는 9:16 으로 정해집니다</td></tr>
+        <tr><td><code>position</code></td><td><code>OnAirFloatingPosition</code></td><td><code>BOTTOM_RIGHT</code></td><td>처음 뜨는 모서리.<br><code>TOP_LEFT</code> · <code>TOP_RIGHT</code> · <code>BOTTOM_LEFT</code> · <code>BOTTOM_RIGHT</code></td></tr>
+        <tr><td><code>offsetXDp</code></td><td><code>Int</code></td><td><code>0</code></td><td>기본 여백 20dp 에 더하는 가로 여백</td></tr>
+        <tr><td><code>offsetYDp</code></td><td><code>Int</code></td><td><code>0</code></td><td>기본 여백 20dp 에 더하는 세로 여백</td></tr>
+        <tr><td><code>badgeImageUrl</code></td><td><code>String?</code></td><td><code>null</code></td><td>뱃지 이미지(PNG·SVG). 없으면 기본 LIVE 뱃지</td></tr>
+        <tr><td><code>activityFilter</code></td><td><code>((Activity) -&gt; Boolean)?</code></td><td><code>null</code></td><td><code>false</code> 를 반환한 화면에는 작은 창을 붙이지 않습니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-sub"><code>OnAirResult</code></p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>값</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td><code>Selected(broadcastId, broadcastStateCode)</code></td><td>방송을 골라 띄웠습니다</td></tr>
+        <tr><td><code>None</code></td><td>LIVE 방송이 없거나 조회에 실패해 아무것도 띄우지 않았습니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-sub">제어·조회</p>
+  <div class="ref-scroll">
+    <table class="ref-table">
+      <thead><tr><th>메서드</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td><code>setOnAirFloatingListener(listener: OnAirFloatingListener?)</code></td><td>상태·닫힘 통지와 닫기·전체화면 가로채기를 등록합니다. <code>null</code> 이면 해제합니다 → <a class="sl-link" href="/docs/saucelive-player-android-reference-events#sl-onair">Event handler</a></td></tr>
+        <tr><td><code>getOnAirFloatingState(): OnAirFloatingState</code></td><td>현재 플로팅 상태</td></tr>
+        <tr><td><code>startPIPMode()</code></td><td>전체 플레이어 → 작은 창.<br>Android 13 미만이거나 작은 창으로 옮길 수 없으면 OS PIP 로 전환합니다</td></tr>
+        <tr><td><code>stopPIPMode()</code></td><td>작은 창·OS PIP → 전체 플레이어.<br>백그라운드의 OS PIP 는 앱이 전면일 때만 확대됩니다</td></tr>
+        <tr><td><code>closeOnAirFloating()</code></td><td><code>setOnAirInit</code> 으로 띄운 창(작은 창·전체 플레이어·OS PIP)만 완전히 닫습니다. 떠 있지 않으면 아무 동작도 하지 않습니다.<br>닫힘 원인은 <code>HOST</code>. 전체 플레이어로 되돌리는 <code>stopPIPMode()</code> 와 다릅니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="ref-group">ETC — 조회</div>
   <div class="ref-scroll">
     <table class="ref-table">

@@ -451,10 +451,10 @@ body {
 
 <hr class="divider">
 
-<a href="/docs/saucelive-player-ios-features-pip" class="nav-next">
+<a href="/docs/saucelive-player-ios-features-pip-switch" class="nav-next">
   <div>
     <div class="nav-next-label">이어서 볼 것</div>
-    <div class="nav-next-title">🖼️ D. PIP 설정하기 — 다른 화면에서도 시청 이어가기</div>
+    <div class="nav-next-title">🖼️ D. PIP로 전환하기 — 다른 화면에서도 시청 이어가기</div>
   </div>
   <div class="nav-next-arrow">→</div>
 </a>
