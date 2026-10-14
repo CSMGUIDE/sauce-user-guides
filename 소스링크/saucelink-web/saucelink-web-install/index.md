@@ -392,7 +392,7 @@ body {
 <div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 <div class="section">
   <div class="section-title">설치 방법 두 가지</div>
-  <p class="section-sub">웹사이트 소스를 직접 수정할 수 있는지에 따라 갈립니다.</p>
+  <p class="section-sub">웹사이트 소스를 직접 수정할 수 있는지에 따라 설치 방법을 선택합니다.</p>
 
   <div class="table-scroll">
     <table class="info-table">
@@ -421,7 +421,7 @@ body {
 
 <div class="section">
   <div class="section-title">연동 순서</div>
-  <p class="section-sub">스크립트와 GTM 중 무엇을 고르든 순서는 같습니다.</p>
+  <p class="section-sub">스크립트와 GTM 중 어떤 방법을 선택하더라도 연동 순서는 같습니다.</p>
 
   <div class="table-scroll">
     <table class="info-table">

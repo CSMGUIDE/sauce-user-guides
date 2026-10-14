@@ -397,7 +397,7 @@ body {
 
 <div class="section">
   <div class="section-title">회원가입 완료</div>
-  <p class="section-sub">가입 절차가 끝난 시점에 호출합니다. 크리에이터 링크로 들어온 방문자가 회원이 됐는지를 집계합니다.</p>
+  <p class="section-sub">회원가입이 완료된 시점에 호출합니다. 크리에이터 링크를 통해 유입된 방문자의 회원가입 여부를 집계합니다.</p>
 
   <div class="code-block">
     <div class="code-header">
@@ -437,7 +437,7 @@ body {
   </div>
 
   <div class="note-warn">
-    ⚠️ <span><strong>가입 완료 페이지를 새로 고치면 다시 전송됩니다.</strong> 가입 처리 결과를 확인한 뒤 한 번만 호출되도록 위치를 정합니다.</span>
+    ⚠️ <span><strong>가입 완료 페이지를 새로 고치면 이벤트가 중복 전송될 수 있습니다.</strong> 가입 처리 결과를 확인한 뒤 한 번만 호출되도록 위치를 정합니다.</span>
   </div>
 </div>
 

@@ -1,14 +1,13 @@
 ---
 title: 주문 완료·취소
-excerpt: >-
-  주문 완료(`ORDER_COMPLETE`)와 주문 취소(`ORDER_CANCEL`) 이벤트의 필수 값과 구매 확정 일시 전달 방법을
-  다룹니다.
+excerpt: '주문 완료(`ORDER_COMPLETE`)와 주문 취소(`ORDER_CANCEL`) 이벤트의 필수 값과 구매 확정 일시 전달 방법을 다룹니다.'
 deprecated: false
 hidden: true
 icon: 🧾
 metadata:
   robots: index
 ---
+
 <HTMLBlock>{`
 <!DOCTYPE html>
 <html lang="ko">
@@ -450,8 +449,7 @@ body {
   </div>
 
   <div class="note-warn">
-
-    ⚠️ <span><strong>취소는 주문 완료와 같은 <code>order_id</code> 로 보냅니다.</strong> 값이 다르면 어느 주문의 취소인지 연결되지 않습니다. 주문 완료 시점의 주문 ID 를 주문 데이터에 저장해 두고 그대로 사용합니다.</span>
+    ⚠️ <span><strong>취소는 주문 완료와 같은 <code>order_id</code> 로 보냅니다.</strong> 주문 완료와 취소 이벤트의 주문 ID가 다르면 동일한 주문으로 연결되지 않습니다. 주문 완료 시 사용한 주문 ID를 저장한 후 취소 이벤트에도 동일하게 사용합니다.</span>
   </div>
 </div>
 
@@ -471,23 +469,20 @@ body {
   </div>
 
   <div class="note-warn">
-
-    ⚠️ <span><strong><code>order_id</code> 나 상품 정보가 없으면 전송이 오류로 중단됩니다.</strong> 두 이벤트는 정산 근거가 되므로 값이 비면 전송하지 않습니다. 메시지는 <a href="/docs/saucelink-web-advanced-errors" class="sl-link">에러 가이드</a>에 있습니다.</span>
+    ⚠️ <span><strong><code>order_id</code> 나 상품 정보가 없으면 전송이 오류로 중단됩니다.</strong> 두 이벤트는 정산에 사용되므로 필수 값이 없는 경우 전송하지 않습니다. 메시지는 <a href="/docs/saucelink-web-advanced-errors" class="sl-link">에러 가이드</a>에 있습니다.</span>
   </div>
 
   <div class="note-info">
-
     📘 <span><strong><code>discount_price</code> 는 실제 결제 금액입니다.</strong> 쿠폰·포인트를 적용한 뒤의 금액을 상품 단위로 씁니다.</span>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">브라우저에서 놓치는 주문</div>
-  <p class="section-sub">주문 완료 직후 페이지를 닫거나 광고 차단 프로그램이 스크립트를 막으면 이벤트가 전송되지 않습니다. 관리자가 대신 취소하면 방문자의 브라우저가 관여하지 않습니다.</p>
+  <p class="section-sub">주문 완료 직후 페이지가 종료되거나 광고 차단 프로그램으로 스크립트 실행이 차단되면 이벤트가 전송되지 않을 수 있습니다. 또한 관리자가 주문을 취소하는 경우에는 방문자의 브라우저에서 취소 이벤트가 발생하지 않습니다.</p>
 
   <div class="note-info">
-
-    📘 <span><strong>서버에서 주문 데이터를 함께 보내면 이 누락을 메울 수 있습니다.</strong> 같은 <code>order_id</code> 로 들어온 주문은 하나로 집계됩니다 — <a href="https://docs.sauce.im/docs/saucelink-s2s-guide" class="sl-link">S2S 연동 가이드</a>에 있습니다.</span>
+    📘 <span><strong>이러한 누락을 방지하려면 서버에서 주문 데이터를 함께 전송할 수 있습니다.</strong> 같은 <code>order_id</code> 로 들어온 주문은 하나로 집계됩니다 — <a href="https://docs.sauce.im/docs/saucelink-s2s-guide" class="sl-link">S2S 연동 가이드</a>에 있습니다.</span>
   </div>
 </div>
 
@@ -503,4 +498,5 @@ body {
 </div>
 </body>
 </html>
+
 `}</HTMLBlock>

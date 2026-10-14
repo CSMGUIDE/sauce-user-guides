@@ -427,8 +427,8 @@ body {
 
 <div class="section">
   <div class="section-title">스크립트 넣기</div>
-  <p class="section-sub">모든 페이지의 <code>&lt;head&gt;</code> 안쪽 가장 아래에 넣습니다.<br>
-  크리에이터 링크는 상품 상세뿐 아니라 기획전·카테고리·메인으로도 만들 수 있어, 일부 페이지에만 넣으면 방문자를 놓칩니다.</p>
+  <p class="section-sub">모든 페이지의 <code>&lt;head&gt;</code> 영역 가장 아래에 스크립트를 추가합니다.<br>
+  크리에이터 링크는 상품 상세뿐 아니라 기획전·카테고리·메인 페이지에도 생성할 수 있으므로, 일부 페이지에만 설치하면 방문자 정보가 유실될 수 있습니다.</p>
 
   <div class="code-block">
     <div class="code-header">
@@ -479,7 +479,7 @@ body {
 
 <div class="section">
   <div class="section-title">초기화 옵션</div>
-  <p class="section-sub">두 값 모두 필수입니다. 하나라도 비어 있으면 초기화가 중단되고 콘솔에 경고가 남습니다.</p>
+  <p class="section-sub">두 값은 모두 필수입니다. 하나라도 입력하지 않으면 초기화가 중단되고 콘솔에 경고가 표시됩니다.</p>
 
   <div class="table-scroll">
     <table class="param-table">
@@ -501,7 +501,7 @@ body {
 
 <div class="section">
   <div class="section-title">초기화 과정</div>
-  <p class="section-sub"><code>init</code> 을 호출하면 SDK 가 아래 순서로 동작합니다.</p>
+  <p class="section-sub"><code>init</code>을 호출하면 SDK가 다음 순서로 동작합니다.</p>
 
   <ol class="step-list">
     <li><strong>토큰 검증</strong> — <code>/sauce-link/v1/sdk/auth</code> 로 파트너 고유 ID 와 웹 토큰을 확인합니다.</li>
@@ -516,7 +516,7 @@ body {
 
 <div class="section">
   <div class="section-title">설치 확인</div>
-  <p class="section-sub">브라우저 개발자 도구에서 두 가지를 봅니다.</p>
+  <p class="section-sub">브라우저 개발자 도구에서 다음 두 항목을 확인합니다.</p>
 
   <div class="table-scroll">
     <table class="info-table">

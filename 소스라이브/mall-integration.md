@@ -41,8 +41,32 @@ next:
 
 <HTMLBlock>{`
 <!--
-  [자사몰 연동 퀵 가이드 v2.3 - 다크모드 대응판]
+  [자사몰 연동 퀵 가이드 v2.4 - 다크모드 대응판]
   ReadMe Custom HTML 블록에 이 코드 전체를 붙여넣으세요. (<html>, <body> 태그 불필요)
+
+  v2.4 변경 (링크 정비)
+  1) 게스트 모드 → 사용자 인증 페이지의 #guest 섹션으로 직접 연결
+  2) 간편 인증 → 간편 인증 전용 페이지(authentication-simple)로 연결
+  3) PIP 태그 → AOS·iOS 웹뷰 가이드의 PIP 섹션(6번)으로 직접 연결
+  4) 쇼룸 확장(브릿지) → showroom-web-bridge 로 교체 (기존 showroom-bridge-guide 404)
+  5) 쇼룸 → showroom-web (WEB 개발 가이드)로 교체 (기존 showroom-library-manual 은 사이드바 비노출 문서)
+  6) 카드명 "쿠폰 시스템 연동"·"리워드 시스템 연동" → "쿠폰 연동"·"리워드 연동"
+  7) 리워드 카드를 다른 카드와 같은 링크 카드(가이드 →) 형식으로 통일, Payload 정의 태그 제거
+  8) 커스텀 전시·상품 정보 연동 노트의 "(미검증 — 확인 필요)" 문구 삭제
+  9) 카드명 "상품 클릭 제어" → "상품 클릭 연동" ("로그인 제어"는 2번 섹션과 구분하려고 유지)
+  10) 홈플로팅 카드에 웹(setOnAirInit)·AOS·iOS 홈플로팅 태그 추가
+  11) 문제 해결 영역 "업데이트 히스토리" → "릴리즈 노트", iframe 노트 링크 문구 → "iframe 연동 가이드"
+  12) JWT 인증 카드 → API 레퍼런스 대신 WEB 개발 가이드의 JWT 인증 페이지로 연결
+  13) API 레퍼런스 링크 8개를 현재 정식 주소(영문 슬러그)로 교체
+  14) 웹빌더 안내 배너: 카페24 한 곳만 연결 → 5개 웹빌더를 각각 해당 가이드로 연결
+  15) 노트 표기 "Library" → "라이브러리"로 통일
+  16) 웹빌더 배너에 담당자 문의 안내(csm_sol@mobidoo.co.kr) 추가
+  17) 2번 섹션을 문서의 인증 방식 4가지(게스트 모드·간편·JWT·플레이어 내 로그인) 카드로 재구성, 2열 배치
+  18) PIP 카드 설명을 웹·앱 공통 표현으로 수정
+  19) 쿠폰 카드 설명을 가이드의 쿠폰 타입(링크 이동·쿠폰 발급) 기준으로 수정, 상품 정보 노트 괄호 위치·태그명 정리
+  20) 쿠폰·PIP·홈플로팅·쇼룸·쇼룸 확장 노트에서 근거가 불분명하거나 과한 안내 문구 정리
+  21) 상단 기간 안내를 "개발·테스트 포함 일정 기준"으로 수정, 쇼룸 노트를 사용자 인증 안내로 수정
+  22) 예상 기간 조정: 라이브러리 1일→0.5일, JWT 5~7일→1일, 쿠폰 1~5일→1일, 쇼룸 2일→1일
 
   v2.3 변경 (다크모드 대응)
   1) 전역 * / body 선택자 삭제 → 모든 규칙을 .mallq-root 하위로 스코프
@@ -50,7 +74,6 @@ next:
   3) 카드·배너·헬프 박스 배경 #fff / #f8fafc / #fafbfc → 반투명 회색
   4) section-note / info-banner 등 넓은 블록은 반투명 배경 + 상속 텍스트 + 컬러 좌측 보더
   5) 배지(필수·선택·권장·⏱ 소요시간)는 자체 배경+자체 텍스트라 양쪽 모드 모두 판독 가능 → 색 유지
-  ※ 콘텐츠(소요 시간·링크·문구)는 v2.2 원본과 동일합니다.
 -->
 <style>
  
@@ -295,8 +318,11 @@ next:
   .mallq-root .cta-sub { font-size: 0.82rem; color: inherit; opacity: 0.75; font-weight: 500; margin-top: 3px; }
   .mallq-root .cta-arrow { color: var(--sauce-orange); font-size: 20px; font-weight: 800; flex-shrink: 0; }
 
+  .mallq-root .card-grid.card-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
   @media (max-width: 600px) {
-    .mallq-root .card-grid { grid-template-columns: 1fr; }
+    .mallq-root .card-grid,
+    .mallq-root .card-grid.card-grid-2 { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -306,11 +332,11 @@ next:
     <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--sauce-orange)" aria-hidden="true"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"></path></svg>
     자사몰 연동 퀵 가이드
   </div>
-  <p class="guide-desc">자사몰에 소스라이브를 연동하기 위해 필요한 작업의 전체 범위와 예상 기간을 안내합니다.<br><b>필수</b> 항목을 완료하면 자사몰에서 라이브를 노출하고 정상적으로 운영할 수 있고, <b>선택</b> 항목은 운영 목적에 따라 추가합니다.<br>※ 연동 소요 시간은 고객사 상황(기존 시스템 구조, 개발 리소스 등)에 따라 달라질 수 있습니다.</p>
+  <p class="guide-desc">자사몰에 소스라이브를 연동하기 위해 필요한 작업의 전체 범위와 예상 기간을 안내합니다.<br><b>필수</b> 항목을 완료하면 자사몰에서 라이브를 노출하고 정상적으로 운영할 수 있고, <b>선택</b> 항목은 운영 목적에 따라 추가합니다.<br>※ 예상 기간은 개발·테스트를 포함한 일정 기준이며, 고객사 상황(기존 시스템 구조, 개발 리소스 등)에 따라 달라질 수 있습니다.</p>
 
   <div class="info-banner">
 
-    📘 카페24, 고도몰, 아임웹, 메이크샵, 샵바이를 이용 중이라면 별도 개발 없이 <a href="https://docs.sauce.im/docs/cafe24-intro" target="_blank" rel="noopener">웹빌더 간편 연동</a>을 이용할 수 있습니다.
+    📘 <a href="https://docs.sauce.im/docs/cafe24-intro" target="_blank" rel="noopener">카페24</a>, <a href="https://docs.sauce.im/docs/godomall-intro" target="_blank" rel="noopener">고도몰</a>, <a href="https://docs.sauce.im/docs/imweb-intro" target="_blank" rel="noopener">아임웹</a>, <a href="https://docs.sauce.im/docs/makeshop-intro" target="_blank" rel="noopener">메이크샵</a>, <a href="https://docs.sauce.im/docs/shopby-intro" target="_blank" rel="noopener">샵바이</a>를 이용 중이라면 별도 개발 없이 웹빌더 간편 연동을 이용할 수 있습니다. 자세한 내용은 <a href="mailto:csm_sol@mobidoo.co.kr">모비두 담당자</a>에게 문의해 주세요.
   </div>
 
   <!-- ───── 1. 플레이어 설치 (필수) ───── -->
@@ -336,7 +362,7 @@ next:
       <span class="card-desc">JavaScript 라이브러리를 페이지에 삽입해 플레이어를 구성합니다. 회원 인증·플로팅 등 부가 기능을 함께 사용할 수 있어 가장 많이 사용하는 방식입니다.</span>
       <span class="card-note">💡 로그인·회원 연동 방식을 먼저 확인하세요.</span>
       <div class="card-meta">
-        <span class="effort-badge">⏱ 1일</span>
+        <span class="effort-badge">⏱ 0.5일</span>
         <span class="link-arrow">가이드 →</span>
       </div>
     </a>
@@ -354,7 +380,7 @@ next:
     </div>
   </div>
 
-  <div class="section-note">⚠️ iframe으로 플레이어를 삽입하는 경우, <a href="https://docs.sauce.im/docs/saucelive-player-web-advanced-iframe" target="_blank" rel="noopener">iframe 연동 시 주의 사항</a>을 반드시 확인하세요.</div>
+  <div class="section-note">⚠️ iframe으로 플레이어를 삽입하는 경우, <a href="https://docs.sauce.im/docs/saucelive-player-web-advanced-iframe" target="_blank" rel="noopener">iframe 연동 가이드</a>의 주의사항을 반드시 확인하세요.</div>
 
   <!-- ───── 2. 로그인·회원 연동 (필수) ───── -->
   <div class="section-container">
@@ -364,16 +390,17 @@ next:
   </div>
   <p class="section-desc">소스라이브 플레이어에 자사몰 회원의 로그인 상태를 연동합니다. 시청자의 채팅·쿠폰 참여를 위해 필요합니다.</p>
 
-  <div class="card-grid">
-    <a href="https://docs.sauce.im/docs/saucelive-player-web-library-authentication" target="_blank" rel="noopener" class="guide-card">
-      <div class="card-title-row"><span class="card-title">게스트 접속 (비회원)</span></div>
-      <span class="card-desc">로그인 없이 누구나 라이브 참여를 허용하며, 필요 시 게스트 정보 입력 필드를 선택할 수 있습니다.</span>
+  <div class="card-grid card-grid-2">
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-library-authentication#guest" target="_blank" rel="noopener" class="guide-card">
+      <div class="card-title-row"><span class="card-title">게스트 모드</span></div>
+      <span class="card-desc">로그인 없이 누구나 라이브를 시청할 수 있습니다. 별도 인증 코드 없이 플레이어만 실행합니다.</span>
+      <span class="card-note">💡 채팅·쿠폰 등 회원 기능은 사용할 수 없습니다. 비회원 참여가 필요하면 플레이어 내 로그인을 확인하세요.</span>
       <div class="card-meta">
         <span class="effort-badge">⏱ 0.5일</span>
         <span class="link-arrow">가이드 →</span>
       </div>
     </a>
-    <a href="https://docs.sauce.im/docs/saucelive-player-web-library-authentication" target="_blank" rel="noopener" class="guide-card">
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-library-authentication-simple" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">간편 인증</span></div>
       <span class="card-desc">사용자 닉네임, ID 등을 코드에 추가해 빠르고 간편하게 회원 정보를 연동합니다.</span>
       <span class="card-note">💡 로그인 이후 리다이렉트 처리는 고객사 대응이 필요합니다.</span>
@@ -382,12 +409,21 @@ next:
         <span class="link-arrow">가이드 →</span>
       </div>
     </a>
-    <a href="https://docs.sauce.im/reference/jwt-token-%EC%83%9D%EC%84%B1" target="_blank" rel="noopener" class="guide-card">
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-library-authentication-jwt" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">JWT 인증</span><span class="rec-badge">권장</span></div>
       <span class="card-desc">토큰 기반으로 회원 로그인 상태를 안전하게 검증해 연동합니다. 보안 강화와 회원 정보의 부정 사용 방지에 적합합니다.</span>
-      <span class="card-note">💡 고객사 백엔드 개발이 필요합니다. (PEM 키 발급 선행 필요, 개발 상황에 따라 단축 가능)</span>
+      <span class="card-note">💡 고객사 백엔드 개발이 필요합니다. (PEM 키 발급 선행 필요)</span>
       <div class="card-meta">
-        <span class="effort-badge">⏱ 5~7일</span>
+        <span class="effort-badge">⏱ 1일</span>
+        <span class="link-arrow">가이드 →</span>
+      </div>
+    </a>
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-library-authentication-inplayer" target="_blank" rel="noopener" class="guide-card">
+      <div class="card-title-row"><span class="card-title">플레이어 내 로그인</span></div>
+      <span class="card-desc">채팅·쿠폰 등 로그인이 필요한 기능을 누르면 플레이어 안의 입력 창에서 정보를 받아 바로 참여할 수 있게 합니다. 별도 개발 코드가 필요 없습니다.</span>
+      <span class="card-note">💡 고객성공팀 설정이 필요합니다.</span>
+      <div class="card-meta">
+        <span class="effort-badge">⏱ 1일</span>
         <span class="link-arrow">가이드 →</span>
       </div>
     </a>
@@ -400,7 +436,7 @@ next:
     <span class="section-num">3</span>
     <span class="section-title">인터랙션 기능</span>
   </div>
-  <p class="section-desc">플레이어를 라이브러리·iframe·앱 WebView로 임베드한 경우, 상품·쿠폰·리워드 클릭 등 플레이어 내부 동작을 자사몰 페이지와 연결하기 위해 <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge" target="_blank" rel="noopener">브릿지</a> 구현이 필요합니다. 이 중 <b>로그인 제어</b>와 <b>상품 클릭 제어</b>는 대부분의 쇼핑몰에 필수입니다.<br>구매인증, 메시지, 퀴즈, 투표 등 기본 인게이지먼트 킷은 별도 연동 없이 사용할 수 있습니다.</p>
+  <p class="section-desc">플레이어를 라이브러리·iframe·앱 WebView로 임베드한 경우, 상품·쿠폰·리워드 클릭 등 플레이어 내부 동작을 자사몰 페이지와 연결하기 위해 <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge" target="_blank" rel="noopener">브릿지</a> 구현이 필요합니다. 이 중 <b>로그인 제어</b>와 <b>상품 클릭 연동</b>은 대부분의 쇼핑몰에 필수입니다.<br>구매인증, 메시지, 퀴즈, 투표 등 기본 인게이지먼트 킷은 별도 연동 없이 사용할 수 있습니다.</p>
 
   <div class="subgroup-label">🌉 브릿지 이벤트 — 대부분의 쇼핑몰에 필요 <span class="status-badge required">필수</span></div>
   <div class="card-grid">
@@ -414,7 +450,7 @@ next:
       </div>
     </a>
     <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-product-click" target="_blank" rel="noopener" class="guide-card">
-      <div class="card-title-row"><span class="card-title">상품 클릭 제어</span></div>
+      <div class="card-title-row"><span class="card-title">상품 클릭 연동</span></div>
       <span class="card-desc">플레이어 내 상품 클릭 시 전송되는 이벤트를 받아 현재 창 이동, 새 창 열기, 상품코드 기반 라우팅 등 자사몰에 맞는 동작을 구현합니다.</span>
       <div class="card-meta">
         <span class="effort-badge">⏱ 0.5일</span>
@@ -427,50 +463,52 @@ next:
   <div class="card-grid">
     <div class="guide-card">
       <div class="card-title-row"><span class="card-title">PIP (플로팅 화면)</span></div>
-      <span class="card-desc">페이지 이탈 시에도 작은 창에서 시청을 지속하거나, 영역 접속 시 자동 재생을 구현합니다.</span>
-      <span class="card-note">💡 iframe 삽입 시 확대 버튼 링크 이동은 별도 작업이 필요합니다. WEB/APP 샘플 코드를 제공합니다.</span>
+      <span class="card-desc">라이브를 작은 플로팅 창으로 띄워, 페이지의 다른 콘텐츠를 보면서도 시청을 이어갈 수 있습니다.</span>
+      <span class="card-note">💡 WEB/APP 샘플 코드를 제공합니다.</span>
       <div class="tag-container">
-        <a href="https://docs.sauce.im/docs/saucelive-player-web-library-floating" target="_blank" rel="noopener" class="sauce-tag">웹 플로팅 가이드</a>
-        <a href="https://docs.sauce.im/docs/android-webview-saucelive" target="_blank" rel="noopener" class="sauce-tag">AOS PIP</a>
-        <a href="https://docs.sauce.im/docs/ios-webview-saucelive" target="_blank" rel="noopener" class="sauce-tag">iOS PIP</a>
+        <a href="https://docs.sauce.im/docs/saucelive-player-web-library-floating" target="_blank" rel="noopener" class="sauce-tag">웹 플로팅</a>
+        <a href="https://docs.sauce.im/docs/android-webview-saucelive#6-pippicture-in-picture-%EA%B5%AC%ED%98%84" target="_blank" rel="noopener" class="sauce-tag">AOS PIP</a>
+        <a href="https://docs.sauce.im/docs/ios-webview-saucelive#6-ios-pippicture-in-picture-%EA%B5%AC%ED%98%84" target="_blank" rel="noopener" class="sauce-tag">iOS PIP</a>
       </div>
       <div class="card-meta">
-        <span class="effort-badge">⏱ 웹 1~2일 · 앱 각 3~5일</span>
+        <span class="effort-badge">⏱ 2일</span>
       </div>
     </div>
     <div class="guide-card">
       <div class="card-title-row"><span class="card-title">홈플로팅 연동</span></div>
       <span class="card-desc">홈 영역 접속 시 On-Air 상태의 라이브가 자동으로 노출되도록 구현합니다.</span>
-      <span class="card-note">💡 Library·iframe 삽입 시 확대 버튼 링크 이동은 별도 작업이 필요합니다. WEB/APP 샘플 코드를 제공합니다.</span>
+      <span class="card-note">💡 WEB/APP 샘플 코드를 제공합니다.</span>
+      <div class="tag-container">
+        <a href="https://docs.sauce.im/docs/saucelive-player-web-library-floating-broadcast" target="_blank" rel="noopener" class="sauce-tag">웹 홈플로팅</a>
+        <a href="https://docs.sauce.im/docs/android-webview-saucelive#7-%ED%99%88%ED%94%8C%EB%A1%9C%ED%8C%85home-floating-%EA%B5%AC%ED%98%84" target="_blank" rel="noopener" class="sauce-tag">AOS 홈플로팅</a>
+        <a href="https://docs.sauce.im/docs/ios-webview-saucelive#7-%ED%99%88%ED%94%8C%EB%A1%9C%ED%8C%85home-floating-%EA%B5%AC%ED%98%84-%EC%95%88%EB%82%B4" target="_blank" rel="noopener" class="sauce-tag">iOS 홈플로팅</a>
+      </div>
       <div class="card-meta">
         <span class="effort-badge">⏱ 2일</span>
       </div>
     </div>
     <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-coupon" target="_blank" rel="noopener" class="guide-card">
-      <div class="card-title-row"><span class="card-title">쿠폰 시스템 연동</span></div>
-      <span class="card-desc">라이브 혜택을 노출하고, 클릭 시 쿠폰 번호 연결 또는 링크 이동을 지원합니다.</span>
-      <span class="card-note">💡 링크 이동형은 30분이면 충분하지만, 고객사 쿠폰 API 연동(다운로드/커스텀 타입) 선택 시 별도 개발·테스트가 필요합니다.</span>
+      <div class="card-title-row"><span class="card-title">쿠폰 연동</span></div>
+      <span class="card-desc">라이브 혜택을 노출하고, 클릭 시 링크 이동 또는 자사몰 쿠폰 발급을 지원합니다.</span>
+      <span class="card-note">💡 고객사 쿠폰 API 연동(다운로드/커스텀 타입) 선택 시 별도 개발·테스트가 필요합니다.</span>
       <div class="card-meta">
-        <span class="effort-badge">⏱ 1~5일</span>
+        <span class="effort-badge">⏱ 1일</span>
         <span class="link-arrow">가이드 →</span>
       </div>
     </a>
-    <div class="guide-card">
-      <div class="card-title-row"><span class="card-title">리워드 시스템 연동</span></div>
+    <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-reward" target="_blank" rel="noopener" class="guide-card">
+      <div class="card-title-row"><span class="card-title">리워드 연동</span></div>
       <span class="card-desc">시청 시간과 몰입도를 높이는 보상 시스템을 자사 쿠폰·포인트와 연동합니다.</span>
       <span class="card-note">💡 플레이어 설치 방식에 따라 브릿지 연동 작업이 필요합니다.</span>
-      <div class="tag-container">
-        <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-reward" target="_blank" rel="noopener" class="sauce-tag">가이드 보기</a>
-        <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-payload" target="_blank" rel="noopener" class="sauce-tag">Payload 정의</a>
-      </div>
       <div class="card-meta">
         <span class="effort-badge">⏱ 1일</span>
+        <span class="link-arrow">가이드 →</span>
       </div>
-    </div>
+    </a>
     <a href="https://docs.sauce.im/docs/saucelive-player-web-bridge-notification" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">라이브 알림 버튼 연동</span></div>
       <span class="card-desc">라이브 시작 전 예고 플레이어에 알림 신청 버튼을 노출하고, 신청/해제 이벤트를 받아 알림을 발송합니다.</span>
-      <span class="card-note">⚠️ 고객사가 자체 푸시/알림 구독 인프라를 이미 보유하고 있어야 합니다. 없는 경우 별도 개발 프로젝트 규모입니다.</span>
+      <span class="card-note">⚠️ 고객사가 자체 푸시/알림 구독 기능을 보유하고 있어야 설정이 가능합니다.</span>
       <div class="card-meta">
         <span class="effort-badge">⏱ 별도 협의</span>
         <span class="link-arrow">가이드 →</span>
@@ -488,19 +526,19 @@ next:
 
   <div class="subgroup-label">🖥 전시 — 라이브·VOD 콘텐츠를 자사몰에 노출</div>
   <div class="card-grid">
-    <a href="https://docs.sauce.im/docs/showroom-library-manual" target="_blank" rel="noopener" class="guide-card">
+    <a href="https://docs.sauce.im/docs/showroom-web" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">쇼룸</span></div>
       <span class="card-desc">기본 템플릿과 라이브러리로 간단한 코드 삽입만으로 전시 페이지를 구현합니다. 전체 페이지 또는 모듈(배너·큐레이션 등) 단위로 삽입할 수 있습니다.</span>
-      <span class="card-note">💡 플레이어를 Library·iframe으로 삽입한 경우 브릿지 설정이 필수이며, 플레이어와 동일한 로그인 연동 방식이 필요합니다. 전체 페이지만 쓰면 더 짧게 걸릴 수 있습니다.</span>
+      <span class="card-note">💡 라이브 알림 등 회원 기능을 사용하려면 쇼룸에도 사용자 인증(JWT·간편 인증)이 필요합니다.</span>
       <div class="card-meta">
-        <span class="effort-badge">⏱ 2일</span>
+        <span class="effort-badge">⏱ 1일</span>
         <span class="link-arrow">가이드 →</span>
       </div>
     </a>
-    <a href="https://docs.sauce.im/docs/showroom-bridge-guide" target="_blank" rel="noopener" class="guide-card">
+    <a href="https://docs.sauce.im/docs/showroom-web-bridge" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">쇼룸 확장 (브릿지)</span></div>
       <span class="card-desc">플레이어 이동, 배너, 상품, 라이브 알림 등 특정 이벤트 동작을 직접 구현해 기능을 확장합니다.</span>
-      <span class="card-note">💡 배너·상품·플레이어 이동 등 기본 이벤트는 반나절이면 충분하지만, 알림 받기/해제까지 포함하면 고객사 알림 API 유무에 따라 늘어날 수 있습니다.</span>
+      <span class="card-note">💡 구현할 이벤트 종류에 따라 연동 기간이 달라질 수 있습니다.</span>
       <div class="card-meta">
         <span class="effort-badge">⏱ 1일</span>
         <span class="link-arrow">가이드 →</span>
@@ -509,11 +547,11 @@ next:
     <div class="guide-card">
       <div class="card-title-row"><span class="card-title">커스텀 전시 (API)</span></div>
       <span class="card-desc">라이브 정보 API로 라이브 전·중·후 정보를 받아 고객사 UI/UX에 특화된 자체 전시 지면을 제작합니다.</span>
-      <span class="card-note">💡 자체 기획·QA 등 플랫폼별 처리에 따라 기간이 늘어날 수 있습니다. (미검증 — 확인 필요)</span>
+      <span class="card-note">💡 자체 기획·QA 등 플랫폼별 처리에 따라 기간이 늘어날 수 있습니다.</span>
       <div class="tag-container">
-        <a href="https://docs.sauce.im/reference/%EC%B5%9C%EC%8B%A0-%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EB%B0%8F-vod-%EC%A1%B0%ED%9A%8C" target="_blank" rel="noopener" class="sauce-tag">최신 라이브 조회</a>
-        <a href="https://docs.sauce.im/reference/%EC%98%88%EC%A0%95%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%A1%B0%ED%9A%8C" target="_blank" rel="noopener" class="sauce-tag">예정 라이브 조회</a>
-        <a href="https://docs.sauce.im/reference/%ED%8A%B9%EC%A0%95%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%A1%B0%ED%9A%8C" target="_blank" rel="noopener" class="sauce-tag">특정 라이브 조회</a>
+        <a href="https://docs.sauce.im/reference/saucelive-live-get-latest" target="_blank" rel="noopener" class="sauce-tag">최신 라이브 조회</a>
+        <a href="https://docs.sauce.im/reference/saucelive-live-get-upcoming" target="_blank" rel="noopener" class="sauce-tag">예정 라이브 조회</a>
+        <a href="https://docs.sauce.im/reference/saucelive-live-get-detail" target="_blank" rel="noopener" class="sauce-tag">특정 라이브 조회</a>
       </div>
       <div class="card-meta">
         <span class="effort-badge">⏱ 5일 이상</span>
@@ -526,17 +564,17 @@ next:
     <div class="guide-card">
       <div class="card-title-row"><span class="card-title">상품 정보 연동 (API)</span></div>
       <span class="card-desc">상품 API로 고객사 시스템과 상품 정보를 실시간 동기화해 운영 효율을 높입니다.</span>
-      <span class="card-note">💡 상품 페이지 크롤링을 통한 등록도 가능합니다. (별도 문의) 카페24·고도몰 등 일부 웹빌더는 즉시 사용 가능합니다. (미검증 — 확인 필요)</span>
+      <span class="card-note">💡 상품 페이지 크롤링을 통한 등록도 가능합니다(별도 문의). 카페24·고도몰 등 일부 웹빌더는 즉시 사용 가능합니다.</span>
       <div class="tag-container">
-        <a href="https://docs.sauce.im/reference/%EC%83%81%ED%92%88-%EC%9D%BC%EA%B4%84-%EB%93%B1%EB%A1%9D" target="_blank" rel="noopener" class="sauce-tag">일괄 등록</a>
-        <a href="https://docs.sauce.im/reference/%EC%83%81%ED%92%88-%EC%9D%BC%EA%B4%84-%EC%88%98%EC%A0%95" target="_blank" rel="noopener" class="sauce-tag">일괄 수정</a>
-        <a href="https://docs.sauce.im/reference/%EC%83%81%ED%92%88-%EC%9D%BC%EA%B4%84-%EC%82%AD%EC%A0%9C" target="_blank" rel="noopener" class="sauce-tag">일괄 삭제</a>
+        <a href="https://docs.sauce.im/reference/common-product-create-bulk" target="_blank" rel="noopener" class="sauce-tag">일괄 등록</a>
+        <a href="https://docs.sauce.im/reference/common-product-update-bulk" target="_blank" rel="noopener" class="sauce-tag">일괄 수정</a>
+        <a href="https://docs.sauce.im/reference/common-product-delete-bulk" target="_blank" rel="noopener" class="sauce-tag">일괄 삭제</a>
       </div>
       <div class="card-meta">
         <span class="effort-badge">⏱ 2~3일</span>
       </div>
     </div>
-    <a href="https://docs.sauce.im/reference/%EA%B2%B0%EC%A0%9C%ED%8A%B8%EB%9E%98%ED%82%B9%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0" target="_blank" rel="noopener" class="guide-card">
+    <a href="https://docs.sauce.im/reference/saucelive-tracking-integration" target="_blank" rel="noopener" class="guide-card">
       <div class="card-title-row"><span class="card-title">결제 트래킹 연동</span></div>
       <span class="card-desc">라이브 매출 트래킹을 위해 QueryString 기반의 결제 데이터를 연동합니다.</span>
       <div class="card-meta">
@@ -551,7 +589,7 @@ next:
     <div class="help-title">🛠 연동 중 문제가 발생했다면</div>
     <div class="help-links">
       <a href="https://docs.sauce.im/docs/saucelive-player-web-advanced-errors" target="_blank" rel="noopener" class="help-link">에러 가이드 →</a>
-      <a href="https://docs.sauce.im/docs/saucelive-player-web-advanced-release-notes" target="_blank" rel="noopener" class="help-link">업데이트 히스토리 →</a>
+      <a href="https://docs.sauce.im/docs/saucelive-player-web-advanced-release-notes" target="_blank" rel="noopener" class="help-link">릴리즈 노트 →</a>
     </div>
   </div>
 

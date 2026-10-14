@@ -426,7 +426,7 @@ body {
 
 <div class="section">
   <div class="section-title">웹 SDK 만으로 부족할 때</div>
-  <p class="section-sub">웹 SDK 는 브라우저에서 동작하므로, 브라우저가 관여하지 않는 주문은 담지 못합니다.</p>
+  <p class="section-sub">웹 SDK는 브라우저에서 동작하므로, 브라우저를 거치지 않은 주문 정보는 수집할 수 없습니다.</p>
 
   <div class="table-scroll">
     <table class="info-table">

@@ -392,7 +392,7 @@ body {
 <div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 <div class="section">
   <div class="section-title">이벤트 전송 방법</div>
-  <p class="section-sub">행동이 일어난 시점에 이벤트 이름과 데이터를 전달합니다. 웹 SDK 는 페이지 유형을 자동으로 판정하지 않으므로, 호출 위치는 파트너사가 정합니다.</p>
+  <p class="section-sub">사용자 행동이 발생한 시점에 이벤트 이름과 데이터를 전달합니다. 웹 SDK는 페이지 유형을 자동으로 판정하지 않으므로, 이벤트를 호출할 위치는 파트너사가 설정합니다.</p>
 
   <div class="code-block">
     <div class="code-header">

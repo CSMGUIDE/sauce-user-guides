@@ -427,7 +427,7 @@ body {
 
 <div class="section">
   <div class="section-title">GTM 으로 설치하면 달라지는 것</div>
-  <p class="section-sub">SDK 를 넣는 곳과 이벤트를 호출하는 곳이 둘 다 GTM 으로 옮겨집니다. 웹사이트 소스는 건드리지 않습니다.</p>
+  <p class="section-sub">SDK 설치와 이벤트 호출을 모두 GTM에서 설정합니다. 웹사이트 소스를 직접 수정하지 않습니다.</p>
 
   <div class="table-scroll">
     <table class="info-table">
@@ -441,7 +441,7 @@ body {
   </div>
 
   <div class="note">
-    📌 <span><strong>데이터 레이어가 없으면 값을 채울 수 없습니다.</strong> 상품 ID·가격·주문 ID 를 GTM 이 읽을 수 있어야 이벤트 태그를 만들 수 있습니다.</span>
+    📌 <span><strong>데이터 레이어가 없으면 이벤트에 필요한 값을 전달할 수 없습니다.</strong> 상품 ID·가격·주문 ID 를 GTM 이 읽을 수 있어야 이벤트 태그를 만들 수 있습니다.</span>
   </div>
 </div>
 
@@ -460,7 +460,7 @@ body {
 
 <div class="section">
   <div class="section-title">STEP 2. 이벤트 태그 만들기</div>
-  <p class="section-sub">이벤트마다 태그를 하나씩 만듭니다. 태그 안의 코드는 <a href="/docs/saucelink-web-events" class="sl-link">이벤트 전송</a>의 예시와 같고, 값만 GTM 변수로 바꿉니다.</p>
+  <p class="section-sub">이벤트별로 태그를 생성합니다. 코드는 <a href="/docs/saucelink-web-events" class="sl-link">이벤트 전송</a> 예시를 사용하고, 각 값을 GTM 변수로 변경합니다.</p>
 
   <div class="code-block">
     <div class="code-header">
@@ -503,13 +503,13 @@ body {
   <ol class="step-list">
     <li><strong>미리보기</strong> 모드로 웹사이트에 접속합니다.</li>
     <li>Tag Assistant 에서 <code>SauceLink - Base SDK</code> 태그가 <strong>Fired</strong> 되는지 확인합니다.</li>
-    <li>상품 조회·구매를 테스트하며 각 이벤트 태그가 해당 시점에 실행되는지 확인합니다.</li>
+    <li>상품 조회 및 구매를 테스트하고 각 이벤트 태그가 설정한 시점에 실행되는지 확인합니다.</li>
     <li>네트워크 탭에서 <code>tracking.slink.im</code> 요청이 나가는지 확인합니다.</li>
     <li>컨테이너를 <strong>제출·게시</strong> 합니다.</li>
   </ol>
 
   <div class="note-info">
-    📘 <span><strong>GTM 사용법 자체는 구글 문서에 있습니다.</strong> <a href="https://support.google.com/tagmanager/topic/14841964?hl=ko" target="_blank" rel="noopener noreferrer" class="sl-link">Tag Manager 설치</a> · <a href="https://support.google.com/tagmanager/answer/7683362?hl=ko" target="_blank" rel="noopener noreferrer" class="sl-link">사용자 정의 변수</a></span>
+    📘 <span><strong>GTM의 기본 사용 방법은 Google 공식 문서를 참고합니다.</strong> <a href="https://support.google.com/tagmanager/topic/14841964?hl=ko" target="_blank" rel="noopener noreferrer" class="sl-link">Tag Manager 설치</a> · <a href="https://support.google.com/tagmanager/answer/7683362?hl=ko" target="_blank" rel="noopener noreferrer" class="sl-link">사용자 정의 변수</a></span>
   </div>
 </div>
 

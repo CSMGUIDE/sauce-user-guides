@@ -442,13 +442,13 @@ body {
 
 <div class="section">
   <div class="section-title">상품 정보 필드</div>
-  <p class="section-sub">두 이벤트 모두 같은 항목을 씁니다. 여러 상품을 함께 보낼 때는 배열에 나열합니다.</p>
+  <p class="section-sub">두 이벤트에는 동일한 상품 정보 필드를 사용합니다. 여러 상품을 전송하는 경우 배열에 각 상품 정보를 추가합니다.</p>
 
   <div class="table-scroll">
     <table class="param-table">
       <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
       <tbody>
-        <tr><td>product_id</td><td>string</td><td>필수</td><td>어드민에 등록한 제휴상품의 상품 코드와 같아야 합니다.<br>다르면 실적에 연결되지 않습니다.</td></tr>
+        <tr><td>product_id</td><td>string</td><td>필수</td><td>어드민에 등록한 제휴상품의 상품 코드와 같아야 합니다.<br>상품 코드가 다르면 실적에 연결되지 않습니다.</td></tr>
         <tr><td>product_name</td><td>string</td><td>필수</td><td>상품 이름입니다.</td></tr>
         <tr><td>price</td><td>number</td><td>필수</td><td>할인 전 정가입니다.</td></tr>
         <tr><td>discount_price</td><td>number</td><td>필수</td><td>실제로 결제되는 할인가입니다.</td></tr>
@@ -464,7 +464,7 @@ body {
 
 <div class="section">
   <div class="section-title">값의 출처</div>
-  <p class="section-sub">호출 자체는 한 줄이지만, 값을 채우는 위치는 웹사이트 구조마다 다릅니다.</p>
+  <p class="section-sub">이벤트 호출 방법은 동일하지만, 각 값을 가져오는 위치는 웹사이트 구조에 따라 다를 수 있습니다.</p>
 
   <div class="table-scroll">
     <table class="info-table">

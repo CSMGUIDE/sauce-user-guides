@@ -215,7 +215,7 @@ deinit {
 
 ***
 
-## 6. iOS PIP(Picture-in-Picture) 구현
+# 6. iOS PIP(Picture-in-Picture) 구현
 
 iOS에서 PIP 기능을 안정적으로 사용하기 위해서는 `SauceLive_iOS SDK` 사용을 권장합니다.
 
@@ -357,5 +357,3 @@ func handleShare(payload: String) {
     present(activityVC, animated: true)
 }
 ```
-
-<br />

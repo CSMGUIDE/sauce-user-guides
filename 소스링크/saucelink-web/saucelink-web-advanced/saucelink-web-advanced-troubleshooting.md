@@ -427,13 +427,13 @@ body {
 
 <div class="section">
   <div class="section-title">확인 순서</div>
-  <p class="section-sub">앞 단계가 통과해야 다음 단계가 성립합니다. 위에서부터 확인합니다.</p>
+  <p class="section-sub">각 단계가 정상적으로 완료되어야 다음 단계를 확인할 수 있습니다. 위에서부터 순서대로 확인합니다.</p>
 
   <ol class="step-list">
-    <li><strong>SDK 가 로드됐는가</strong> — 콘솔에 <code>window.saucelink</code> 를 입력해 <code>sendEvent</code> 함수가 있는지 봅니다.</li>
-    <li><strong>초기화가 끝났는가</strong> — 네트워크 탭에서 <code>sdk/auth</code> 요청이 <code>200</code> 인지 봅니다.</li>
-    <li><strong>소스링크 코드가 있는가</strong> — 애플리케이션 탭의 쿠키에서 <code>saucelink_sLink</code> 를 봅니다.</li>
-    <li><strong>이벤트가 나갔는가</strong> — 네트워크 탭에서 <code>tracking.slink.im</code> 요청을 봅니다.</li>
+    <li><strong>SDK 로드 여부</strong> — 콘솔에 <code>window.saucelink</code>를 입력하고 <code>sendEvent</code> 함수가 있는지 확인합니다.</li>
+    <li><strong>초기화 완료 여부</strong> — 네트워크 탭에서 <code>sdk/auth</code> 요청의 응답 코드가 <code>200</code>인지 확인합니다.</li>
+    <li><strong>소스링크 코드 저장 여부</strong> — 애플리케이션 탭의 쿠키에서 <code>saucelink_sLink</code> 값을 확인합니다.</li>
+    <li><strong>이벤트 전송 여부</strong> — 네트워크 탭에서 <code>tracking.slink.im</code> 요청을 확인합니다.</li>
   </ol>
 
   <div class="note-info">
@@ -497,10 +497,10 @@ body {
 
 <div class="section">
   <div class="section-title">전송됐는데 어드민에 보이지 않을 때</div>
-  <p class="section-sub">요청이 <code>200</code> 으로 끝났다면 SDK 쪽 전송은 끝난 것입니다. 집계 반영에는 시간이 걸립니다.</p>
+  <p class="section-sub">요청이 <code>200</code> 응답으로 완료되었다면 SDK의 이벤트 전송은 정상적으로 완료된 상태입니다. 어드민 집계에는 시간이 걸릴 수 있습니다.</p>
 
   <div class="note-info">
-    📘 <span><strong>확인이 끝나지 않으면 요청 본문과 시각을 <a href="mailto:csm_sol@mobidoo.co.kr" class="sl-link">모비두 담당자</a>에게 전달합니다.</strong></span>
+    📘 <span><strong>위 항목을 확인한 후에도 문제가 지속되면 요청 본문과 발생 시각을 <a href="mailto:csm_sol@mobidoo.co.kr" class="sl-link">모비두 담당자</a>에게 전달합니다.</strong></span>
   </div>
 </div>
 

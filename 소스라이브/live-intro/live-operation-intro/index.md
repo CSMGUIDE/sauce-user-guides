@@ -17,8 +17,9 @@ next:
 * 라이브별로 스탭을 초대/지정하며, 초대된 스탭만 해당 라이브의 방송 운영 정보 탭에 접근할 수 있습니다.
 * 스탭과 파트너 담당자는 댓글 기능으로 소통할 수 있습니다.
 * **파일 관리** 기능으로 라이브 관련 자료 관리를 한 곳에서 관리할 수 있습니다.
-* 스탭에게는 초대 받은 라이브 운영에 필요한 최소한의 기능만 공개됩니다.
-* 라이브 진행 중 스탭은 라이브콘솔에서 채팅을 관리하는 권한이 있습니다.
+* 스탭에게는 초대 받은 라이브 운영에 필요한 기능만 노출됩니다.
+* 스탭은 라이브 정보 탭에서 타이틀, AI 챗봇, 라이브 소개, 배너 등 허용된 항목을 직접 수정할 수 있습니다.
+* 라이브 진행 중 스탭은 라이브콘솔에서 채팅과 상품을 관리할 수 있으며, ReLive에서는 인서트도 운영할 수 있습니다.
 
 <Configsetup />
 
@@ -26,8 +27,8 @@ next:
 
 # 방송 운영 정보 사용하기
 
-* <Anchor label="스탭 역할과 정책" target="_blank" href="https://docs.sauce.im/docs/staff-role">스탭 역할과 정책</Anchor>
-* <Anchor label="방송 운영 정보 설정하기" target="_blank" href="https://docs.sauce.im/docs/live-operation-information">방송 운영 정보 설정하기</Anchor>
-* <Anchor label="파일 관리 사용하기" target="_blank" href="https://docs.sauce.im/docs/webhard">파일 관리 사용하기</Anchor>
-* <Anchor label="라이브 운영하기" target="_blank" href="https://docs.sauce.im/docs/staff-live">라이브 운영하기</Anchor>
-* <Anchor label="[스탭] 전용 가이드" target="_blank" href="https://docs.sauce.im/docs/staff-guide">[스탭] 전용 가이드</Anchor>
+* <Anchor target="_blank" href="https://docs.sauce.im/docs/staff-role">스탭 역할과 정책</Anchor>
+* <Anchor target="_blank" href="https://docs.sauce.im/docs/live-operation-information">방송 운영 정보 설정하기</Anchor>
+* <Anchor target="_blank" href="https://docs.sauce.im/docs/webhard">파일 관리 사용하기</Anchor>
+* <Anchor target="_blank" href="https://docs.sauce.im/docs/staff-live">라이브 운영하기</Anchor>
+* <Anchor target="_blank" href="https://docs.sauce.im/docs/staff-guide">\[스탭] 전용 가이드</Anchor>

@@ -398,7 +398,7 @@ body {
 
 <div class="section">
   <div class="section-title">콘솔 경고</div>
-  <p class="section-sub">해당 호출만 무시되고 페이지는 그대로 동작합니다.</p>
+  <p class="section-sub">해당 호출은 무시되며 페이지는 정상적으로 동작합니다.</p>
 
   <div class="table-scroll">
     <table class="info-table">
@@ -421,7 +421,7 @@ body {
 
 <div class="section">
   <div class="section-title">전송이 중단되는 오류</div>
-  <p class="section-sub">필수 값이 비면 <code>sendEvent</code> 가 오류를 냅니다. 호출한 코드에서 잡지 않으면 그 자리의 실행이 멈추므로, 값을 채우지 못한 경우에는 호출하지 않습니다.</p>
+  <p class="section-sub">필수 값이 없으면 <code>sendEvent</code> 호출 시 오류가 발생합니다. 오류를 처리하지 않으면 이후 코드 실행이 중단될 수 있으므로, 필수 값을 확인한 후 호출합니다.</p>
 
   <div class="table-scroll">
     <table class="info-table">
@@ -463,13 +463,13 @@ body {
   </div>
 
   <div class="note-limit">
-    ❗ <span><strong>인증에 실패하면 SDK 가 그 페이지에서 비활성 상태가 됩니다.</strong> 이후의 <code>init</code>·<code>sendEvent</code> 호출은 모두 무시되고 대기 중이던 이벤트도 폐기됩니다. 값을 고친 뒤 페이지를 새로 고쳐 다시 확인합니다.</span>
+    ❗ <span><strong>인증에 실패하면 해당 페이지에서 SDK가 비활성화됩니다.</strong> 이후의 <code>init</code>·<code>sendEvent</code> 호출은 모두 무시되고 대기 중이던 이벤트도 폐기됩니다. 값을 고친 뒤 페이지를 새로 고쳐 다시 확인합니다.</span>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">메시지 없이 전송되지 않는 경우</div>
-  <p class="section-sub">소스링크 코드가 없는 방문자의 이벤트는 경고 없이 중단됩니다. 크리에이터 유입이 아닌 방문은 집계 대상이 아니기 때문입니다.</p>
+  <p class="section-sub">소스링크 코드가 없는 방문자의 이벤트는 전송되지 않으며 별도의 경고가 표시되지 않습니다. 크리에이터 링크를 통해 유입되지 않은 방문자는 집계 대상이 아닙니다.</p>
 
   <div class="note-info">
     📘 <span><strong>쿠키의 <code>saucelink_sLink</code> 값으로 구분합니다.</strong> 진단 순서는 <a href="/docs/saucelink-web-advanced-troubleshooting" class="sl-link">데이터가 수집되지 않을 때</a>에 있습니다.</span>

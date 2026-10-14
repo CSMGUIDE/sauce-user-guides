@@ -22,7 +22,9 @@ next:
 - 스탭 초대를 수락한 이후에는 파트너사 관리자가 지정 메일을 다시 발송하고, **소스 어드민**에 접속 후 라이브 정보로 이동할 수 있습니다.
 - **스탭**으로 등록된 경험이 있다면 지정 메일이 발송되고, 메일 본문의 링크를 클릭해 **소스 어드민**으로 접속 후 라이브 정보로 이동합니다.
 
-> 📘 초대 또는 지정 메일을 통해 링크 이동하면, 파트너 아이디는 자동으로 입력됩니다.
+<Callout icon="📘" theme="info">
+  ### 초대 또는 지정 메일을 통해 링크 이동하면, 파트너 아이디는 자동으로 입력됩니다.
+</Callout>
 
 <br />
 
@@ -50,13 +52,15 @@ next:
 
 - **LIVE** > **예정된 라이브** 목록에서 확인합니다.
 - 상단의 검색 기능을 통해서도 간편하게 지정된 라이브를 확인할 수 있습니다.
-- 라이브 타이틀을 클릭해 방송 운영 정보를 확인하거나 작성합니다.
+- 라이브 타이틀을 클릭하면 **라이브 정보** 탭과 **방송운영 정보** 탭을 확인할 수 있습니다.
   - **채팅 관리** : **승인 완료** 일 때, **채팅 관리** 버튼이 노출되고, 클릭하면 **라이브콘솔**로 이동합니다.
   - **방송 시청** : **방송 시청** 버튼을 클릭하면 라이브 플레이어 새 창으로 이동합니다.
 
 
 <Image src="https://files.readme.io/f942e5a1290b44c03bddf9d005e1e902a700ccad178c692fcad805c3d35f7522-_.png" align="center" />
 
+
+<br />
 
 
 <Image src="https://files.readme.io/b325c3d104a81631eb5af224eca45c737a0d3352b49e1e9aa527476e3d26ea41-___.png" align="center" />
@@ -70,7 +74,9 @@ next:
 
 그룹을 추가해 스탭을 지정하거나 새로운 스탭을 초대하는 방법입니다.
 
-> 📘 방송운영 정보 탭에서 추가한 그룹은 실제 스탭 그룹에 적용되지 않으며, 해당 라이브에만 한정됩니다.
+<Callout icon="📘" theme="info">
+  ### 방송운영 정보 탭에서 추가한 그룹은 실제 스탭 그룹에 적용되지 않으며, 해당 라이브에만 한정됩니다.
+</Callout>
 
 **STEP 1.** **그룹 추가**를 클릭합니다.
 
@@ -91,11 +97,13 @@ next:
 - 해당 스탭에게 아래와 같은 이메일 형식으로 **방송 스탭 지정 안내 메일**이 발송됩니다.
 - **어드민 바로 가기**를 클릭하면 기존 등록한 스탭 계정 정보로 로그인 할 수 있고, 할당된 라이브를 확인할 수 있습니다.
 
-> 📘 지정 상태 옆 ⋮ 을 클릭하면, 메일 재발송 또는 파트너사 권한으로 지정 취소할 수 있습니다.
+<Callout icon="📘" theme="info">
+  ### 지정 상태 옆 ⋮ 을 클릭하면, 메일 재발송 또는 파트너사 권한으로 지정 취소할 수 있습니다.
+</Callout>
 
-> 📘
->
-> 메일 내용을 변경하고 싶다면 [csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 모비두 담당자에게 문의해주세요.
+<Callout icon="📘" theme="info">
+  메일 내용을 변경하고 싶다면 [csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 모비두 담당자에게 문의해주세요.
+</Callout>
 
 
 <Image src="https://files.readme.io/e5bd355569938c94f1dd797ce56c157a22edc434e2af5ac0f2ce5d9c811e5ac5-__.png" align="center" width="500px" />
@@ -112,17 +120,21 @@ next:
 
 <br />
 
-> 📘 방송 운영 정보에서 새로 초대한 스탭이 있다면, **스탭 불러오기 모달** 또는 설정 > **스탭 그룹**> **그룹 없음**에서 확인할 수 있습니다.
->
->
-> <Image src="https://files.readme.io/bdb3131535bc1e1a00ffcecc6fe20c2e1dee4d27821aab5a8db8ef11650cbcb1-.png" align="center" />
->
+<Callout icon="📘" theme="info">
+  ### 방송 운영 정보에서 새로 초대한 스탭이 있다면, **스탭 불러오기 모달** 또는 설정 > **스탭 그룹**> **그룹 없음**에서 확인할 수 있습니다.
 
-> 📘 초대 상태 옆 ⋮ 을 클릭하면, 메일 재발송 또는 파트너사 권한으로 초대 취소할 수 있습니다.
 
-> 📘
->
-> 메일 내용을 변경하고 싶다면 [csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 모비두 담당자에게 문의해주세요.
+  <Image src="https://files.readme.io/bdb3131535bc1e1a00ffcecc6fe20c2e1dee4d27821aab5a8db8ef11650cbcb1-.png" align="center" />
+
+</Callout>
+
+<Callout icon="📘" theme="info">
+  ### 초대 상태 옆 ⋮ 을 클릭하면, 메일 재발송 또는 파트너사 권한으로 초대 취소할 수 있습니다.
+</Callout>
+
+<Callout icon="📘" theme="info">
+  메일 내용을 변경하고 싶다면 [csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 모비두 담당자에게 문의해주세요.
+</Callout>
 
 
 <Image src="https://files.readme.io/270f370d060acce8c9fd170ca09740d493998d0a3312f78154af7e28bf90ff03-__.png" align="center" width="500px" />
@@ -150,7 +162,9 @@ next:
 
 - 스탭 이름 옆 **X**를 클릭하면, 해당 스탭은 **지정/초대**가 취소되고 더 이상 방송 운영 정보에 접근할 수 없습니다.
 - 그룹명의 경우 편집 아이콘을 통해 변경 가능하며, 변경된 그룹명은 해당 방송 운영 정보에만 반영됩니다.
-  > 📘 실제 그룹명은 설정 > 스탭 그룹에서 변경합니다.
+  <Callout icon="📘" theme="info">
+    ### 실제 그룹명은 설정 > 스탭 그룹에서 변경합니다.
+  </Callout>
 
 
 <Image src="https://files.readme.io/62458909fca1f9fc4ffe75c007058cbc12e76ec591d601a645f91488defbd3d2-556.png" align="center" />
@@ -170,9 +184,9 @@ next:
 <Image src="https://files.readme.io/92ed5e344965d4ffb6bdb571be3bb2521cf07870bdad846a5559e2b46cf4f82f-_.png" align="center" />
 
 
-> 📘
->
-> 여러 곳의 장소를 입력하고 싶다면, **추가**를 클릭합니다.
+<Callout icon="📘" theme="info">
+  여러 곳의 장소를 입력하고 싶다면, **추가**를 클릭합니다.
+</Callout>
 
 <br />
 
@@ -280,7 +294,9 @@ next:
 
 크롤링으로 상품 등록 완료 시 상품 상세 페이지 상단에서 Crawling (크롤링)배지를 확인할 수 있습니다.
 
-> ❗️ 수기로 상품 정보를 수정한 후 크롤링을 다시 실행하면 해당 내용이 크롤링 데이터로 덮어쓰기 되므로 주의가 필요합니다.
+<Callout icon="❗️" theme="error">
+  ### 수기로 상품 정보를 수정한 후 크롤링을 다시 실행하면 해당 내용이 크롤링 데이터로 덮어쓰기 되므로 주의가 필요합니다.
+</Callout>
 
 자세한 등 방법은 <Anchor label="상품 등록과 관리하기 > 상품 크롤링" target="_blank" href="https://docs.sauce.im/docs/product-management#%EC%83%81%ED%92%88-%ED%81%AC%EB%A1%A4%EB%A7%81">상품 등록과 관리하기 > 상품 크롤링</Anchor> 챕터에서 확인할 수 있습니다.
 
@@ -320,15 +336,44 @@ next:
 
 <br />
 
-> 📘 방송 운영 정보 항목을 수정했다면 빨간 영역 표시로 알립니다.
->
-> 수정 알림 대상은 스탭정보, 자송정보, 이벤트 정보, 쿠폰 정보, 상품 정보입니다.
->
-> \[예시]
->
->
-> <Image src="https://files.readme.io/4bdbdb7bd8efd9a2991830a4f84f3c0d8bf483bd57f2bb516ced4e8cfdae1f17-.png" align="center" />
->
+<Callout icon="📘" theme="info">
+  ### 방송 운영 정보 항목을 수정했다면 빨간 영역 표시로 알립니다.
+
+  수정 알림 대상은 스탭정보, 자송정보, 이벤트 정보, 쿠폰 정보, 상품 정보입니다.
+
+  \[예시]
+
+
+  <Image src="https://files.readme.io/4bdbdb7bd8efd9a2991830a4f84f3c0d8bf483bd57f2bb516ced4e8cfdae1f17-.png" align="center" />
+
+</Callout>
+
+***
+
+# 라이브 정보 수정
+
+**라이브 정보** 탭에서 타이틀, 라이브 소개, 배너 등 시청자에게 보이는 정보를 직접 수정할 수 있습니다. 파트너사 담당자에게 수정을 요청하지 않고도 방송 준비를 마칠 수 있습니다.
+
+**라이브 정보** 탭에는 스탭이 수정할 수 있는 항목만 노출되며, 수정할 수 있는 항목은 라이브와 ReLive에 따라 다릅니다.
+
+| 항목                                                                                                        | 라이브 | ReLive |
+| --------------------------------------------------------------------------------------------------------- | --- | ------ |
+| [타이틀](https://docs.sauce.im/docs/live-scheduling-basic#%ED%83%80%EC%9D%B4%ED%8B%80)                       | ✅   | ✅      |
+| [AI 챗봇 (학습 내용 포함)](https://docs.sauce.im/docs/live-scheduling-basic#ai-%EC%B1%97%EB%B4%87)                | ✅   | ✅      |
+| [라이브 소개](https://docs.sauce.im/docs/live-scheduling-media#%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EC%86%8C%EA%B0%9C) | ✅   | ✅      |
+| [슬롯 배너](https://docs.sauce.im/docs/live-scheduling-operations#%EC%8A%AC%EB%A1%AF-%EB%B0%B0%EB%84%88)      | ✅   | ✅      |
+| [배너](https://docs.sauce.im/docs/live-scheduling-operations#%EB%B0%B0%EB%84%88)                            | ✅   | ✅      |
+| [인서트](https://docs.sauce.im/docs/live-scheduling-operations#%EC%9D%B8%EC%84%9C%ED%8A%B8)                  | \-  | ✅      |
+
+**STEP 1.** **LIVE** > **예정된 라이브** 목록에서 수정할 라이브의 타이틀을 클릭합니다.
+
+**STEP 2.** **라이브 정보** 탭을 클릭합니다.
+
+**STEP 3.** 수정할 항목의 내용을 변경합니다.
+
+**STEP 4.** 수정을 클릭해 내용을 **저장**합니다.
+
+![](https://files.readme.io/bfbb7e5dd8769e0cd3fd5423879ef794549b5f1c232cc5e57250279a5511232f-_.png)
 
 ***
 
@@ -378,14 +423,17 @@ next:
 
 # 라이브 운영
 
-스탭은 라이브 송출이 시작되면, 라이브콘솔에서 라이브 채팅 대응을 할 수 있습니다.
+스탭은 라이브 송출이 시작되면 라이브콘솔에서 채팅에 대응하고 상품을 운영할 수 있습니다. ReLive에서는 인서트도 운영할 수 있습니다.
 
-<Anchor target="_blank" href="https://docs.sauce.im/docs/liveconsole-chat">라이브콘솔 채팅 가이드</Anchor>에서 상세 내용을 확인하세요.
+- 채팅: [채팅 챕터](https://docs.sauce.im/docs/liveconsole-chat)에서 상세 내용을 확인할 수 있습니다.
+- 상품: [상품 챕터](https://docs.sauce.im/docs/liveconsole-product)에서 상세 내용을 확인할 수 있습니다.
+- 인서트 (ReLive만 해당): [인서트 챕터](https://docs.sauce.im/docs/liveconsole-insert)에서 상세 내용을 확인할 수 있습니다.
+- 라이브 배너: [구성과 사이드바 활용 챕터](https://docs.sauce.im/docs/liveconsole-layout)에서 상세 내용을 확인할 수 있습니다.
 
 
-<Image src="https://files.readme.io/3cff974a99d663bc8478719480cf54fafd178c2b7579ea426f097e0894ace5fa-564.png" align="center" />
+<Image src="https://files.readme.io/ce073c7e84a7353258268a15a61c2464c8a94ce1e7175beeee7957a0e9875f04-564.png" align="center" />
 
 
-> ❗️ 라이브 종료는 파트너사 담당자만 가능합니다.
-
-<br />
+<Callout icon="❗️" theme="error">
+  ### 라이브 종료는 파트너사 담당자만 가능합니다.
+</Callout>

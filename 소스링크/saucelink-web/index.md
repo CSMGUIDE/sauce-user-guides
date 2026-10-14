@@ -415,7 +415,7 @@ body {
 
 <div class="section">
   <div class="section-title">웹 SDK 가 하는 일</div>
-  <p class="section-sub">웹 SDK 의 역할은 둘로 나뉩니다. 하나는 SDK 가 처리하고, 다른 하나는 파트너사가 호출합니다.</p>
+  <p class="section-sub">웹 SDK의 역할은 클릭 정보 수집과 이벤트 전송으로 구분됩니다. 클릭 정보는 SDK가 수집하고, 이벤트는 파트너사가 직접 전송합니다.</p>
 
   <div class="table-scroll">
     <table class="info-table">
@@ -438,7 +438,7 @@ body {
   </div>
 
   <div class="note-info">
-    📘 <span><strong>수집된 이벤트는 소스링크 코드에 묶여 크리에이터 실적이 됩니다.</strong> 그래서 크리에이터 링크를 거치지 않은 방문자의 이벤트는 전송되지 않습니다.</span>
+    📘 <span><strong>수집된 이벤트는 소스링크 코드에 묶여 크리에이터 실적이 됩니다.</strong> 크리에이터 링크를 통해 유입되지 않은 방문자의 이벤트는 전송되지 않습니다.</span>
   </div>
 </div>
 
@@ -481,7 +481,7 @@ body {
 
 <div class="section">
   <div class="section-title">설치 방법 고르기</div>
-  <p class="section-sub">웹사이트를 어떻게 운영하는지에 따라 셋 중 하나를 고릅니다.</p>
+  <p class="section-sub">웹사이트 운영 환경에 따라 연동 방법을 선택합니다.</p>
 
   <div class="table-scroll">
     <table class="info-table">
