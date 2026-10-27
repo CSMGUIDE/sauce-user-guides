@@ -1,6 +1,6 @@
 ---
 title: 배너
-excerpt: 배너는 이미지·띠·라이브 3종이고 함수가 각각 다릅니다. 세 함수 모두 어드민에서 등록한 배너 그룹 ID를 받습니다.
+excerpt: '배너는 이미지·띠·라이브 3종이고 함수가 각각 다릅니다. 세 함수 모두 어드민에서 등록한 배너 그룹 ID를 받습니다.'
 deprecated: false
 hidden: false
 icon: 🖼
@@ -469,6 +469,19 @@ body {
 .sl-wrap.sl-wrap .info-table td:not(:last-child) code{   /* 코드 토큰은 단어 중간에서 끊지 않는다 */
   overflow-wrap: normal;
 }
+/* 한글은 어절 단위로만 줄을 바꾼다 (2026-10-16 · 쇼룸 먼저 적용).
+   위의 overflow-wrap:anywhere 는 긴 URL·코드 방어로 남긴다. 표의 머리글과 라벨 열은
+   anywhere 를 풀어야 열이 한 글자 폭으로 줄지 않는다. 마지막 열(설명)은 제외하고 최소 너비를 준다. */
+.sl-wrap.sl-wrap { word-break: keep-all; }
+.sl-wrap.sl-wrap .info-table th,
+.sl-wrap.sl-wrap .param-table th,
+.sl-wrap.sl-wrap .info-table td:not(:last-child){
+  overflow-wrap: normal;
+}
+.sl-wrap.sl-wrap .info-table td:last-child,
+.sl-wrap.sl-wrap .param-table td:last-child{           /* 앞 열이 줄지 않으니 설명 열이 한 단어 폭 아래로 눌리지 않게 */
+  min-width: 8em;
+}
 </style>
 </head>
 <body>
@@ -567,6 +580,7 @@ body {
       </tbody>
     </table>
   </div>
+  <p class="section-sub"><a href="/docs/showroom-web-library-player-modal" class="sl-link">플레이어 모달</a>을 켜면 라이브 배너는 이동하지 않고 그 자리에서 모달로 열립니다.</p>
   <div class="note-info">
     📘 <span>브릿지 이벤트를 구현하지 않아도 배너 클릭은 동작합니다. 이 경우 쇼룸이 배너에 설정된 링크로 직접 이동시킵니다.</span>
   </div>

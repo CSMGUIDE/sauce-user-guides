@@ -469,6 +469,19 @@ body {
 .sl-wrap.sl-wrap .info-table td:not(:last-child) code{   /* 코드 토큰은 단어 중간에서 끊지 않는다 */
   overflow-wrap: normal;
 }
+/* 한글은 어절 단위로만 줄을 바꾼다 (2026-10-16 · 쇼룸 먼저 적용).
+   위의 overflow-wrap:anywhere 는 긴 URL·코드 방어로 남긴다. 표의 머리글과 라벨 열은
+   anywhere 를 풀어야 열이 한 글자 폭으로 줄지 않는다. 마지막 열(설명)은 제외하고 최소 너비를 준다. */
+.sl-wrap.sl-wrap { word-break: keep-all; }
+.sl-wrap.sl-wrap .info-table th,
+.sl-wrap.sl-wrap .param-table th,
+.sl-wrap.sl-wrap .info-table td:not(:last-child){
+  overflow-wrap: normal;
+}
+.sl-wrap.sl-wrap .info-table td:last-child,
+.sl-wrap.sl-wrap .param-table td:last-child{           /* 앞 열이 줄지 않으니 설명 열이 한 단어 폭 아래로 눌리지 않게 */
+  min-width: 8em;
+}
 </style>
 </head>
 <body>
@@ -493,9 +506,6 @@ body {
         <tr><td>필수 여부</td><td><span class="opt-badge">선택</span></td><td><span class="req">필수</span> — iframe 안에서는 동일 페이지 정의가 호출되지 않습니다</td></tr>
       </tbody>
     </table>
-  </div>
-  <div class="note-info">
-    📘 <span>전송 우선순위는 Android 웹뷰 → iOS 웹뷰 → <code>iframe</code> → 동일 페이지입니다. 자세한 내용은 <a href="/docs/showroom-web-bridge" class="sl-link">브릿지 이벤트 연동</a>에 있습니다.</span>
   </div>
   <div class="note-info">
     📘 <span>모든 페이로드에 <code>partnerUniqueId</code> 가 포함됩니다. 파싱 실패를 대비해 <code>try</code>·<code>catch</code> 로 감싸고, 실패 시 이동을 중단합니다.</span>

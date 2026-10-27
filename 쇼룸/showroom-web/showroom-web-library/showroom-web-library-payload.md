@@ -1,8 +1,6 @@
 ---
 title: 라이브러리 파라미터 레퍼런스
-excerpt: >-
-  `window.SauceShowroomLib` 함수 16종의 파라미터·타입·필수 여부·기본값과, 요소 ID를 생략했을 때 쓰이는 기본 요소
-  ID 목록입니다.
+excerpt: '`window.SauceShowroomLib` 함수 18종의 파라미터·타입·필수 여부·기본값과, 요소 ID를 생략했을 때 쓰이는 기본 요소 ID 목록입니다.'
 deprecated: false
 hidden: false
 icon: 📖
@@ -471,6 +469,19 @@ body {
 .sl-wrap.sl-wrap .info-table td:not(:last-child) code{   /* 코드 토큰은 단어 중간에서 끊지 않는다 */
   overflow-wrap: normal;
 }
+/* 한글은 어절 단위로만 줄을 바꾼다 (2026-10-16 · 쇼룸 먼저 적용).
+   위의 overflow-wrap:anywhere 는 긴 URL·코드 방어로 남긴다. 표의 머리글과 라벨 열은
+   anywhere 를 풀어야 열이 한 글자 폭으로 줄지 않는다. 마지막 열(설명)은 제외하고 최소 너비를 준다. */
+.sl-wrap.sl-wrap { word-break: keep-all; }
+.sl-wrap.sl-wrap .info-table th,
+.sl-wrap.sl-wrap .param-table th,
+.sl-wrap.sl-wrap .info-table td:not(:last-child){
+  overflow-wrap: normal;
+}
+.sl-wrap.sl-wrap .info-table td:last-child,
+.sl-wrap.sl-wrap .param-table td:last-child{           /* 앞 열이 줄지 않으니 설명 열이 한 단어 폭 아래로 눌리지 않게 */
+  min-width: 8em;
+}
 </style>
 </head>
 <body>
@@ -478,7 +489,7 @@ body {
 
 <div class="page-meta">
     <div class="meta-chip"><span>📖</span> 레퍼런스</div>
-    <div class="meta-chip"><span>🧩</span> 함수 16종</div>
+    <div class="meta-chip"><span>🧩</span> 함수 18종</div>
 </div>
 
 <div class="section">
@@ -494,6 +505,8 @@ body {
         <tr><td>setMemberObject</td><td>설정</td><td><code>memberId</code> · <code>nickname</code></td></tr>
         <tr><td>setThemeUniqueId</td><td>설정</td><td>테마 ID</td></tr>
         <tr><td>setMaxWidth</td><td>설정</td><td>너비</td></tr>
+        <tr><td>setPlatform</td><td>설정</td><td>웹빌더 값</td></tr>
+        <tr><td>setPlayerModalEnabled</td><td>설정</td><td>모달 사용 여부</td></tr>
         <tr><td>load</td><td>표시</td><td>—</td></tr>
         <tr><td>loadImageBanner</td><td>표시</td><td><code>bannerGroupId</code></td></tr>
         <tr><td>loadStripBanner</td><td>표시</td><td><code>bannerGroupId</code></td></tr>
@@ -567,6 +580,24 @@ body {
       <thead><tr><th>파라미터</th><th>타입</th><th>필수</th><th>기본값</th><th>설명</th></tr></thead>
       <tbody>
         <tr><td>width</td><td>Number</td><td><span class="opt-badge">선택</span></td><td><code>1024</code></td><td>최대 너비(px). <strong>1024 이상</strong>만 반영됩니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="fn-name">setPlatform(platform)</div>
+  <div class="table-scroll">
+    <table class="param-table">
+      <thead><tr><th>파라미터</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td>platform</td><td>String</td><td><span class="req">필수</span></td><td>몰의 웹빌더. 지금은 <code>'cafe24'</code> 만 받습니다.<br>다른 값이면 브라우저 콘솔에 <code>플랫폼은 'cafe24'로 설정해주세요.</code> 를 남기고 무시합니다.<br>카페24 몰은 <a href="https://docs.sauce.im/docs/cafe24-saucelive-web-sdk" class="sl-link">카페24와 소스라이브 연동</a>에서 호출합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="fn-name">setPlayerModalEnabled(isEnabled)</div>
+  <div class="table-scroll">
+    <table class="param-table">
+      <thead><tr><th>파라미터</th><th>타입</th><th>필수</th><th>기본값</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td>isEnabled</td><td>Boolean</td><td><span class="req">필수</span></td><td><code>false</code></td><td><code>true</code> 면 방송 · 클립 카드와 라이브 배너를 모달로 엽니다.<br>불리언이 아니면 브라우저 콘솔에 <code>플레이어 모달 표시 여부는 true 또는 false로 설정해주세요.</code> 를 남기고 무시합니다.</td></tr>
       </tbody>
     </table>
   </div>

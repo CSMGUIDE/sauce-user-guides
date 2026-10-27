@@ -460,7 +460,7 @@ player.<span class="fn">startPlayer</span>()</pre>
     </a></li>
     <li><a href="/docs/saucelive-player-ios-quickstart-product" class="order-item">
       <div class="order-num">5</div>
-      <div class="order-text"><strong>상품 클릭 관리</strong><span>상품을 눌렀을 때의 동작과 요청 가능한 설정 · 약 5분</span></div>
+      <div class="order-text"><strong>상품 클릭 관리</strong><span>상품을 눌렀을 때의 동작과 요청 가능한 설정 · 약 15분</span></div>
       <span class="order-arrow">→</span>
     </a></li>
   </ul>

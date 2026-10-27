@@ -387,7 +387,12 @@ body {
       <div class="gc-title">F. 딥링크 연동하기</div>
       <div class="gc-desc">링크로 앱을 실행하고 특정 방송으로 이동합니다</div>
     </a>
-  </div></div>
+  </div>
+
+  <div class="note-limit">
+    ❗ <span><strong>인게이지킷의 행운복권은 현재 네이티브 SDK 에서 지원하지 않으며, 추후 지원할 예정입니다.</strong></span>
+  </div>
+</div>
 
 <div class="section" id="sl-ref-only">
   <div class="section-title">전용 페이지가 없는 콜백</div>

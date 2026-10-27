@@ -1,8 +1,6 @@
 ---
 title: 라이브러리 설치
-excerpt: >-
-  쇼룸 라이브러리 스크립트를 삽입하고 `setInit` 으로 파트너 ID를 등록하는 단계입니다. 여기까지 하면 콘텐츠 표시 함수를 호출할 수
-  있습니다.
+excerpt: '쇼룸 라이브러리 스크립트를 삽입하고 `setInit` 으로 파트너 ID를 등록하는 단계입니다. 여기까지 하면 콘텐츠 표시 함수를 호출할 수 있습니다.'
 deprecated: false
 hidden: false
 icon: 📦
@@ -470,6 +468,19 @@ body {
 }
 .sl-wrap.sl-wrap .info-table td:not(:last-child) code{   /* 코드 토큰은 단어 중간에서 끊지 않는다 */
   overflow-wrap: normal;
+}
+/* 한글은 어절 단위로만 줄을 바꾼다 (2026-10-16 · 쇼룸 먼저 적용).
+   위의 overflow-wrap:anywhere 는 긴 URL·코드 방어로 남긴다. 표의 머리글과 라벨 열은
+   anywhere 를 풀어야 열이 한 글자 폭으로 줄지 않는다. 마지막 열(설명)은 제외하고 최소 너비를 준다. */
+.sl-wrap.sl-wrap { word-break: keep-all; }
+.sl-wrap.sl-wrap .info-table th,
+.sl-wrap.sl-wrap .param-table th,
+.sl-wrap.sl-wrap .info-table td:not(:last-child){
+  overflow-wrap: normal;
+}
+.sl-wrap.sl-wrap .info-table td:last-child,
+.sl-wrap.sl-wrap .param-table td:last-child{           /* 앞 열이 줄지 않으니 설명 열이 한 단어 폭 아래로 눌리지 않게 */
+  min-width: 8em;
 }
 </style>
 </head>

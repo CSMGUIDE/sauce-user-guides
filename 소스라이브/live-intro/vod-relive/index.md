@@ -16,7 +16,7 @@ next:
       slug: vod-목록
       title: VOD 목록과 상세보기
 ---
-VOD 관리하기 챕터에서는 VOD를 등록하고, 수정하거나 설정하는 방법을 안내합니다.
+VOD를 등록·수정하고 ReLive로 편성하면, 라이브가 끝난 뒤에도 콘텐츠를 다시 활용해 시청과 구매로 이어지게 할 수 있습니다.
 
 * [VOD 목록과 상세보기](https://docs.sauce.im/docs/vod-list) : 등록된 VOD의 전체 목록을 확인하고, 상세 페이지로 이동할 수 있습니다.
 * [VOD 업로드](https://docs.sauce.im/docs/vod-upload) : 직접 VOD 콘텐츠를 업로드하는 방법을 설명합니다.

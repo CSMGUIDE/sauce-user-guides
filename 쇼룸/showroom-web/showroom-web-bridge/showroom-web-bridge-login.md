@@ -1,6 +1,6 @@
 ---
 title: 로그인 연동
-excerpt: '`sauceShowroomMemberLogin` 은 로그인하지 않은 사용자가 알림 버튼을 눌렀을 때 뜨는 로그인 모달에서 전송됩니다. 페이로드는 없습니다.'
+excerpt: '`sauceShowroomMemberLogin` 은 로그인하지 않은 사용자가 알림 버튼을 눌렀을 때 뜨는 로그인 모달과, 플레이어 모달에서 로그인이 필요한 동작을 고를 때 전송됩니다. 페이로드는 없습니다.'
 deprecated: false
 hidden: false
 icon: 🔑
@@ -469,6 +469,19 @@ body {
 .sl-wrap.sl-wrap .info-table td:not(:last-child) code{   /* 코드 토큰은 단어 중간에서 끊지 않는다 */
   overflow-wrap: normal;
 }
+/* 한글은 어절 단위로만 줄을 바꾼다 (2026-10-16 · 쇼룸 먼저 적용).
+   위의 overflow-wrap:anywhere 는 긴 URL·코드 방어로 남긴다. 표의 머리글과 라벨 열은
+   anywhere 를 풀어야 열이 한 글자 폭으로 줄지 않는다. 마지막 열(설명)은 제외하고 최소 너비를 준다. */
+.sl-wrap.sl-wrap { word-break: keep-all; }
+.sl-wrap.sl-wrap .info-table th,
+.sl-wrap.sl-wrap .param-table th,
+.sl-wrap.sl-wrap .info-table td:not(:last-child){
+  overflow-wrap: normal;
+}
+.sl-wrap.sl-wrap .info-table td:last-child,
+.sl-wrap.sl-wrap .param-table td:last-child{           /* 앞 열이 줄지 않으니 설명 열이 한 단어 폭 아래로 눌리지 않게 */
+  min-width: 8em;
+}
 </style>
 </head>
 <body>
@@ -481,14 +494,18 @@ body {
 
 <div class="section">
   <div class="section-title">전송 시점</div>
-  <p class="section-sub">쇼룸 안에서 이 이벤트를 보내는 지점은 한 곳입니다.</p>
+  <p class="section-sub">쇼룸이 이 이벤트를 보내는 지점은 두 곳입니다.</p>
   <ol class="step-list">
     <li><a href="/docs/showroom-web-library-authentication" class="sl-link">사용자 인증</a>을 하지 않은 상태에서 사용자가 알림 버튼을 클릭합니다.</li>
     <li><code>로그인 후 이용할 수 있습니다.</code> 안내와 함께 로그인 모달이 열립니다.</li>
     <li>사용자가 <strong>로그인하기</strong>를 클릭하면 <code>sauceShowroomMemberLogin</code> 이 전송됩니다.</li>
   </ol>
+  <p class="section-sub">다른 하나는 <a href="/docs/showroom-web-library-player-modal" class="sl-link">플레이어 모달</a>입니다. 쇼룸이 시작한 웹 SDK 플레이어에서 시청자가 채팅처럼 로그인이 필요한 동작을 고르면 같은 이벤트가 전송됩니다.</p>
   <div class="note-info">
     📘 <span>쇼룸에는 자체 로그인 화면이 없습니다. 로그인은 자사몰이 처리하고, 쇼룸은 인증 결과를 <code>setMemberToken</code>·<code>setMemberObject</code> 로 받습니다.</span>
+  </div>
+  <div class="note-info">
+    📘 <span>카페24 몰은 이 이벤트를 구현하지 않습니다. 카페24와 소스라이브 연동을 마치면 두 지점 모두 쇼룸이 카페24 로그인 페이지로 이동합니다. 카페24 로그인 페이지로 보내려면 <a href="https://docs.sauce.im/docs/cafe24-saucelive-web-sdk" class="sl-link">카페24와 소스라이브 연동</a>을 먼저 진행합니다.</span>
   </div>
 </div>
 

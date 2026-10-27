@@ -15,7 +15,7 @@ next:
       title: 리워드 제공 이벤트
 ---
 <Callout icon="📘" theme="info">
-  [라이브 편성하기 > 쿠폰](https://docs.sauce.im/docs/live-scheduling-event#%EC%BF%A0%ED%8F%B0) 항목에서 라이브를 편성하며 쿠폰을 설정할 수 있습니다.
+  [라이브 편성하기 > 쿠폰](https://docs.sauce.im/docs/live-scheduling-coupon) 항목에서 라이브를 편성하며 쿠폰을 설정할 수 있습니다.
 </Callout>
 
 - 라이브 시작 전에는 라이브콘솔에서 쿠폰을 등록하거나 수정할 수 있습니다.
@@ -35,8 +35,7 @@ next:
 
 <Image src="https://files.readme.io/a2b421f8c90ec4cd00d41227f24e220cf6d383344a3f88869b5381533bc75500---crop.png" align="center" />
 
-
-- **추가**를 클릭하면, 쿠폰 등록 모달이 노출됩니다. 입력 항목은 [라이브 편성 화면의 쿠폰](https://docs.sauce.im/docs/scheduling-operations#%EC%BF%A0%ED%8F%B0-%EC%84%A4%EC%A0%95)과 동일합니다.
+- **추가**를 클릭하면, 쿠폰 등록 모달이 노출됩니다. 입력 항목은 [라이브 편성 화면의 쿠폰](https://docs.sauce.im/docs/live-scheduling-coupon#쿠폰-설정)과 동일합니다.
 - 수정은 기존 등록된 쿠폰을 클릭하면 등록된 정보가 표시되고, 내용 수정 후 **저장**을 클릭합니다.
 
 <br />
@@ -107,6 +106,3 @@ next:
 
 
 <Image src="https://files.readme.io/0330d08c7183888e854f83778ef8883ed6fa3201008a6cc2f546dd7871d26dc2-___.png" align="center" />
-
-
-<br />

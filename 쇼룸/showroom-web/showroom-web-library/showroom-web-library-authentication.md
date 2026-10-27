@@ -1,8 +1,6 @@
 ---
 title: 사용자 인증
-excerpt: >-
-  회원 정보를 쇼룸에 전달하는 방식은 서버에서 발급한 토큰을 넘기는 **JWT 인증**과 회원 정보로 쇼룸이 토큰을 발급하는 **간편 인증**
-  두 가지입니다.
+excerpt: '회원 정보를 쇼룸에 전달하는 방식은 서버에서 발급한 토큰을 넘기는 **JWT 인증**과 회원 정보로 쇼룸이 토큰을 발급하는 **간편 인증** 두 가지입니다.'
 deprecated: false
 hidden: false
 icon: 🔐
@@ -471,6 +469,19 @@ body {
 .sl-wrap.sl-wrap .info-table td:not(:last-child) code{   /* 코드 토큰은 단어 중간에서 끊지 않는다 */
   overflow-wrap: normal;
 }
+/* 한글은 어절 단위로만 줄을 바꾼다 (2026-10-16 · 쇼룸 먼저 적용).
+   위의 overflow-wrap:anywhere 는 긴 URL·코드 방어로 남긴다. 표의 머리글과 라벨 열은
+   anywhere 를 풀어야 열이 한 글자 폭으로 줄지 않는다. 마지막 열(설명)은 제외하고 최소 너비를 준다. */
+.sl-wrap.sl-wrap { word-break: keep-all; }
+.sl-wrap.sl-wrap .info-table th,
+.sl-wrap.sl-wrap .param-table th,
+.sl-wrap.sl-wrap .info-table td:not(:last-child){
+  overflow-wrap: normal;
+}
+.sl-wrap.sl-wrap .info-table td:last-child,
+.sl-wrap.sl-wrap .param-table td:last-child{           /* 앞 열이 줄지 않으니 설명 열이 한 단어 폭 아래로 눌리지 않게 */
+  min-width: 8em;
+}
 </style>
 </head>
 <body>
@@ -479,6 +490,10 @@ body {
 <div class="page-meta">
     <div class="meta-chip"><span>⏱</span> 예상 소요 시간: 15분</div>
     <div class="meta-chip"><span>📋</span> 사전 조건: 라이브러리 설치</div>
+</div>
+
+<div class="note-info" style="margin:0 0 30px;">
+  📘 <span>카페24 몰은 이 페이지를 구현하지 않습니다. 카페24와 소스라이브 연동을 마치면 쇼룸이 몰의 로그인 회원을 자동으로 인식합니다. 카페24 회원으로 자동 로그인하려면 <a href="https://docs.sauce.im/docs/cafe24-saucelive-web-sdk" class="sl-link">카페24와 소스라이브 연동</a>을 먼저 진행합니다.</span>
 </div>
 
 <div class="section">

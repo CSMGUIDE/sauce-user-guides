@@ -1,6 +1,6 @@
 ---
 title: 라이브 목록
-excerpt: 최근 라이브·예정 라이브·라이브 캘린더 세 모듈입니다. 표시 개수와 레이아웃은 어드민 테마 설정이 결정합니다.
+excerpt: '최근 라이브·예정 라이브·라이브 캘린더 세 모듈입니다. 표시 개수와 레이아웃은 어드민 테마 설정이 결정합니다.'
 deprecated: false
 hidden: false
 icon: 📡
@@ -469,6 +469,19 @@ body {
 .sl-wrap.sl-wrap .info-table td:not(:last-child) code{   /* 코드 토큰은 단어 중간에서 끊지 않는다 */
   overflow-wrap: normal;
 }
+/* 한글은 어절 단위로만 줄을 바꾼다 (2026-10-16 · 쇼룸 먼저 적용).
+   위의 overflow-wrap:anywhere 는 긴 URL·코드 방어로 남긴다. 표의 머리글과 라벨 열은
+   anywhere 를 풀어야 열이 한 글자 폭으로 줄지 않는다. 마지막 열(설명)은 제외하고 최소 너비를 준다. */
+.sl-wrap.sl-wrap { word-break: keep-all; }
+.sl-wrap.sl-wrap .info-table th,
+.sl-wrap.sl-wrap .param-table th,
+.sl-wrap.sl-wrap .info-table td:not(:last-child){
+  overflow-wrap: normal;
+}
+.sl-wrap.sl-wrap .info-table td:last-child,
+.sl-wrap.sl-wrap .param-table td:last-child{           /* 앞 열이 줄지 않으니 설명 열이 한 단어 폭 아래로 눌리지 않게 */
+  min-width: 8em;
+}
 </style>
 </head>
 <body>
@@ -594,11 +607,12 @@ body {
 
   <ol class="step-list">
     <li>어드민 테마 설정에서 알림받기 기능을 <strong>사용</strong>으로 설정합니다.</li>
+    <li>라이브 상세의 <strong>라이브 방송 설정</strong>에서 라이브 알림을 <strong>사용함</strong>으로 설정합니다. 방송마다 따로 설정하며, 설정하지 않은 방송에는 버튼이 표시되지 않습니다.</li>
     <li><a href="/docs/showroom-web-library-authentication" class="sl-link">사용자 인증</a>으로 회원 정보를 전달합니다.</li>
     <li><a href="/docs/showroom-web-bridge-notification" class="sl-link">라이브 알림 연동</a>의 브릿지 이벤트를 구현합니다.</li>
   </ol>
   <div class="note">
-    📌 <span>세 조건 중 하나라도 빠지면 알림 버튼이 표시되지 않거나 눌러도 완료되지 않습니다. 알림은 브릿지 이벤트 없이 동작하지 않습니다.</span>
+    📌 <span>네 조건 중 하나라도 빠지면 알림 버튼이 표시되지 않거나 눌러도 완료되지 않습니다. 알림은 브릿지 이벤트 없이 동작하지 않습니다.</span>
   </div>
 </div>
 

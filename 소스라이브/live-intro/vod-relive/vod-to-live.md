@@ -36,8 +36,7 @@ ReLive로 편성된 방송도 채팅 관리자가 있을 경우 실시간 채팅
 
 <Image src="https://files.readme.io/3b3f23ad7954344575cfd510586deaca271d50c47fd271de8600d7d353b360e8-__.png" align="center" />
 
-
-**STEP 3.** **추가** 버튼을 클릭하면 모달 화면에서 **승인 완료**된 예정된 라이브 목록을 확인할 수 있습니다.
+**STEP 3.** **추가**를 클릭하면 모달 화면에서 **승인 완료**된 예정된 라이브 목록을 확인할 수 있습니다.
 
 **STEP 4.** ReLive로 편성할 항목을 선택 후 **저장**을 클릭합니다.
 
@@ -111,9 +110,7 @@ ReLive를 편성하는 방법에는 VOD 목록에서 직접 생성, + 라이브 
 
 <Image src="https://files.readme.io/fce3fd1f457bff8d3ca893d62cebb778e1ac8a1e677cacfca9deee12304bb922-VOD_.png" align="center" />
 
-
-**STEP 3.** **추가** 버튼을 클릭하면 VOD로 전환된 라이브의 목록이 나오고, 그 중 ReLive로 편성하고 싶은 항목을 선택하고 **저장**을 클릭합니다.
-
+**STEP 3.** **추가**를 클릭하면 VOD로 전환된 라이브의 목록이 나오고, 그 중 ReLive로 편성하고 싶은 항목을 선택하고 **저장**을 클릭합니다.
 
 <Image src="https://files.readme.io/eaf7734acc37918a4edf1b8cf16566852afb06439244abf0ae2d452200b4abc1-VOD_.png" align="center" />
 
@@ -132,7 +129,7 @@ ReLive를 편성하는 방법에는 VOD 목록에서 직접 생성, + 라이브 
 
 ④ **라이브 구간**은 VOD 재생 시간 표시
 
-⑤ **상세 정보 보기** : **LIVE > VOD > 상세 정보** 화면으로 이동
+⑤ **상세 정보 보기** : **LIVE** > **VOD** > **상세 정보 화면**으로 이동
 
 ⑥ **구간 수정** : ReLive로 송출하고 싶은 구간의 시점을 선택
 
@@ -142,9 +139,7 @@ ReLive를 편성하는 방법에는 VOD 목록에서 직접 생성, + 라이브 
   재생 시간이 5분 이상인 VOD 콘텐츠만 라이브 편성이 가능합니다.
 </Callout>
 
-<Callout icon="📘" theme="info">
-  ###
-
+<Callout icon="❗" theme="error">
   테스트 라이브인 경우에는 VOD 라이브로 편성할 수 없습니다.
 </Callout>
 
@@ -154,7 +149,7 @@ ReLive를 편성하는 방법에는 VOD 목록에서 직접 생성, + 라이브 
 
 **STEP 6.** 모든 항목을 확인 후 **등록**을 클릭합니다.
 
-**STEP 7.** 등록된 ReLive는 **LIVE > 예정된 라이브** 목록에서 확인할 수 있습니다.
+**STEP 7.** 등록된 ReLive는 **LIVE** > **예정된 라이브** 목록에서 확인할 수 있습니다.
 
 <Relive_approval />
 
@@ -170,7 +165,7 @@ ReLive를 편성하는 방법에는 VOD 목록에서 직접 생성, + 라이브 
 
 **STEP 2.** 목록에서 **ReLive**배지가 붙은 콘텐츠를 확인합니다.
 
-**STEP 3.** **편성표 복사** 버튼을 클릭하면 모달 화면이 나타납니다.
+**STEP 3.** **편성표 복사**를 클릭하면 모달 화면이 나타납니다.
 
 **STEP 4.** **라이브일** 항목에서 +를 클릭해 일자를 설정하거나, -를 클릭해 삭제할 수 있습니다.
 
@@ -182,15 +177,13 @@ ReLive를 편성하는 방법에는 VOD 목록에서 직접 생성, + 라이브 
 
 <br />
 
-**STEP 5.** 등록된 ReLive는 **LIVE > 예정된 라이브** 목록에서 확인할 수 있습니다.
+**STEP 5.** 등록된 ReLive는 **LIVE** > **예정된 라이브** 목록에서 확인할 수 있습니다.
 
 <Relive_approval />
 
 <br />
 
-<Callout icon="📘" theme="info">
-  ###
-
+<Callout icon="❗" theme="error">
   본방송 종료 후 1회차 ReLive가 생성되기 전까지는 편성표 복사 기능으로 추가 ReLive를 생성할 수 없습니다.
 </Callout>
 
@@ -281,7 +274,7 @@ ReLive 편성 시 아래의 상세 항목을 확인하고 입력합니다.
 
 ### AI 챗봇
 
-AI 챗봇은 편성 시 입력한 추가 학습 내용을 바탕으로 AI가 학습해 실시간처럼 자연스럽게 고객 채팅에 응답할 수 있는 기능입니다. 자세한 내용은 [AI 챗봇](https://docs.sauce.im/docs/ai-chatbot) 챕터를 참고해 주세요.
+AI 챗봇은 편성 시 입력한 추가 학습 내용을 바탕으로 AI가 학습해 실시간처럼 자연스럽게 고객 채팅에 응답할 수 있는 기능입니다. 자세한 내용은 [AI 챗봇](https://docs.sauce.im/docs/ai-chatbot) 챕터를 참고하세요.
 
 ### 관리자 채팅 자동 반복
 
@@ -291,7 +284,7 @@ AI 챗봇은 편성 시 입력한 추가 학습 내용을 바탕으로 AI가 학
 
 ReLive에서 채팅 운영 상황에 따라 **실시간 채팅** 사용 여부를 선택할 수 있습니다.
 
-- **사용안함** : ReLive 중 시청자의 실시간 채팅을 허용하지 않을 경우 **사용안함**으로 선택합니다.<br />VOD 라이브 진행 중 라이브콘솔에서는 **[채팅 얼리기](https://docs.sauce.im/docs/%EC%B1%84%ED%8C%85-v116#%EC%B1%84%ED%8C%85-%EC%96%BC%EB%A6%AC%EA%B8%B0)** 기능이 사용됩니다.
+- **사용안함** : ReLive 중 시청자의 실시간 채팅을 허용하지 않을 경우 **사용안함**으로 선택합니다.<br />VOD 라이브 진행 중 라이브콘솔에서는 [채팅 얼리기](https://docs.sauce.im/docs/%EC%B1%84%ED%8C%85-v116#%EC%B1%84%ED%8C%85-%EC%96%BC%EB%A6%AC%EA%B8%B0) 기능이 사용됩니다.
 - **사용함** : ReLive 중 시청자의 채팅을 허용할 경우 **사용함**으로 설정합니다.
 
 <Callout icon="📘" theme="info">
@@ -321,20 +314,17 @@ ReLive에서 채팅 운영 상황에 따라 **실시간 채팅** 사용 여부�
 
 연결 상품, 슬롯 배너, 인서트, 배너, 쿠폰 기능, 이벤트 기능, 라이브 공지를 설정합니다.
 
-상세한 내용은 라이브 편성하기의  [운영 설정](https://docs.sauce.im/docs/live-scheduling-operations), [이벤트 설정](https://docs.sauce.im/docs/live-scheduling-event)을 참고해 주세요.
+상세한 내용은 라이브 편성하기의  [운영 설정](https://docs.sauce.im/docs/live-scheduling-operations), [이벤트 설정](https://docs.sauce.im/docs/live-scheduling-event)을 참고하세요.
 
 ### 인서트
 
 ReLive 송출 중 내보내기 위한 이미지입니다.
 
-<Callout icon="⚠️" theme="warn">
-  ###
-
+<Callout icon="❗" theme="error">
   라이브 중 어드민 인서트 기능을 사용한 원본을 ReLive로 편성하면, 기존 인서트는 제거됩니다.
 
-  ✅라이브 당시 인서트 사용 여부를 꼭 확인해 주세요.
-
-  📘인서트는 운영자가 원하는 시점에 내보내기 해야 적용됩니다.
+  - 라이브 당시 인서트 사용 여부를 꼭 확인하세요.
+  - 인서트는 운영자가 원하는 시점에 내보내기를 해야 적용됩니다.
 </Callout>
 
 <br />
@@ -349,11 +339,9 @@ ReLive에서만 입력 가능한 항목으로 **공지**, **이벤트**, **사�
 - **사용 안함** : 아래 문구 영역을 사용하지 않습니다.
 
 <Callout icon="📘" theme="info">
-  ###
+  라이브가 시작되면 라이브 공지는 수정할 수 없습니다. 재방송임을 시청자에게 알리려면 공지 기능을 활용하세요.
 
-  - 라이브가 시작되면 라이브 공지는 수정할 수 없습니다. 재방송임을 시청자에게 알리려면 공지 기능을 활용하세요.
-
-
+  -
     <Image src="https://files.readme.io/7533566-2-6._VOD____3.png" align="center" width="300px" />
 
 </Callout>
@@ -362,7 +350,7 @@ ReLive에서만 입력 가능한 항목으로 **공지**, **이벤트**, **사�
 
 ## 쇼룸 설정
 
-승인 완료 이후, 예정된 라이브 목록에서 쇼룸 설정을 진행할 수 있습니다. 자세한 내용은 [쇼룸 설정](https://docs.sauce.im/docs/live-showroom) 챕터를 참고해 주세요.
+승인 완료 이후, 예정된 라이브 목록에서 쇼룸 설정을 진행할 수 있습니다. 자세한 내용은 [쇼룸 설정](https://docs.sauce.im/docs/live-showroom) 챕터를 참고하세요.
 
 ![](https://files.readme.io/b81d0a7042044a87c4e4ea18a7423e5b9dfef74f9c9c7c3d3f92986faf83a7ca-image.png)
 
@@ -439,4 +427,4 @@ ReLive는 등록된 VOD의 재생 시간을 기준으로 종료 시간이 자동
 
 **분석** > **라이브**에서 해당 콘텐츠의 타이틀을 클릭하면 데이터를 확인할 수 있습니다.
 
-[라이브 데이터](https://docs.sauce.im/docs/live-analysis)에서 상세 내용을 확인해 보세요.
+[라이브 데이터](https://docs.sauce.im/docs/live-analysis)에서 상세 내용을 확인할 수 있습니다.

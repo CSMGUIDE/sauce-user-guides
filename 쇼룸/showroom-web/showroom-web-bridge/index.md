@@ -1,8 +1,6 @@
 ---
 title: 브릿지 이벤트 연동
-excerpt: >-
-  쇼룸이 처리하는 이동·알림·로그인 동작을 자사몰이 직접 처리하는 통로입니다. 함수를 정의한 이벤트만 넘어오고, 정의하지 않은 이벤트는 쇼룸이
-  그대로 처리합니다.
+excerpt: '쇼룸이 처리하는 이동·알림·로그인 동작을 자사몰이 직접 처리하는 통로입니다. 함수를 정의한 이벤트만 넘어오고, 정의하지 않은 이벤트는 쇼룸이 그대로 처리합니다.'
 deprecated: false
 hidden: false
 icon: 🔀
@@ -436,6 +434,19 @@ body {
 .sl-wrap.sl-wrap .param-table td:nth-child(4):not(:last-child) code{
   overflow-wrap: normal;
 }
+/* 한글은 어절 단위로만 줄을 바꾼다 (2026-10-16 · 쇼룸 먼저 적용).
+   위의 overflow-wrap:anywhere 는 긴 URL·코드 방어로 남긴다. 표의 머리글과 라벨 열은
+   anywhere 를 풀어야 열이 한 글자 폭으로 줄지 않는다. 마지막 열(설명)은 제외하고 최소 너비를 준다. */
+.sl-wrap.sl-wrap { word-break: keep-all; }
+.sl-wrap.sl-wrap .info-table th,
+.sl-wrap.sl-wrap .param-table th,
+.sl-wrap.sl-wrap .info-table td:not(:last-child){
+  overflow-wrap: normal;
+}
+.sl-wrap.sl-wrap .info-table td:last-child,
+.sl-wrap.sl-wrap .param-table td:last-child{           /* 앞 열이 줄지 않으니 설명 열이 한 단어 폭 아래로 눌리지 않게 */
+  min-width: 8em;
+}
 </style>
 </head>
 <body>
@@ -458,6 +469,7 @@ body {
       </tbody>
     </table>
   </div>
+  <p class="section-sub"><a href="/docs/showroom-web-library-player-modal" class="sl-link">플레이어 모달</a>을 켜면 라이브 배너 · 라이브·VOD 카드 · 클립 카드는 이동하지 않고 그 자리에서 모달로 열립니다.</p>
   <div class="note-warn">
     ⚠️ <span>이름만 만들고 내용을 비워 두면 쇼룸의 기본 이동도 일어나지 않습니다.</span>
   </div>
@@ -465,16 +477,6 @@ body {
 
 <hr class="divider">
 
-<div class="section">
-  <div class="section-title">전송 우선순위</div>
-  <p class="section-sub"><strong>맨 먼저 해당되는 통로 하나로만</strong> 전송합니다.</p>
-  <div class="flow"><span class="flow-item">Android 웹뷰</span><span class="flow-arrow">→</span><span class="flow-item">iOS 웹뷰</span><span class="flow-arrow">→</span><span class="flow-item">iframe</span><span class="flow-arrow">→</span><span class="flow-item">동일 페이지</span></div>
-  <div class="note-warn">
-    ⚠️ <span><code>iframe</code> 안에서는 동일 페이지에 정의한 함수보다 <code>postMessage</code> 가 먼저입니다. 구현 위치 비교는 <a href="/docs/showroom-web-bridge-payload" class="sl-link">레퍼런스</a>에 있습니다.</span>
-  </div>
-</div>
-
-<hr class="divider">
 
 <div class="section">
   <div class="section-title">페이지</div>

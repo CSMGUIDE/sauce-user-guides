@@ -469,6 +469,19 @@ body {
 .sl-wrap.sl-wrap .info-table td:not(:last-child) code{   /* 코드 토큰은 단어 중간에서 끊지 않는다 */
   overflow-wrap: normal;
 }
+/* 한글은 어절 단위로만 줄을 바꾼다 (2026-10-16 · 쇼룸 먼저 적용).
+   위의 overflow-wrap:anywhere 는 긴 URL·코드 방어로 남긴다. 표의 머리글과 라벨 열은
+   anywhere 를 풀어야 열이 한 글자 폭으로 줄지 않는다. 마지막 열(설명)은 제외하고 최소 너비를 준다. */
+.sl-wrap.sl-wrap { word-break: keep-all; }
+.sl-wrap.sl-wrap .info-table th,
+.sl-wrap.sl-wrap .param-table th,
+.sl-wrap.sl-wrap .info-table td:not(:last-child){
+  overflow-wrap: normal;
+}
+.sl-wrap.sl-wrap .info-table td:last-child,
+.sl-wrap.sl-wrap .param-table td:last-child{           /* 앞 열이 줄지 않으니 설명 열이 한 단어 폭 아래로 눌리지 않게 */
+  min-width: 8em;
+}
 </style>
 </head>
 <body>
@@ -476,7 +489,7 @@ body {
 
 <div class="page-meta">
     <div class="meta-chip"><span>🔍</span> 진단</div>
-    <div class="meta-chip"><span>⚠</span> 경고 12종</div>
+    <div class="meta-chip"><span>⚠</span> 경고 14종</div>
 </div>
 
 <div class="section">
@@ -498,10 +511,12 @@ body {
       <tbody>
         <tr><td><code>파트너ID를 설정해주세요.</code></td><td><code>partnerUniqueId</code> 누락 또는 초기화 전 표시 함수 호출</td><td><a href="/docs/showroom-web-library-installation" class="sl-link">초기화</a>를 먼저 호출합니다</td></tr>
         <tr><td><code>테마ID를 설정해주세요.</code></td><td><code>setThemeUniqueId</code> 에 값이 없음</td><td>테마 ID를 넘기거나, 기본 테마면 호출하지 않습니다</td></tr>
-        <tr><td><code>최대 너비는 숫자 형식의 값으로 설정해주세요.</code></td><td>숫자가 아닌 값</td><td><code>'1280'</code> 이 아니라 <code>1280</code></td></tr>
+        <tr><td><code>최대 너비는 숫자 형식의 값으로 설정해주세요.</code></td><td>숫자가 아닌 값</td><td>문자열 <code>'1280'</code> 이 아니라 숫자 <code>1280</code> 을 넘깁니다</td></tr>
         <tr><td><code>최대 너비는 '1024' 이상의 값으로 설정해주세요.</code></td><td>1024 미만 값을 넘김</td><td>1024 이상으로 지정하거나 감싸는 요소의 폭을 제한합니다</td></tr>
-        <tr><td><code>멤버ID를 설정해주세요.</code></td><td><code>memberId</code> 누락</td><td><a href="/docs/showroom-web-library-authentication" class="sl-link">사용자 인증</a> 필수 파라미터 확인</td></tr>
+        <tr><td><code>멤버ID를 설정해주세요.</code></td><td><code>memberId</code> 누락</td><td><a href="/docs/showroom-web-library-authentication" class="sl-link">사용자 인증</a>의 필수 파라미터를 넘깁니다</td></tr>
         <tr><td><code>닉네임을 설정해주세요.</code></td><td><code>nickname</code> 누락</td><td>닉네임을 넘깁니다</td></tr>
+        <tr><td><code>플랫폼은 'cafe24'로 설정해주세요.</code></td><td><code>setPlatform</code> 에 <code>'cafe24'</code> 가 아닌 값</td><td>카페24 몰이 아니면 호출하지 않습니다. 카페24 몰은 <a href="https://docs.sauce.im/docs/cafe24-saucelive-web-sdk" class="sl-link">카페24와 소스라이브 연동</a>에서 호출합니다</td></tr>
+        <tr><td><code>플레이어 모달 표시 여부는 true 또는 false로 설정해주세요.</code></td><td><code>setPlayerModalEnabled</code> 에 불리언이 아닌 값</td><td>문자열 <code>'true'</code> 가 아니라 불리언 <code>true</code> 를 넘깁니다</td></tr>
       </tbody>
     </table>
   </div>

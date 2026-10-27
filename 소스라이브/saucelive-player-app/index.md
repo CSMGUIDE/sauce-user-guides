@@ -180,7 +180,7 @@ body {
 }
 .note-green strong { color: var(--green); }
 
-.note-warn {
+.note-warn,.note-limit {
   display: flex; gap: 10px; align-items: flex-start;
   padding: 14px 16px; border-radius: 8px;
   background: var(--red-light);
@@ -188,7 +188,8 @@ body {
   font-size: .88rem; color: var(--text-mid);
   margin-top: 16px; line-height: 1.65;
 }
-.note-warn strong { color: var(--red); }
+.note-warn strong,.note-limit strong { color: var(--red); }
+.note-limit { border-left: 3px solid var(--red); }
 
 /* ── 파라미터 테이블 ── */
 .table-scroll {
@@ -394,6 +395,10 @@ body {
 
   <div class="note-info">
     📘 <span>시청·채팅·상품·쿠폰은 플레이어 안에 들어 있습니다. 앱이 정하는 것은 <strong>어떤 이벤트를 받아 무엇을 할지</strong>입니다.</span>
+  </div>
+
+  <div class="note-limit">
+    ❗ <span><strong>인게이지킷의 행운복권은 현재 네이티브 SDK 에서 지원하지 않으며, 추후 지원할 예정입니다.</strong></span>
   </div>
 </div>
 

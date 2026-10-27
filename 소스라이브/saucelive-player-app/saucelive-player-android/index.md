@@ -455,7 +455,7 @@ body {
     </a></li>
     <li><a href="/docs/saucelive-player-android-quickstart-product" class="order-item">
       <div class="order-num">5</div>
-      <div class="order-text"><strong>상품 클릭 관리</strong><span>장바구니 담기를 앱과 연동 · 약 10분</span></div>
+      <div class="order-text"><strong>상품 클릭 관리</strong><span>장바구니 담기를 앱과 연동 · 약 15분</span></div>
       <span class="order-arrow">→</span>
     </a></li>
   </ul>
