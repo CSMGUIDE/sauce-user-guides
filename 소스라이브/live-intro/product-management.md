@@ -1,8 +1,6 @@
 ---
 title: 상품 등록과 관리하기
-excerpt: >-
-  라이브·클립에서 판매할 상품을 개별 등록, 엑셀 일괄 등록, 크롤링 등 3가지 방법으로 등록하고 관리하는 방법을 안내합니다.라이브·클립에서
-  판매할 상품을 개별 등록, 엑셀 일괄 등록, 크롤링 등 3가지 방법으로 등록하고 관리하는 방법을 안내합니다.
+excerpt: 라이브·클립에서 판매할 상품을 개별 등록, 엑셀 일괄 등록, 크롤링 등 3가지 방법으로 등록하고 관리하는 방법을 안내합니다.
 deprecated: false
 hidden: false
 metadata:
@@ -188,11 +186,11 @@ next:
 - **이동 URL\*** : 상품을 클릭 시 이동할 페이지의 URL을 입력합니다. URL은  http\:// 를 포함하여 기입합니다.
 - **대표 상품 이미지\*&#x20;**: 대표 상품 이미지 URL을 입력합니다. (권장 용량 1MB)
 
-> ⚠️
->
-> 이미지의 경우 .png, .gif 또는 .jpg로 끝나는 URL 형태로 입력해야 합니다. 예를 들어, 아래와 같이 .png로 끝나는 URL의 경우로만 이미지 추가가 가능합니다.
->
-> 예) **[http://xxx.xxxxxxxx.xxx/yyyy/zzzzz.png](http://xxx.xxxxxxxx.xxx/yyyy/zzzzz.png)**
+<Callout icon="⚠️" theme="warn">
+  이미지의 경우 .png, .gif 또는 .jpg로 끝나는 URL 형태로 입력해야 합니다. 예를 들어, 아래와 같이 .png로 끝나는 URL의 경우로만 이미지 추가가 가능합니다.
+
+  예) [http://xxx.xxxxxxxx.xxx/yyyy/zzzzz.png](http://xxx.xxxxxxxx.xxx/yyyy/zzzzz.png)
+</Callout>
 
 - **상품 이미지2\~14** : 상품 이미지 URL을 입력합니다. 한 상품 당 최대 15개의 이미지를 등록할 수 있습니다.
 
@@ -348,6 +346,3 @@ next:
 
 
 <Image src="https://files.readme.io/8a1100e03b2e899b31e0e5d1beb8b08a2af427606221a77ae9980567f167334b-_.png" align="center" />
-
-
-<br />

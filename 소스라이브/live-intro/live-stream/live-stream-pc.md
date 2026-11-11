@@ -35,12 +35,54 @@ next:
   <Callout icon="📘" theme="info">
     초저지연 모드의 경우 별도의 신청을 통해 사용이 가능합니다.
   </Callout>
-  | 송출 모드   | OBS                             | PRISM Live Studio            |
-  | ------- | ------------------------------- | ---------------------------- |
-  | 표준 모드   | 스트림 URL, 스트림 키를 사용해 RTMP로 송출    | 스트림 URL, 스트림 키를 사용해 RTMP로 송출 |
-  | 초저지연 모드 | 서버, Bearer Token을 사용해 WHIP으로 송출 | SRT URL을 사용해 송출              |
-- **LIVE** > **예정된 라이브** > **타이틀** > **상세 정보** > **송출정보**에서 확인합니다.
+  <Table>
+    <thead>
+      <tr>
+        <th style={{ width: "21.5%" }}>
+          송출 모드
+        </th>
 
+        <th style={{ width: "40%" }}>
+          OBS
+        </th>
+
+        <th style={{ width: "38.4%" }}>
+          PRISM Live Studio
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>
+          표준 모드
+        </td>
+
+        <td>
+          스트림 URL, 스트림 키를 사용해 RTMP로 송출
+        </td>
+
+        <td>
+          스트림 URL, 스트림 키를 사용해 RTMP로 송출
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          초저지연 모드
+        </td>
+
+        <td>
+          서버, Bearer Token을 사용해 WHIP으로 송출
+        </td>
+
+        <td>
+          SRT URL을 사용해 송출
+        </td>
+      </tr>
+    </tbody>
+  </Table>
+- **LIVE** > **예정된 라이브** > **타이틀** > **상세 정보** > **송출정보**에서 확인합니다.
 
 <Image src="https://files.readme.io/41be09db7276f28b5718bf810810e8ae80a98f268e62e47cb1122128f4c4286c-__1_2.png" align="center" />
 
@@ -58,14 +100,14 @@ next:
 # OBS로 송출하기
 
 <Callout icon="⚠️" theme="warn">
-  OBS는 송출 시작 시 바로 시작되므로 사용 시 주의해 주세요.
+  OBS는 송출 시작 시 바로 시작되므로 사용 시 주의합니다.
 
   라이브 예정 시각 30분 이내에 송출을 시작하지 않으면, 라이브가 자동으로 취소됩니다.
 </Callout>
 
 OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드로 방송을 송출할 수 있습니다.
 
-사용할 송출 방식에 해당하는 설정 방법을 확인하세요.
+사용할 송출 방식에 해당하는 설정 방법을 확인합니다.
 
 ## 스트림 정보 설정
 
@@ -109,8 +151,6 @@ OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드�
 
 ![](https://files.readme.io/49ae77dbced52bfbeb21598c4087cec9843901ff03e2954a888402576b1f5efa-3-2._____1-1_OBS_2.png)
 
-###
-
 ## 출력 설정
 
 **STEP 1**. **설정&#x20;**> **출력**의 설정 값을 입력합니다.
@@ -120,18 +160,38 @@ OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드�
 **STEP 3.** 아래의 추천 설정 값을 입력합니다.
 
 
-<Image src="https://files.readme.io/d31b60c-3-2._____1-2_OBS.png" align="center" />
+<Image src="https://files.readme.io/6e554338daeb52b088e7ee8ec56f25881c0f2ac05d7c1cdb6bf0b32e0e4dc343-_3-2._____1-2_OBS_1.png" align="center" />
 
 
-① **비디오 인코더** : x264
+① **오디오 인코더** : FFmpeg AAC
 
-② **데이터율 제어** : CBR 또는 VBR
+<Callout icon="📘" theme="info">
+  표준 모드(RTMP)에서는 음성 인코더를 AAC만 사용할 수 있습니다.
+
+  초저지연 모드(WHIP)에서는 음성 인코더로 Opus를 사용합니다.
+</Callout>
+
+② **비디오 인코더** : x264 (또는 하드웨어 H.264)
+
+<Callout icon="📘" theme="info">
+  ### 하드웨어 H.264(NVENC·QuickSync·AMF)를 사용하는 경우
+
+  하드웨어 H.264도 송출할 수 있습니다. 이 경우 **⑥ 저지연 설정**(CPU 사용량 사전 설정·프로파일·조정)과 **⑦ x264 설정**은 입력하지 않습니다. ① 오디오 인코더와 ③\~⑤(데이터율 제어, 비트레이트, 키프레임 간격 1초)는 동일하게 설정하고, 프로파일·B-프레임 등 나머지 항목은 기본값을 유지합니다.
+</Callout>
+
+<Callout icon="❗️" theme="error">
+  ### H.265(HEVC)·AV1 인코더는 사용할 수 없습니다.
+
+  소스라이브의 송출 수신 서버(RTMP)는 H.264 영상과 AAC 음성만 인식합니다. H.265(HEVC)나 AV1로 송출하면 서버에 연결되어도 화면과 소리가 나오지 않습니다.
+</Callout>
+
+③ **데이터율 제어** : CBR 또는 VBR
 
 <Callout icon="📘" theme="info">
   화질이 중요한 방송이라면 VBR 설정을 권장합니다.
 </Callout>
 
-③ **비트레이트** : 인터넷의 업로드 속도에 따라서 설정합니다.  [인터넷 속도 확인](https://fast.com/ko/#)
+④ **비트레이트** : 인터넷의 업로드 속도에 따라서 설정합니다.  [인터넷 속도 확인](https://fast.com/ko/#)
 
 <Callout icon="📘" theme="info">
   ### 전용 스튜디오 등 안정된 네트워크 환경에서는 6,000kbps 설정을 권장합니다.
@@ -143,19 +203,27 @@ OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드�
 - 업로드 속도 15Mbps 이상일 때 (권장 화질 방송 가능) : 2,500kbps
 - 업로드 속도 10Mbps 이상일 때 (저화질 방송 가능) : 1,500kbps
 
-④ **키프레임 간격** : 1
+⑤ **키프레임 간격** : 1초
 
-⑤ **저지연 설정 (Low Latency)**
+⑥ **저지연 설정 (Low Latency)**
+
+<Callout icon="📘" theme="info">
+  비디오 인코더를 x264로 설정한 경우 입력하는 항목입니다.
+</Callout>
 
 - CPU 사용량 사전 설정: ultrafast
 - 프로파일: main
 - 조정: zerolatency
 
 <Callout icon="📘" theme="info">
-  ### 저지연 기술을 설정하면 송출과 플레이어 간 지연 시간이 줄어듭니다.
+  저지연 기술을 설정하면 송출과 플레이어 간 지연 시간이 줄어듭니다.
 </Callout>
 
-⑥ **x264 설정 (공백으로 구분)** :업로드 속도에 따라서 아래 인코딩 설정 파라미터를 설정합니다.
+⑦ **x264 설정 (공백으로 구분)** : 업로드 속도에 따라서 아래 인코딩 설정 파라미터를 설정합니다.
+
+<Callout icon="📘" theme="info">
+  비디오 인코더를 x264로 설정한 경우 입력하는 항목입니다.
+</Callout>
 
 - **업로드 속도 20Mbps이상일 때  (고화질 또는 1080p 방송 가능)**
 
@@ -210,17 +278,13 @@ OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드�
 
     <Image src="https://files.readme.io/9f10e948810c0f59704ee0764694f074b35391f59a22d03af27bbab8d1d5e66c-__.png" align="center" />
 
-
-<ReadyState />
-
-<br />
-
 <Callout icon="❗️" theme="error">
-  ### 라이브 준비 완료 상태 이전에 송출을 하면, 정상적으로 연결되지 않습니다. 반드시 라이브 상태 값을 확인해야 합니다.
+  ### 라이브 준비 완료 상태 이전에 송출하면, 정상적으로 연결되지 않습니다. 반드시 라이브 상태 값을 확인합니다.
+
+  준비 완료 전에 송출했다면, 송출을 1분 정도 중단한 뒤 다시 송출합니다.
 </Callout>
 
 <br />
-
 
 <Image src="https://files.readme.io/e2dbeda-3-2._____1-4_OBS.png" align="center" />
 
@@ -324,42 +388,68 @@ OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드�
 **STEP 3.** 출력 방식을 **고급**으로 선택 후, 아래의 추천 설정 값을 입력합니다.
 
 
-<Image src="https://files.readme.io/cc130eb-3-2._____2-3_Prism.png" align="center" />
-
+<Image src="https://files.readme.io/154d1d9416a6cc61a24b1111b6bd7284ad1c65e63eef5be8cc5b9a2d18001444-Prism_1.png" align="center" />
 
 <br />
 
 
-<Image src="https://files.readme.io/4f7a099-3-2._____2-4_Prism.png" align="center" />
+<Image src="https://files.readme.io/d7944809abb113bac224ec4e33fbdc9bc709f5ab41658b200da64633fa396808-Prism_2.png" align="center" />
 
+① **오디오 인코더** : FFmpeg AAC
 
-① **인코더** : x264 (방송 서비스 인코더 설정 강제 적용 부분에 체크 ✔)
+<Callout icon="📘" theme="info">
+  표준 모드(RTMP)에서는 음성 인코더를 AAC만 사용할 수 있습니다.
 
-② **데이터율 제어** : CBR 또는 VBR
+  초저지연 모드(WHIP)에서는 음성 인코더로 Opus를 사용합니다.
+</Callout>
+
+② **비디오 인코더** : x264 (또는 하드웨어 H.264)
+
+<Callout icon="📘" theme="info">
+  ### 하드웨어 H.264(NVENC·QuickSync·AMF)를 사용하는 경우
+
+  하드웨어 H.264도 송출할 수 있습니다. 이 경우 **⑥ 저지연 설정**(CPU 사용량 사전 설정·프로파일·조정)과 **⑦ x264 설정**은 입력하지 않습니다. ① 오디오 인코더와 ③\~⑤(데이터율 제어, 비트레이트, 키프레임 간격 1초)는 동일하게 설정하고, 프로파일·B-프레임 등 나머지 항목은 기본값을 유지합니다.
+</Callout>
+
+<Callout icon="❗️" theme="error">
+  ### H.265(HEVC)·AV1 인코더는 사용할 수 없습니다.
+
+  소스라이브의 송출 수신 서버(RTMP)는 H.264 영상과 AAC 음성만 인식합니다. H.265(HEVC)나 AV1로 송출하면 서버에 연결되어도 화면과 소리가 나오지 않습니다.
+</Callout>
+
+③ **데이터율 제어** : CBR 또는 VBR
 
 <Callout icon="📘" theme="info">
   화질이 중요한 방송이라면 VBR 설정을 권장합니다.
 </Callout>
 
-③ **비트레이트** : 인터넷의 업로드 속도에 따라서 설정합니다. [인터넷 속도 확인](https://fast.com/ko/#)
+④ **비트레이트** : 인터넷의 업로드 속도에 따라서 설정합니다. [인터넷 속도 확인](https://fast.com/ko/#)
 
 - 업로드 속도 20Mbps이상일 때 (고화질 또는 1080p 방송 가능) 4,000kbps
 - 업로드 속도 15Mbps이상일 때 (권장 화질 방송 가능) 2,500kbps
 - 업로드 속도 10Mbps이상일 때 (저화질 방송 가능) 1,500kbps
 
-④ **키프레임 간격** : 1
+⑤ **키프레임 간격** : 1초
 
-⑤ **저지연 설정(Low-latency)**
+⑥ **저지연 설정(Low Latency)**
 
-- CPU 사용량: ultrafast
+<Callout icon="📘" theme="info">
+  비디오 인코더를 x264로 설정한 경우 입력하는 항목입니다.
+</Callout>
+
+- CPU 사용량 사전 설정 : ultrafast
 - 프로파일: main
 - 조정: zerolatency
 
 <Callout icon="📘" theme="info">
-  ### 저지연 기술을 설정하면 송출과 플레이어 간 지연 시간이 줄어듭니다.
+  저지연 기술을 설정하면 송출과 플레이어 간 지연 시간이 줄어듭니다.
 </Callout>
 
-⑥ **x264 설정 (공백으로 구분)** : 업로드 속도에 따라서 아래 인코딩 설정 파라미터를 설정합니다.
+⑦ **x264 설정 (공백으로 구분)** : 업로드 속도에 따라서 아래 인코딩 설정 파라미터를 설정합니다.
+
+<Callout icon="📘" theme="info">
+  비디오 인코더를 x264로 설정한 경우 입력하는 항목입니다.
+</Callout>
 
 - **업로드 속도 20Mbps이상일 때 (고화질 또는 1080p 방송 가능)**<br />8x8dct=1 b-adapt=2 bframes=3 nal-hrd=cbr bitrate=4000 direct=auto keyint=30 me=umh profile=main deblock=1:0 colorprim=bt709 transfer=bt709 colormatrix=bt709
 - **업로드 속도 15Mbps이상일 때 (권장 화질 방송 가능)**<br />8x8dct=1 b-adapt=2 bframes=3 nal-hrd=cbr bitrate=2500 direct=auto keyint=30 me=umh profile=main deblock=1:0 colorprim=bt709 transfer=bt709 colormatrix=bt709
@@ -367,10 +457,10 @@ OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드�
 
 ## 기타 항목 설정
 
-- 언급되지 않은 항목은 기본값 유지 권장합니다.
-- 전문가 검증 설정값을 사용하는 것도 가능합니다. 이 경우, 사전에 확인해주세요.
+- 언급되지 않은 항목은 기본값을 유지하는 것을 권장합니다.
+- 전문가 검증 설정값을 사용하는 것도 가능합니다. 이 경우, 사전에 확인합니다.
 - 가로 방송 시, 백그라운드 색상을 Black이 아닌 grey로 설정하는 것을 권장합니다.
-- 가로 방송 진행 시, 비디오의 설정값을 1280x720 으로 변경 필요합니다.
+- 가로 방송 진행 시, 비디오의 설정값을 1280x720 으로 변경합니다.
 
 ## 라이브 시작과 종료
 
@@ -379,9 +469,10 @@ OBS에서는 RTMP 방식의 표준 모드와 WHIP 방식의 초저지연 모드�
 
 <Image src="https://files.readme.io/3006d13-3-2._____2-5_Prism.png" align="center" />
 
-
 <Callout icon="❗️" theme="error">
-  ### 라이브 준비 완료 상태 이전에 송출을 하면, 정상적으로 연결되지 않습니다. 반드시 라이브 상태 값을 확인해주세요.
+  ### 라이브 준비 완료 상태 이전에 송출하면, 정상적으로 연결되지 않습니다. 반드시 라이브 상태 값을 확인합니다.
+
+  준비 완료 전에 송출했다면, 송출을 1분 정도 중단한 뒤 다시 송출합니다.
 </Callout>
 
 **STEP 2.** 라이브를 진행합니다.
