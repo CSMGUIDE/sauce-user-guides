@@ -30,7 +30,7 @@ next:
 
 <br />
 
-## 계정 <span style={{ color: "red" }}>*</span>
+## 계정\*
 
 라이브를 편성하는 계정을 선택합니다.
 
@@ -40,11 +40,11 @@ next:
   담당자 계정에 따라 라이브 설정 정보 및 권한이 달라집니다. 반드시 실제 라이브를 운영할 계정에서 생성하세요.
 </Callout>
 
-## 타이틀<span style={{ color: "red" }}>*</span>
+## 타이틀\*
 
 라이브 타이틀 영역에 표기될 내용을 입력합니다.
 
-## 카테고리<span style={{ color: "red" }}>*</span>
+## 카테고리\*
 
 라이브 성격에 맞는 카테고리 정보를 선택합니다.
 
@@ -67,8 +67,7 @@ next:
 # 라이브 방송 설정
 
 
-<Image src="https://files.readme.io/8f45c3feb411d13bbdefd376edfbc18eee06621729febcd1a88413ebf333885f-__NEW.png" align="center" />
-
+<Image src="https://files.readme.io/27c996ccbeba1471312f9bf281a6d10431d104dec5ce282ea713a90a037b69ac-___2.png" align="center" />
 
 <br />
 
@@ -84,11 +83,81 @@ next:
 
 라이브 방송에 적용할 송출 모드를 **표준 모드**와 **초저지연 모드** 중 선택합니다. 기본값은 **표준 모드**입니다.
 
-| 항목         | 표준 모드        | 초저지연 모드                  |
-| ---------- | ------------ | ------------------------ |
-| **송출 방식**  | HLS          | Web RTC                  |
-| **특징**     | 기존 라이브 송출 방식 | 영상 전송 지연을 최소화한 송출 방식     |
-| **적합한 방송** | 일반적인 라이브 방송  | 빠른 소통이 필요한 방송 (예. 타임 퀴즈) |
+<Table>
+  <thead>
+    <tr>
+      <th style={{ width: "28.2%" }}>
+        항목
+      </th>
+
+      <th style={{ width: "32.4%" }}>
+        표준 모드
+      </th>
+
+      <th style={{ width: "39.3%" }}>
+        초저지연 모드
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        **송출 방식**
+      </td>
+
+      <td>
+        HLS
+      </td>
+
+      <td>
+        Web RTC
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **시청 지연**
+      </td>
+
+      <td>
+        약 5초
+      </td>
+
+      <td>
+        0.1초 이내
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **지난 장면 되돌려 보기**
+      </td>
+
+      <td>
+        가능
+      </td>
+
+      <td>
+        불가
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **권장 방송**
+      </td>
+
+      <td>
+        일반적인 라이브 방송
+      </td>
+
+      <td>
+        퀴즈, 투표, 선착순 이벤트처럼 즉각적인 반응이 중요한 방송
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 <Callout icon="❗" theme="error">
   라이브 승인 완료 후에는 라이브 송출 모드를 수정할 수 없습니다.
@@ -101,12 +170,12 @@ next:
 ## 라이브 알림
 
 <Callout icon="📘" theme="info">
-  라이브 알림 기능은 사전에 [모비두 담당자 ](mailto:csm_sol@mobidoo.co.kr)를 통해 기능이 활성화된 경우에만 설정할 수 있습니다.
+  라이브 알림 기능은 사전에 [모비두 담당자 ](mailto:csm@mobidoo.co.kr)를 통해 기능이 활성화된 경우에만 설정할 수 있습니다.
 
   알림 설정 방법은 **브릿지 구현**과 **카카오톡 알림 발송**이 있습니다.
 
   - 브릿지 구현의 상세 내용은 [Payload 정의](https://docs.sauce.im/docs/saucelive-player-web-bridge-payload)와 [라이브 알림 버튼 제어 가이드](https://docs.sauce.im/docs/saucelive-notification-bridge)에서 확인할 수 있습니다.
-  - 카카오톡 알림 발송은 [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)에게 문의해 주세요.
+  - 카카오톡 알림 발송은 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 문의해 주세요.
 </Callout>
 
 라이브 시작 전 시청자가 알림을 신청할 수 있도록 설정하는 기능으로, 라이브 편성 시 알림 사용 여부를 선택할 수 있습니다.
@@ -135,8 +204,7 @@ next:
 
 <Image src="https://files.readme.io/70e4779440867d68b5e0e7e2c0ed1ee580b8288cad673cc62a20e38e2c2a2930-Frame_1171276230_3.png" align="center" width="600px" />
 
-
-## 라이브 기간<span style={{ color: "red" }}>*</span>
+## 라이브 기간\*
 
 라이브 송출 날짜와 시간을 설정합니다.<br />현재 시각 기준 최소 5분 이후부터 설정이 가능하며, 최대 24시간까지 진행할 수 있습니다.
 
@@ -145,7 +213,7 @@ next:
   - 설정한 종료 시각에 도달해도 자동으로 종료되지 않으므로, 반드시 라이브콘솔에서 **라이브 종료** 버튼을 눌러 직접 종료해야 합니다.
 </Callout>
 
-## 화면 비율<span style={{ color: "red" }}>*</span>
+## 화면 비율\*
 
 라이브 송출 화면의 비율을 설정합니다. 기본값은 9:16의 세로 화면이고, 16:9 가로 화면에 대한 안내는 [별도의 문서](https://bit.ly/3YQtaEy)에서 확인할 수 있습니다.
 
@@ -203,21 +271,18 @@ AI 챗봇은 편성 시 입력한 추가 학습 내용을 바탕으로 AI가 학
 
 ## LIVE 다중송출
 
-RTMP(Real-Time Messaging Protocol)를 활용해, 여러 플랫폼에 라이브를 동시 송출할 수 있습니다.<br />이를 통해 시청자는 페이스북, 유튜브 등 다양한 채널에서 동일한 라이브를 시청할 수 있습니다.
+RTMP(Real-Time Messaging Protocol)를 활용해 소스라이브 라이브를 유튜브, 인스타그램 등 외부 플랫폼에 동시에 송출할 수 있습니다.
 
-**STEP 1.** 송출하려는 플랫폼(예: 페이스북, 유튜브 등)에서 각 가이드에 따라 라이브 정보를 사전 설정합니다.
+**LIVE 다중송출**에서 **추가**를 클릭해 플랫폼, 스트림 URL, 스트림 키를 등록합니다. 라이브는 방송 시작 60분 전까지 추가·수정·삭제할 수 있습니다.
 
-**STEP 2.** 어드민에서 **LIVE 다중송출** > **추가** 버튼을 클릭합니다.
+<Image src="https://files.readme.io/930fd5c3cc02d39865cd10fa1b0c85c875453c24fe47872c672da76d793254d2-__.png" align="center" />
 
+다중송출은 파트너사별 설정에 따라 최대 4개 플랫폼까지 등록할 수 있습니다. 등록 가능한 수를 변경하려면 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 문의합니다.
 
-<Image src="https://files.readme.io/d5eb487d39b44efd8099832413f586324d91e0195288583ffd68e5e2764047ee-_____.png" align="center" />
-
-
-**STEP 3.** 플랫폼에서 제공하는 **스트림 URL**과 **스트림 키**를 복사한 후, 모달창에 입력합니다.
-
-**STEP 4.** **등록** 버튼을 클릭합니다.
+<Callout icon="❗" theme="error">
+  송출 모드가 **초저지연 모드**인 라이브에서는 다중송출을 사용할 수 없습니다.
+</Callout>
 
 <Callout icon="📘" theme="info">
-  - 다중 송출은 최대 4개 플랫폼까지 지원됩니다. 추가 송출이 필요한 경우, 모비두 담당자에게 문의하세요.
-  - 유튜브 다중 송출은 [유튜브로 다중송출](https://docs.sauce.im/docs/%EB%8B%A4%EC%A4%91%EC%86%A1%EC%B6%9C-%EC%9C%A0%ED%8A%9C%EB%B8%8C) 가이드에서 확인할 수 있습니다.
+  등록 방법과 정책은 [다중송출 설정과 관리](https://docs.sauce.im/docs/live-stream-multistream)에서, 플랫폼별 스트림 키 발급 방법은 [다중송출 - 유튜브](https://docs.sauce.im/docs/live-stream-youtube), [다중송출 - 인스타그램](https://docs.sauce.im/docs/live-stream-instagram)에서 확인할 수 있습니다.
 </Callout>

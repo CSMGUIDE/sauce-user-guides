@@ -73,6 +73,13 @@ next:
 
 <Image src="https://files.readme.io/6cf3f8f14011755cf653439c2577733ae66334cb48707c2a7c27915cbb4a3bf7-_ID.png" align="center" />
 
+# 라이브콘솔로 이동
+
+승인 완료된 라이브는 **승인 상태** 항목의 **라이브콘솔** 버튼을 클릭해 해당 라이브의 라이브콘솔로 바로 이동할 수 있습니다.
+
+![](https://files.readme.io/20ce9032e1087f06e0f467efd395eca4e91109d0413f5ac34378558ce80e2761-_2_1.png)
+
+<br />
 
 # 라이브 검색
 

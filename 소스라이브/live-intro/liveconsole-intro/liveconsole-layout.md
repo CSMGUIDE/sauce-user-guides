@@ -19,11 +19,14 @@ next:
 어드민에서 라이브를 편성한 후, 아래 경로로 라이브콘솔로 진입합니다. 라이브 시작 전이나 진행 중에 라이브 정보를 확인하고 수정할 수 있습니다.
 
 - **LIVE** > **예정된 라이브** > **목록**에서 **라이브콘솔** 클릭
+- **LIVE** > **예정된 라이브** > **라이브 정보**의 **승인 상태** 항목에서 **라이브콘솔** 클릭 (승인 완료 후 표시)
 - 라이브 진행 중에는 퀵메뉴 **실시간 라이브** > **라이브콘솔** 클릭
-
 
 <Image src="https://files.readme.io/d57e5bfa8f864682b4d5f2a85c4faa1f52e0243e32f6ae4e08e0a76680e4aaac-_.png" align="center" />
 
+![](https://files.readme.io/dde5416b5e4eaa0bc00a7d120b9b9f292ec16c959f0d6a5797b6707b464d50ea-_2_1.png)
+
+<br />
 
 ***
 
@@ -32,8 +35,7 @@ next:
 **라이브콘솔**은 5개의 영역으로 구성되어 있으며, 필요에 따라 레이아웃을 변경할 수 있습니다.
 
 
-<Image src="https://files.readme.io/dca6e47959ff5b321e050b611b293ec6c1ca38c5f27ba42a05490a70d82727a0-900.png" align="center" />
-
+<Image src="https://files.readme.io/9f0885658626abfc8982569e02f2db6613c87f8a678f417489a2c6b188fd7842-900.png" align="center" />
 
 <br />
 
@@ -41,10 +43,15 @@ next:
 
 라이브 일시·상태·유형 등 기본 정보를 확인할 수 있으며, 실시간 통계 항목을 최대 4개까지 구성할 수 있는 위젯 영역과 **라이브 종료** 버튼이 있습니다.
 
+라이브 타이틀 옆의 버튼으로 다른 화면으로 바로 이동할 수 있습니다.
+
+- **라이브 분석** : 해당 라이브의 분석 화면으로 이동합니다.
+- **라이브 상세** : 어드민의 라이브 정보 화면으로 이동합니다.
+
 위젯 설정에 대한 상세 내용은 [위젯 설정](https://docs.sauce.im/docs/liveconsole-analytics-widget#%EC%9C%84%EC%A0%AF-%EC%84%A4%EC%A0%95)에서 확인할 수 있습니다.
 
 
-<Image src="https://files.readme.io/8c42147ab18b0302a1accd279a5489228bfcde4b2f11e4d35f9854eac065bf86-901.png" align="center" />
+<Image src="https://files.readme.io/c3f6dcd806873f7b96a9f974e4d4090e42cb72e1418d022667f0cffe39512485-901.png" align="center" />
 
 
 <br />
@@ -89,7 +96,7 @@ next:
 
 <Image src="https://files.readme.io/4ea52f48642089e9c0fe99c309e931c22fddd44dd2a6ebb74d4e7e39b263439b-.png" align="center" />
 
-
+<br />
 
 <Image src="https://files.readme.io/9e9f144c27e88747835024b06458f1a00c1c821619205daf58c34753e7a973ce-___1.png" align="center" />
 
@@ -114,7 +121,7 @@ next:
 
 #### 이벤트
 
-등록한 **[이벤트(구매인증, 메시지, 퀴즈, 투표)](https://docs.sauce.im/docs/liveconsole-events#/)** 와 [리워드](https://docs.sauce.im/docs/liveconsole-event-reward#/)를 운영합니다. 상세 내용은 **[이벤트(구매인증, 메시지, 퀴즈, 투표)](https://docs.sauce.im/docs/liveconsole-events#/)** 와 **[리워드](https://docs.sauce.im/docs/liveconsole-event-reward#/)** 챕터에서 확인할 수 있습니다.
+등록한 [이벤트(구매인증, 메시지, 퀴즈, 투표)](https://docs.sauce.im/docs/liveconsole-events#/) 와 [리워드](https://docs.sauce.im/docs/liveconsole-event-reward#/)를 운영합니다. 상세 내용은 [이벤트(구매인증, 메시지, 퀴즈, 투표)](https://docs.sauce.im/docs/liveconsole-events#/) 와 [리워드](https://docs.sauce.im/docs/liveconsole-event-reward#/) 챕터에서 확인할 수 있습니다.
 
 ### 기타 기능
 
@@ -144,6 +151,3 @@ next:
 
 
 <Image src="https://files.readme.io/470d3c5d7e66a6fdc954bc63a04f4ab66debbcd2a7f5f357ad3c75268208b6b9-5-5.__250715.png" align="center" />
-
-
-<br />

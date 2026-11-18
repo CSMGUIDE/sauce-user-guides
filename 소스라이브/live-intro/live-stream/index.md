@@ -26,4 +26,6 @@ next:
 * [네트워크와 기기 환경 확인](https://docs.sauce.im/docs/live-stream-network#/)
 * [모바일로 송출](https://docs.sauce.im/docs/live-stream-mobile)
 * [PC로 송출](https://docs.sauce.im/docs/live-stream-pc)
-* [다중 송출 - 유튜브](https://docs.sauce.im/docs/live-stream-youtube)
+* [다중송출 설정과 관리](https://docs.sauce.im/docs/live-stream-multistream)
+  * [다중송출 - 인스타그램](https://docs.sauce.im/docs/live-stream-instagram)
+  * [다중송출 - 유튜브](https://docs.sauce.im/docs/live-stream-youtube)
