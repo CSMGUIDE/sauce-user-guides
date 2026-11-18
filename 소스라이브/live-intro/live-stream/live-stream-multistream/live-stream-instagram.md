@@ -10,11 +10,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: 라이브콘솔
-      title: 라이브콘솔로 진행하기
+    - slug: liveconsole-intro
+      title: 라이브콘솔 운영하기
+      type: basic
 ---
 # 인스타그램으로 다중송출하기
 

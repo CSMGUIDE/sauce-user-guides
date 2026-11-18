@@ -93,11 +93,11 @@ metadata:
       </td>
 
       <td>
-        방송 종료 시 함께 종료
+        유튜브 스튜디오에서 종료
       </td>
 
       <td>
-        Live Producer에서 직접 종료
+        Live Producer에서 종료
       </td>
 
       <td>
@@ -262,7 +262,7 @@ metadata:
 - **ReLive&#x20;**: 설정된 종료 시간에 자동으로 종료됩니다.
 
 <Callout icon="⚠️" theme="warn">
-  인스타그램 라이브는 Live Producer에서 직접 종료해야 합니다. 종료 순서는 [다중송출 - 인스타그램](https://docs.sauce.im/docs/live-stream-instagram)에서 확인할 수 있습니다.
+  유튜브와 인스타그램 라이브는 각 플랫폼에서 직접 종료해야 합니다. 종료 순서는 각 플랫폼 가이드에서 확인할 수 있습니다.
 </Callout>
 
 종료된 라이브의 다중송출 정보는 **LIVE** > **VOD**의 VOD 상세 > **LIVE 다중송출** 항목에서 확인할 수 있습니다.
