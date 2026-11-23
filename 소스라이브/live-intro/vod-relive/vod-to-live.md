@@ -278,19 +278,17 @@ AI 챗봇은 편성 시 입력한 추가 학습 내용을 바탕으로 AI가 학
 
 ### 관리자 채팅 자동 반복
 
-동일한 메시지를 설정 주기마다 자동으로 채팅창에 노출하는 기능입니다. 이 기능은 라이브 시작 후 [라이브콘솔 관리자 채팅 자동 반복](https://docs.sauce.im/docs/getting-started?isFramePreview=true#%EA%B4%80%EB%A6%AC%EC%9E%90-%EC%B1%84%ED%8C%85-%EC%9E%90%EB%8F%99-%EB%B0%98%EB%B3%B5)에서도 설정이 가능합니다.
+동일한 메시지를 설정 주기마다 자동으로 채팅창에 노출하는 기능입니다. 이 기능은 라이브 시작 후 [라이브콘솔 관리자 채팅 자동 반복](https://docs.sauce.im/docs/liveconsole-chat#%EA%B4%80%EB%A6%AC%EC%9E%90-%EC%B1%84%ED%8C%85-%EC%9E%90%EB%8F%99-%EB%B0%98%EB%B3%B5)에서도 설정이 가능합니다.
 
 ### 실시간 채팅
 
 ReLive에서 채팅 운영 상황에 따라 **실시간 채팅** 사용 여부를 선택할 수 있습니다.
 
-- **사용안함** : ReLive 중 시청자의 실시간 채팅을 허용하지 않을 경우 **사용안함**으로 선택합니다.<br />VOD 라이브 진행 중 라이브콘솔에서는 [채팅 얼리기](https://docs.sauce.im/docs/%EC%B1%84%ED%8C%85-v116#%EC%B1%84%ED%8C%85-%EC%96%BC%EB%A6%AC%EA%B8%B0) 기능이 사용됩니다.
+- **사용안함** : ReLive 중 시청자의 실시간 채팅을 허용하지 않을 경우 **사용안함**으로 선택합니다.<br />VOD 라이브 진행 중 라이브콘솔에서는 [채팅 중지](https://docs.sauce.im/docs/liveconsole-chat#%EC%B1%84%ED%8C%85-%EC%A4%91%EC%A7%80) 기능이 사용됩니다.
 - **사용함** : ReLive 중 시청자의 채팅을 허용할 경우 **사용함**으로 설정합니다.
 
 <Callout icon="📘" theme="info">
-  ###
-
-  ReLive가 시작된 이후에는 [라이브콘솔](https://docs.sauce.im/docs/%EC%B1%84%ED%8C%85-v116#%EC%B1%84%ED%8C%85-%EC%96%BC%EB%A6%AC%EA%B8%B0)에서 **채팅 얼리기** 기능의 **설정**과 **해제**로 **실시간 채팅** 설정을 변경할 수 있습니다.
+  ReLive가 시작된 이후에는 [라이브콘솔에서 **채팅 중지** ](https://docs.sauce.im/docs/liveconsole-chat#%EC%B1%84%ED%8C%85-%EC%A4%91%EC%A7%80)기능의 **설정**과 **해제**로 **실시간 채팅** 설정을 변경할 수 있습니다.
 </Callout>
 
 ### LIVE 다중송출

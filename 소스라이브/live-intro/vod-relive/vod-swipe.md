@@ -14,9 +14,11 @@ VOD 스와이프란, 시청하던 VOD 콘텐츠에서 상하 스와이프 동작
 
 <Image align="center" src="https://files.readme.io/6630ce4-Group_32965.png" />
 
-> 📘 VOD 스와이프 기능을 사용하기 위해서는 모비두 담당자의 설정이 필요합니다.
->
-> 모비두 고객성공팀[csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡](https://accounts.kakao.com/login/?continue=http%3A%2F%2Fpf.kakao.com%2F_XxcDxhb%2Fchat#login)으로 문의해 주세요.
+<Callout icon="📘" theme="info">
+  ### VOD 스와이프 기능을 사용하기 위해서는 모비두 담당자의 설정이 필요합니다.
+
+  [모비두 담당자](mailto:csm@mobidoo.co.kr) 또는 [카카오톡](https://accounts.kakao.com/login/?continue=http%3A%2F%2Fpf.kakao.com%2F_XxcDxhb%2Fchat#login)으로 문의해 주세요.
+</Callout>
 
 ***
 

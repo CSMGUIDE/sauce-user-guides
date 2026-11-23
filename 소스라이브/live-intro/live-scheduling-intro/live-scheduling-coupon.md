@@ -230,7 +230,7 @@ next:
 <Callout icon="📘" theme="info">
   ### 로그인 기능을 설정하려면, 파트너사 로그인 URL이 컨피그로 설정되어있어야 합니다.
 
-  설정이나 확인을 위해서는 모비두 담당자[csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
+  설정이나 확인을 위해서는 [모비두 담당자](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
 </Callout>
 
 <br />

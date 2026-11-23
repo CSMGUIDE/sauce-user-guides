@@ -55,7 +55,7 @@ next:
 
 파트너사 담당자는 **그룹 추가** 및 **그룹 불러오기** 기능을 통해 스탭이 해당 라이브에 접근할 수 있도록 설정할 수 있습니다.
 
-- **그룹 추가**는 라이브 편성 전, 설정 메뉴에서도 설정할 수 있습니다. 자세한 내용은 [스텝 관리](https://docs.sauce.im/docs/staff-role#%EC%8A%A4%ED%83%AD-%EA%B4%80%EB%A6%AC) 챕터에서 확인할 수 있습니다.
+- **그룹 추가**는 라이브 편성 전, 설정 메뉴에서도 설정할 수 있습니다. 자세한 내용은 [스탭 관리](https://docs.sauce.im/docs/staff-role#%EC%8A%A4%ED%83%AD-%EA%B4%80%EB%A6%AC) 챕터에서 확인할 수 있습니다.
 - 스탭의 상태는 **지정, 초대, 미지정, 미응답**의 네 가지입니다.
   - **지정** : 초대 메일을 수신한 스탭이 등록을 완료해 해당 라이브에 접근이 가능한 상태 또는 이미 등록된 스탭을 해당 라이브에 지정한 상태
   - **초대** : 스탭 등록 이력이 없어 파트너사 담당자가 초대 메일을 발송한 상태
@@ -102,9 +102,8 @@ next:
 </Callout>
 
 <Callout icon="📘" theme="info">
-  메일 내용을 변경하고 싶다면 [csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 모비두 담당자에게 문의해 주세요.
+  메일 내용을 변경하려면 [모비두 담당자](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
 </Callout>
-
 
 <Image src="https://files.readme.io/e5bd355569938c94f1dd797ce56c157a22edc434e2af5ac0f2ce5d9c811e5ac5-__.png" align="center" width="500px" />
 
@@ -125,9 +124,8 @@ next:
 </Callout>
 
 <Callout icon="📘" theme="info">
-  메일 내용을 변경하고 싶다면 [모비두 담당자](<mailto: \[csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr>) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해주세요.
+  메일 내용을 변경하려면 [모비두 담당자](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
 </Callout>
-
 
 <Image src="https://files.readme.io/270f370d060acce8c9fd170ca09740d493998d0a3312f78154af7e28bf90ff03-__.png" align="center" width="500px" />
 
@@ -248,7 +246,7 @@ next:
 그 외 상품 정보 항목의 정책은 아래와 같습니다.
 
 - **방송운영 정보** 탭에서 상품을 등록하면, 라이브 편성 정보에도 해당 상품이 동기화 되어 추가됩니다.
-- 라이브 편성과 동일하게 상품 탭·상품 그&#xB8F9;**(탭‧그룹)**&#xC73C;로 상품을 분류할 수 있습니다. **탭‧그룹** 정책과 설정 방법은 [라이브 편성하기 > 연결 상품 > 탭‧그룹](https://docs.sauce.im/docs/getting-started?isFramePreview=true#%EC%97%B0%EA%B2%B0-%EC%83%81%ED%92%88)을 따릅니다.
+- 라이브 편성과 동일하게 상품 탭·상품 그&#xB8F9;**(탭‧그룹)**&#xC73C;로 상품을 분류할 수 있습니다. **탭‧그룹** 정책과 설정 방법은 [라이브 편성하기 > 연결 상품 > 탭‧그룹](https://docs.sauce.im/docs/live-scheduling-operations#%ED%83%AD%EA%B7%B8%EB%A3%B9)을 따릅니다.
 - 등록된 상품의 정보를 변경할 수 있습니다.
 - 등록된 상품의 순서를 변경할 수 있습니다.
 - **삭제** 버튼을 클릭해 상품을 삭제할 수도 있습니다. 이는 해당 라이브에서만 상품 연결이 삭제되고, 실제 상품 목록에서 데이터가 삭제되지는 않습니다.
@@ -318,7 +316,7 @@ next:
 
 **STEP 2.** 필수 항목과 필요한 항목을 모두 입력 후 **저장**을 클릭합니다.&#x20;
 
-자세한 입력 방법은 [상품 등록과 관리하기 > 개별 등록](https://docs.sauce.im/docs/%EC%83%81%ED%92%88-%EB%93%B1%EB%A1%9D%ED%95%98%EA%B8%B0#%EC%83%81%EC%84%B8-%EC%A0%95%EB%B3%B4-%EC%9E%85%EB%A0%A5) 챕터를 참고합니다.
+자세한 입력 방법은 [상품 등록과 관리하기 > 개별 등록](https://docs.sauce.im/docs/product-management#%EC%83%81%EC%84%B8-%EC%A0%95%EB%B3%B4-%EC%9E%85%EB%A0%A5) 챕터를 참고합니다.
 
 **STEP 3.** **등록**을 클릭합니다.
 
@@ -345,7 +343,7 @@ next:
   ### 수기로 상품 정보를 수정한 후 크롤링을 다시 실행하면 해당 내용이 크롤링 데이터로 덮어쓰기 되므로 주의가 필요합니다.
 </Callout>
 
-자세한 등록 방법은 [상품 등록과 관리하기 > 상품 크롤링](https://docs.sauce.im/docs/%EC%83%81%ED%92%88-%EB%93%B1%EB%A1%9D%ED%95%98%EA%B8%B0#%EC%83%81%ED%92%88-%ED%81%AC%EB%A1%A4%EB%A7%81) 챕터를 참고하세요.
+자세한 등록 방법은 [상품 등록과 관리하기 > 상품 크롤링](https://docs.sauce.im/docs/product-management#%EC%83%81%ED%92%88-%ED%81%AC%EB%A1%A4%EB%A7%81) 챕터를 참고하세요.
 
 <br />
 
@@ -361,7 +359,7 @@ next:
 
 **STEP 2.** **양식 다운로드**를 클릭합니다.
 
-**STEP 3.** 필수 항목과 필요한 항목을 모두 입력합니다. 상세 데이터 입력은 [상품 등록과 관리하기 > 일괄 등록](https://docs.sauce.im/docs/%EC%83%81%ED%92%88-%EB%93%B1%EB%A1%9D%ED%95%98%EA%B8%B0#%EC%9D%BC%EA%B4%84-%EB%93%B1%EB%A1%9D-%EC%97%91%EC%85%80-%EC%97%85%EB%A1%9C%EB%93%9C) 챕터를 참고하세요.
+**STEP 3.** 필수 항목과 필요한 항목을 모두 입력합니다. 상세 데이터 입력은 [상품 등록과 관리하기 > 일괄 등록](https://docs.sauce.im/docs/product-management#%EC%9D%BC%EA%B4%84-%EB%93%B1%EB%A1%9D-%EC%97%91%EC%85%80-%EC%97%85%EB%A1%9C%EB%93%9C) 챕터를 참고하세요.
 
 <Callout icon="❗️" theme="error">
   ### 반드시 일괄 등록 양식 예시를 보고 참고해 작성해주세요.

@@ -167,7 +167,7 @@ next:
 ## 결제 내역
 
 <Callout icon="📘" theme="info">
-  결제 연동을 완료한 경우에만 확인할 수 있습니다. 연동을 원하실 경우 [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)에게 문의해 주세요.
+  결제 연동을 완료한 경우에만 확인할 수 있습니다. 연동을 원하실 경우 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 문의해 주세요.
 </Callout>
 
 ![](https://files.readme.io/6eb31054e4ed66ec8af130a2393b97306df1e9c3ba895368f82eda4ea5585326-image.png)
@@ -248,7 +248,7 @@ VOD를 시청한 시청자의 정보를 제공합니다.
 ## 결제 내역
 
 <Callout icon="📘" theme="info">
-  결제 연동을 완료한 경우에만 확인할 수 있습니다. 연동을 원하실 경우 모비두 담당자에게 문의해 주세요.
+  결제 연동을 완료한 경우에만 확인할 수 있습니다. 연동을 원하실 경우 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 문의해 주세요.
 </Callout>
 
 ![](https://files.readme.io/3d550db1874685273e286ec93a5f6138955fb395bcea68275fbed1cd4314ea35-image.png)

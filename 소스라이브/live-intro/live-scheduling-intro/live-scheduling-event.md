@@ -25,7 +25,7 @@ next:
 
   회원의 경우, 로그인을 통해 참여할 수 있습니다.
 
-  설정이나 확인을 위해서는 [모비두 담당자](mailto:csm_sol@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
+  설정이나 확인을 위해서는 [모비두 담당자](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
 </Callout>
 
 <Requiredfield />

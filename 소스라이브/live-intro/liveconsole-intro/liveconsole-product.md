@@ -44,7 +44,7 @@ next:
 
 라이브 전이나 라이브 중에는 상품을 추가로 연결할 수 있습니다.
 
-기본적으로 <Anchor target="_blank" href="https://docs.sauce.im/docs/getting-started?isFramePreview=true#%EC%97%B0%EA%B2%B0-%EC%83%81%ED%92%88">편성표에서 추가한 상품</Anchor>이 노출되며, 추가로 상품을 등록하려면 [상품](https://docs.sauce.im/docs/product-management) 메뉴에서 사전에 등록한 상품을 추가할 수 있습니다.
+기본적으로 <Anchor target="_blank" href="https://docs.sauce.im/docs/live-scheduling-operations#%EC%97%B0%EA%B2%B0-%EC%83%81%ED%92%88">편성표에서 추가한 상품</Anchor>이 노출되며, 추가로 상품을 등록하려면 [상품](https://docs.sauce.im/docs/product-management) 메뉴에서 사전에 등록한 상품을 추가할 수 있습니다.
 
 <br />
 

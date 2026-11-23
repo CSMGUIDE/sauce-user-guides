@@ -102,9 +102,8 @@ next:
 </Callout>
 
 <Callout icon="📘" theme="info">
-  메일 내용을 변경하고 싶다면 [csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 모비두 담당자에게 문의해주세요.
+  메일 내용을 변경하고 싶다면 [모비두 담당자](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 모비두 담당자에게 문의해주세요.
 </Callout>
-
 
 <Image src="https://files.readme.io/e5bd355569938c94f1dd797ce56c157a22edc434e2af5ac0f2ce5d9c811e5ac5-__.png" align="center" width="500px" />
 
@@ -133,9 +132,8 @@ next:
 </Callout>
 
 <Callout icon="📘" theme="info">
-  메일 내용을 변경하고 싶다면 [csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 모비두 담당자에게 문의해주세요.
+  메일 내용을 변경하고 싶다면 [모비두 담당자](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 모비두 담당자에게 문의해주세요.
 </Callout>
-
 
 <Image src="https://files.readme.io/270f370d060acce8c9fd170ca09740d493998d0a3312f78154af7e28bf90ff03-__.png" align="center" width="500px" />
 

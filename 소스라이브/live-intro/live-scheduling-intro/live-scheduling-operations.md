@@ -394,7 +394,7 @@ next:
 - 플레이어 타입과 관계없이 상품 카드와 라이브 예고 페이지는 첫 번째 상품 탭의 첫 상품부터 노출됩니다.
 
 <Callout icon="📘" theme="info">
-  **찜한 상품** 탭의 노출 여부는 config에서 설정합니다. 설정 방법은 [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)에게 문의해 주세요.
+  **찜한 상품** 탭의 노출 여부는 config에서 설정합니다. 설정 방법은 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 문의해 주세요.
 </Callout>
 
 <br />

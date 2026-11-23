@@ -1,18 +1,19 @@
 ---
-title: 채널(FC) 설정
+title: 채널(FC)
 excerpt: 채널(FC)을 설정한 뒤 라이브 분석과 VOD 분석 각각에서 채널별 데이터를 확인할 수 있습니다.
 deprecated: false
 hidden: false
+link:
+  new_tab: false
 metadata:
   title: ''
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: faq
+    - slug: faq
       title: FAQ
+      type: basic
 ---
 **채널(Channel)**&#xC740; 파트너사가 설정한 특정 유입 경로(예: 마케팅 랜딩 페이지, 캠페인 링크 등)를 통해 플레이어로 유입된 트래픽을 구분·분석하는 기능입니다.
 

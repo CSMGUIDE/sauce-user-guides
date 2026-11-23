@@ -21,7 +21,7 @@ next:
 <Callout icon="✅" theme="okay">
   ### 해당 기능은 별도의 신청을 통해 이용할 수 있습니다.
 
-  관련 문의는 [모비두 담당자](mailto:csm_sol@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 해주세요.
+  관련 문의는 [모비두 담당자](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 해주세요.
 </Callout>
 
 <br />

@@ -156,7 +156,7 @@ next:
 
 또한, 상품을 삭제하지 않고 **노출 여부** 버튼을 클릭해 상품 노출 여부를 선택할 수 있습니다.
 
-상품에 대한 자세한 내용은 [라이브 편성하기 > 운영 정보 설정 > 연결 상품](https://docs.sauce.im/docs/getting-started?isFramePreview=true#%EC%97%B0%EA%B2%B0-%EC%83%81%ED%92%88)을 확인하세요.
+상품에 대한 자세한 내용은 [라이브 편성하기 > 운영 정보 설정 > 연결 상품](https://docs.sauce.im/docs/live-scheduling-operations#%EC%97%B0%EA%B2%B0-%EC%83%81%ED%92%88)을 확인하세요.
 
 ![](https://files.readme.io/f8cd0386cd64dc483783edd4372caf12a7d1f7aa8b9f9fa907319a86023d7826-image.png)
 

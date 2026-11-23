@@ -14,9 +14,11 @@ next:
 
 라이브 편성이나 방송운영 정보 탭에서 **파일 관리** 기능을 활용할 수 있습니다.
 
-> ✅ 파일 관리는 모비두 담당자의 컨피그 설정을 통해 사용할 수 있습니다.
->
-> 해당 기능의 사용을 원한다면 [csm@mobidoo.co.kr](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
+<Callout icon="✅" theme="okay">
+  ### 파일 관리는 모비두 담당자의 컨피그 설정을 통해 사용할 수 있습니다.
+
+  해당 기능의 사용을 원한다면 [모비두 담당자](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)로 문의해 주세요.
+</Callout>
 
 <br />
 
@@ -63,6 +65,3 @@ next:
 
 
 <Image src="https://files.readme.io/df9797b2278b8b0be56df103676da9784196d653ebe779ae4709a0fbcb32ad86-3.png" align="center" />
-
-
-<br />

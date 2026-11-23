@@ -73,12 +73,12 @@ next:
 
 ## 승인 상태
 
-계정의 권한에 따라 라이브의 승인 상태를 설정합니다. 승인 상태는 **승인 대기**, **승인 완료**, **반려**입니다. 계정별 승인 권한에 대한 자세한 내용은 [계정별 콘텐츠 관리 권한](https://docs.sauce.im/docs/%EA%B3%84%EC%A0%95-%EC%9D%B4%ED%95%B4#%EA%B3%84%EC%A0%95-%EB%B3%84-%EC%BD%98%ED%85%90%EC%B8%A0-%EA%B4%80%EB%A6%AC-%EA%B6%8C%ED%95%9C) 문서에서 확인할 수 있습니다.
+계정의 권한에 따라 라이브의 승인 상태를 설정합니다. 승인 상태는 **승인 대기**, **승인 완료**, **반려**입니다. 계정별 승인 권한에 대한 자세한 내용은 [계정별 콘텐츠 관리 권한](https://docs.sauce.im/docs/account-overview#%EA%B3%84%EC%A0%95-%EA%B6%8C%ED%95%9C-%EB%B3%84-%EC%BD%98%ED%85%90%EC%B8%A0-%EA%B4%80%EB%A6%AC-%EA%B6%8C%ED%95%9C)에서 확인할 수 있습니다.
 
 ## 송출 모드
 
 <Callout icon="📘" theme="info">
-  이 항목은 초저지연 송출이 가능한 WebRTC 사용이 설정된 파트너에게만 표시됩니다. 해당 기능의 사용을 원한다면, [모비두 고객성공팀](mailto:csm_sol@mobidoo.co.kr)에 문의해주세요.
+  이 항목은 초저지연 송출이 가능한 WebRTC 사용이 설정된 파트너에게만 표시됩니다. 해당 기능의 사용을 원하면 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 문의해주세요.
 </Callout>
 
 라이브 방송에 적용할 송출 모드를 **표준 모드**와 **초저지연 모드** 중 선택합니다. 기본값은 **표준 모드**입니다.
@@ -170,11 +170,11 @@ next:
 ## 라이브 알림
 
 <Callout icon="📘" theme="info">
-  라이브 알림 기능은 사전에 [모비두 담당자 ](mailto:csm@mobidoo.co.kr)를 통해 기능이 활성화된 경우에만 설정할 수 있습니다.
+  라이브 알림 기능은 사전에 [모비두 담당자](mailto:csm@mobidoo.co.kr)를 통해 기능이 활성화된 경우에만 설정할 수 있습니다.
 
   알림 설정 방법은 **브릿지 구현**과 **카카오톡 알림 발송**이 있습니다.
 
-  - 브릿지 구현의 상세 내용은 [Payload 정의](https://docs.sauce.im/docs/saucelive-player-web-bridge-payload)와 [라이브 알림 버튼 제어 가이드](https://docs.sauce.im/docs/saucelive-notification-bridge)에서 확인할 수 있습니다.
+  - 브릿지 구현의 상세 내용은 [브릿지 이벤트 레퍼런스](https://docs.sauce.im/docs/saucelive-player-web-bridge-payload)와 [라이브 알림 버튼 연동](https://docs.sauce.im/docs/saucelive-player-web-bridge-notification)에서 확인할 수 있습니다.
   - 카카오톡 알림 발송은 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 문의해 주세요.
 </Callout>
 
@@ -182,7 +182,7 @@ next:
 
 **라이브 알림**을 사용하면 예정된 라이브 플레이어에 알림받기 버튼이 노출되며, 시청자는 방송 시작 전 알림을 신청하고 방송 시작 알림을 받을 수 있습니다.
 
-[쇼룸에서 알림받기 기능을 사용하는 경우](), 라이브 편성 시 설정한 **라이브 알림** 사용 여부에 따라 쇼룸에서 해당 방송의 알림받기 버튼 노출 여부가 결정됩니다.
+쇼룸에서 알림받기 기능을 사용하는 경우([쇼룸 라이브 알림 연동](https://docs.sauce.im/docs/showroom-web-bridge-notification)), 라이브 편성 시 설정한 **라이브 알림** 사용 여부에 따라 쇼룸에서 해당 방송의 알림받기 버튼 노출 여부가 결정됩니다.
 
 해당 설정은 쇼룸의 **라이브 배너, 캘린더, 예정된 라이브, 방송 예고 페이지**에 적용됩니다.
 
@@ -231,8 +231,7 @@ AI 챗봇은 편성 시 입력한 추가 학습 내용을 바탕으로 AI가 학
 
 ## 관리자채팅 자동 반복
 
-동일한 메시지를 설정 주기마다 자동으로 채팅창에 노출하는 기능입니다. 이 기능은 라이브 시작 후 [라이브콘솔](https://docs.sauce.im/docs/%EC%B1%84%ED%8C%85%EA%B4%80%EB%A6%AC)에서도 설정이 가능합니다.
-
+동일한 메시지를 설정 주기마다 자동으로 채팅창에 노출하는 기능입니다. 이 기능은 라이브 시작 후 [라이브콘솔](https://docs.sauce.im/docs/liveconsole-chat)에서도 설정이 가능합니다.
 
 <Image src="https://files.readme.io/6b41010b22e9dc86d6938afa795093a730f05656b3e50f900a4f7d70ff94ab1f-_.png" align="center" />
 

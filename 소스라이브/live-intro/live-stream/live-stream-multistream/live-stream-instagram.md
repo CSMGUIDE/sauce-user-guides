@@ -157,7 +157,7 @@ next:
 
 **STEP 1.** 인스타그램 Live Producer에서 **라이브 방송 종료**를 클릭합니다.
 
-**STEP 2.** 소스라이브 방송을 종료합니다. 라이브는 [라이브콘솔](https://docs.sauce.im/docs/%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%BD%98%EC%86%94)에서 종료하고, ReLive는 설정된 종료 시간에 자동으로 종료됩니다.
+**STEP 2.** 소스라이브 방송을 종료합니다. 라이브는 [라이브콘솔](https://docs.sauce.im/docs/live-end#%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%BD%98%EC%86%94%EC%97%90%EC%84%9C-%EC%A2%85%EB%A3%8C%ED%95%98%EA%B8%B0)에서 종료하고, ReLive는 설정된 종료 시간에 자동으로 종료됩니다.
 
 **STEP 3.** 라이브는 송출 프로그램(OBS 등)도 종료합니다.
 

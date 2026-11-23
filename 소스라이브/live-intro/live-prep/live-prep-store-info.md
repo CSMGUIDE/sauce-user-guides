@@ -48,8 +48,9 @@ next:
 
 (**방송 종료이미지**도 동일한 방법으로 설정합니다.)
 
-> ❗️ 라이브 편성에서 설정한 [로딩 이미지](https://docs.sauce.im/docs/getting-started?isFramePreview=true#%EB%A1%9C%EB%94%A9-%EC%9D%B4%EB%AF%B8%EC%A7%80)가 있으면, 라이브 상점 정보에 등록된 **로딩 이미지**보다 우선 적용됩니다.
-
+<Callout icon="❗️" theme="error">
+  ### 라이브 편성에서 설정한 [로딩 이미지](https://docs.sauce.im/docs/live-scheduling-media#%EB%A1%9C%EB%94%A9-%EC%9D%B4%EB%AF%B8%EC%A7%80)가 있으면, 라이브 상점 정보에 등록된 **로딩 이미지**보다 우선 적용됩니다.
+</Callout>
 
 <Image src="https://files.readme.io/084b8c294c7d223c673765c30f38e22cea8783fc213ab211adce0c70c13821dc-___.png" align="center" />
 

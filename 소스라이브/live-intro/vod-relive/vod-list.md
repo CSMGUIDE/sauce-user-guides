@@ -27,7 +27,7 @@ next:
 
 ## VOD 상태 변경
 
-- **마스터 관리자**, **관리자**, **매니저**는 본인 또는 하위 계정이 생성한 VOD의 상태를 변경할 수 있습니다. 자세한 내용은 [계정 이해하기](https://docs.sauce.im/docs/%EA%B3%84%EC%A0%95-%EC%9D%B4%ED%95%B4)에서 확인할 수 있습니다.
+- **마스터 관리자**, **관리자**, **매니저**는 본인 또는 하위 계정이 생성한 VOD의 상태를 변경할 수 있습니다. 자세한 내용은 [계정 이해하기](https://docs.sauce.im/docs/account-overview)에서 확인할 수 있습니다.
 
 ### 상태 변경 방법
 
@@ -138,8 +138,7 @@ VOD를 비공개로 설정하면 라이브 URL을 통해 플레이어로 진입�
 
 목록에서 VOD 타이틀을 클릭하면 상세 내용을 확인할 수 있으며, VOD의 다운로드도 가능합니다.
 
-또한, **수정** 버튼 클릭을 통해 VOD 정보를 변경할 수 있습니다. 자세한 내용은 [VOD 정보 수정하기](https://docs.sauce.im/docs/vod-%EC%A0%95%EB%B3%B4-%EC%88%98%EC%A0%95)에서 확인할 수 있습니다.
-
+또한, **수정** 버튼 클릭을 통해 VOD 정보를 변경할 수 있습니다. 자세한 내용은 [VOD 정보 수정하기](https://docs.sauce.im/docs/vod-edit)에서 확인할 수 있습니다.
 
 <Image src="https://files.readme.io/f7aa14cefcef77ee8d0b8cd0939291b451e43ed05b8cd976e965696247f0633f-vod.png" align="center" />
 
@@ -147,7 +146,7 @@ VOD를 비공개로 설정하면 라이브 URL을 통해 플레이어로 진입�
 ① **하이라이트 보기** : 해당 VOD에 설정된 하이라이트 구간을 새 창에서 확인
 
 <Callout icon="📘" theme="info">
-  하이라이트 설정 방법은 [VOD 정보 수정하기](https://docs.sauce.im/docs/vod-%EC%A0%95%EB%B3%B4-%EC%88%98%EC%A0%95)를 참고하세요.
+  하이라이트 설정 방법은 [VOD 정보 수정하기](https://docs.sauce.im/docs/vod-edit)를 참고하세요.
 </Callout>
 
 ② **하이라이트 다운로드** : 설정된 하이라이트 구간 영상 다운로드합니다.

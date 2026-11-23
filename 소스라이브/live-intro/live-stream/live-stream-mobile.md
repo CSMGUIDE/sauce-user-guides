@@ -167,8 +167,7 @@ iOS는 앱스토어에서 **소스스튜디오**(v. 1.80.2)를 검색 후 다운
 
 **STEP 3.** **라이브 시작** 버튼을 클릭하면 라이브가 시작됩니다. 송출 화면의 구성은 아래와 같습니다.
 
-- 라이브 중 [라이브콘솔](https://docs.sauce.im/docs/%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%BD%98%EC%86%94)에서 라이브 진행 중 상품과 채팅 관리를 할 수 있습니다.
-
+- 라이브 중 [라이브콘솔](https://docs.sauce.im/docs/liveconsole-intro)에서 라이브 진행 중 상품과 채팅 관리를 할 수 있습니다.
 
 <Image src="https://files.readme.io/833281c659d479af841fd2fee0d17f41235c034594cc38e3f7b26d8babeab268-new_.png" align="center" width="900px" />
 

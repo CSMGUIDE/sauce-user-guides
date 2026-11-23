@@ -137,7 +137,7 @@ AI 답변 목록에는 응답 정확도가 '3점'인 경우에만 전체 채팅�
 <Callout icon="📘" theme="info">
   **AI 챗봇 관리** > **기본 설정** 항목은 AI 학습 데이터가 정상적으로 설정된 경우에 활성화됩니다.
 
-  라이브 시작 25분 전까지도 비활성화 상태인 경우, [모비두 관리자](https://pf.kakao.com/_CKxeSG)에게 문의하세요.
+  라이브 시작 25분 전까지도 비활성화 상태인 경우, [모비두 담당자](https://pf.kakao.com/_CKxeSG)에게 문의하세요.
 
   ![](https://files.readme.io/b54e55f9ba258b9577ef4791e70d9382b3d6a03fa51623cd0d21cee6b467674a-image.png)
 </Callout>

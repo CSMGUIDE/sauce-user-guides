@@ -26,7 +26,7 @@ next:
 
 **STEP 1.** 새로운 라이브를 편성합니다.
 
-이 때 ,[편성표 복사 기능](https://docs.sauce.im/docs/%ED%8E%B8%EC%84%B1%ED%91%9C-%EB%B3%B5%EC%82%AC%ED%95%98%EA%B8%B0)을 사용하면 기존 라이브 설정을 그대로 가져올 수 있어 신속하게 편성할 수 있습니다.
+이 때 ,[편성표 복사 기능](https://docs.sauce.im/docs/live-tips-schedule-copy)을 사용하면 기존 라이브 설정을 그대로 가져올 수 있어 신속하게 편성할 수 있습니다.
 
 > ❗️ 편성표는 반드시 **승인 완료** 상태여야 합니다. 승인 권한이 없다면 상위 계정(서비스 관리자)에게 요청해 승인을 진행해야 합니다.
 
@@ -60,6 +60,3 @@ next:
 
 
 <Image src="https://files.readme.io/714ae341e7eae1a6b76f575024ebb5924b93d39a7f06e98788157cae2f6e1193-Group_1171275401.png" align="center" />
-
-
-<br />

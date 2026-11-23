@@ -34,7 +34,7 @@ next:
 * 토글을 **ON**하면 이벤트가 시작되고, 시청자 플레이어에 **참여** 아이콘이 노출됩니다.
 * 이벤트 종료 시에는 토글을 **OFF**합니다.
 
-② **달성 기준<span style={{ color: "red" }}>\*</span>** 
+② **달성 기준**<span style={{ color: "red" }}>\*</span>
 
 리워드를 지급하기 위한 시청 시간 기준을 설정합니다. (최소 1분 \~ 최대 60분까지 1분 단위로 설정 가능)
 
@@ -42,7 +42,7 @@ next:
 >
 > 이벤트 진행 중에는 **달성 기준**을 변경할 수 없습니다.
 
-③ **안내 메시지<span style={{ color: "red" }}>\*</span>** 
+③ **안내 메시지**<span style={{ color: "red" }}>\*</span>
 
 리워드 달성 시 시청자에게 노출할 축하/안내 메시지를 입력합니다. 해당 문구는 이벤트를 **ON** 한 뒤에만 저장 및 편집이 가능합니다. (최대 30자)
 
@@ -53,14 +53,16 @@ next:
 연결 방식은 두 가지입니다. 
 
 * **새 창으로 URL 연결 하기** : 입력한 URL로 새 창 이동해 리워드 관련 액션(ex. 쿠폰 받기)을 할 수 있습니다.(URL 최대 100자(200byte))
-* **플레이어의 바텀 시트(Bottom sheet)에 연결 하기** : 플레이어 내 바텀 시트에서 URL을 열어 이동 없이 진행합니다. 단, 이를 위해서는 모비두 담당자의 별도 설정이 필요합니다. [카카오톡 문의하기](https://accounts.kakao.com/login/?continue=http%3A%2F%2Fpf.kakao.com%2F_XxcDxhb%2Fchat#login)[E-mail 문의하기](mailto:csm@mobidoo.co.kr)
+* **플레이어의 바텀 시트(Bottom sheet)에 연결 하기** : 플레이어 내 바텀 시트에서 URL을 열어 이동 없이 진행합니다. 단, 이를 위해서는 [모비두 담당자](mailto:csm@mobidoo.co.kr)의 별도 설정이 필요합니다.
 
 <Image align="center" src="https://files.readme.io/049f28b-_____URL.png" />
 
-> 🚧 연결 URL의 바텀 시트 노출 기능 사용 시 유의 사항
->
-> * iframe의 경우, 리워드 연결 URL 입력 시 **https**를 필수로 입력해야 합니다.
-> * 호출 대상 웹사이트가 iframe 호출을 차단할 경우 빈 화면이 노출될 수 있으므로 사전 확인이 필요합니다.
+<Callout icon="⚠️" theme="warn">
+  ### 연결 URL의 바텀 시트 노출 기능 사용 시 유의 사항
+
+  * iframe의 경우, 리워드 연결 URL 입력 시 **https**를 필수로 입력해야 합니다.
+  * 호출 대상 웹사이트가 iframe 호출을 차단할 경우 빈 화면이 노출될 수 있으므로 사전 확인이 필요합니다.
+</Callout>
 
 > 📘
 >
@@ -108,9 +110,9 @@ next:
 
 리워드 이벤트의 참여자/달성자 데이터를 조회하고, 엑셀로 다운로드할 수 있습니다. (리워드 지급의 주체는 파트너사 입니다.)
 
-> 📘
->
-> 리워드 달성자를 조회할 때 파트너사에서 **[리워드 연동 API 가이드](https://docs.sauce.im/reference/%EB%A6%AC%EC%9B%8C%EB%93%9C-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0)**&#xB97C; 바탕으로 자체 연동하여 활용 할 수 있습니다.
+<Callout icon="📘" theme="info">
+  리워드 달성자를 조회할 때 파트너사에서 [리워드 연동 API 가이드](https://docs.sauce.im/reference/%EB%A6%AC%EC%9B%8C%EB%93%9C-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0)를 바탕으로 자체 연동하여 활용 할 수 있습니다.
+</Callout>
 
 * **라이브콘솔**
 
