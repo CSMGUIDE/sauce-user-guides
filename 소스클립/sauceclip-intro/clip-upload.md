@@ -93,7 +93,7 @@ next:
 링크 버튼을 설정하면, 업로드 화면의 클립 영상 항목에서 미리보기 할 수 있습니다.
 
 <Callout icon="📘" theme="info">
-  플레이어에 노출되는 버튼 형태(뱃지 또는 패널) 클립 컨피그 설정에서 조정할 수 있습니다. [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)에게 문의하세요.
+  플레이어에 노출되는 버튼 형태(뱃지 또는 패널) 클립 컨피그 설정에서 조정할 수 있습니다. [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 문의하세요.
 
     <Image src="https://files.readme.io/8d11e9ca4163fe482ea3cdc3e5a96804c0f3145be2eec8b08cd719ecc7436c72-.png" align="center" width="580px" />
 </Callout>
