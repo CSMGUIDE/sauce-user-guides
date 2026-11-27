@@ -515,7 +515,7 @@ body {
         <tr><td><code>최대 너비는 '1024' 이상의 값으로 설정해주세요.</code></td><td>1024 미만 값을 넘김</td><td>1024 이상으로 지정하거나 감싸는 요소의 폭을 제한합니다</td></tr>
         <tr><td><code>멤버ID를 설정해주세요.</code></td><td><code>memberId</code> 누락</td><td><a href="/docs/showroom-web-library-authentication" class="sl-link">사용자 인증</a>의 필수 파라미터를 넘깁니다</td></tr>
         <tr><td><code>닉네임을 설정해주세요.</code></td><td><code>nickname</code> 누락</td><td>닉네임을 넘깁니다</td></tr>
-        <tr><td><code>플랫폼은 'cafe24'로 설정해주세요.</code></td><td><code>setPlatform</code> 에 <code>'cafe24'</code> 가 아닌 값</td><td>카페24 몰이 아니면 호출하지 않습니다. 카페24 몰은 <a href="https://docs.sauce.im/docs/cafe24-saucelive-web-sdk" class="sl-link">카페24와 소스라이브 연동</a>에서 호출합니다</td></tr>
+        <tr><td><code>플랫폼은 'cafe24' 또는 'makeshop'으로 설정해주세요.</code></td><td><code>setPlatform</code> 에 <code>'cafe24'</code> · <code>'makeshop'</code> 이 아닌 값</td><td>카페24 · 메이크샵 몰이 아니면 호출하지 않습니다. 카페24 몰은 <a href="https://docs.sauce.im/docs/cafe24-saucelive-web-sdk" class="sl-link">카페24와 소스라이브 연동</a>에서 호출합니다</td></tr>
         <tr><td><code>플레이어 모달 표시 여부는 true 또는 false로 설정해주세요.</code></td><td><code>setPlayerModalEnabled</code> 에 불리언이 아닌 값</td><td>문자열 <code>'true'</code> 가 아니라 불리언 <code>true</code> 를 넘깁니다</td></tr>
       </tbody>
     </table>

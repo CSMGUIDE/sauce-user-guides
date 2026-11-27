@@ -494,7 +494,7 @@ body {
 
 <div class="section">
   <div class="section-title">모달 켜기</div>
-  <p class="section-sub"><code>setInit</code> 다음, <code>load</code> 앞에서 한 번 부릅니다.</p>
+  <p class="section-sub"><code>setInit</code> 다음, <code>load</code> 앞에서 한 번 부릅니다. 카페24 · 메이크샵 몰은 <code>setPlatform</code> 을 <code>setPlayerModalEnabled</code> 보다 먼저 부릅니다. 쇼룸이 웹 SDK 를 시작할 때 웹빌더 값을 함께 넘기기 때문입니다.</p>
   <div class="code-block">
     <div class="code-header">
       <span class="code-lang">javascript</span>
@@ -534,7 +534,7 @@ body {
     </table>
   </div>
   <div class="note-info">
-    📘 <span>모달을 열면 페이지 주소에 그 방송 · 클립의 쿼리가 붙고, 닫으면 지워집니다. 주소는 <code>history.replaceState</code> 로 바꾸므로 뒤로 가기 기록은 늘지 않습니다.</span>
+    📘 <span>모달을 열면 페이지 주소에 그 방송 · 클립의 쿼리가 붙고, 닫으면 지워집니다. 라이브는 웹 SDK 가 <code>slpBid</code>(큐레이션이면 <code>slpVcid</code> 도)를, 클립은 쇼룸이 <code>scpCid</code> · <code>scpCcid</code> 를 붙입니다. 이 쿼리가 든 주소로 들어오면 그 방송 · 클립이 모달로 열리고, 둘이 함께 있으면 라이브만 열립니다. 주소는 <code>history.replaceState</code> 로 바꾸므로 뒤로 가기 기록은 늘지 않습니다.</span>
   </div>
 </div>
 

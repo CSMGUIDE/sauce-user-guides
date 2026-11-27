@@ -588,7 +588,7 @@ body {
     <table class="param-table">
       <thead><tr><th>파라미터</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
       <tbody>
-        <tr><td>platform</td><td>String</td><td><span class="req">필수</span></td><td>몰의 웹빌더. 지금은 <code>'cafe24'</code> 만 받습니다.<br>다른 값이면 브라우저 콘솔에 <code>플랫폼은 'cafe24'로 설정해주세요.</code> 를 남기고 무시합니다.<br>카페24 몰은 <a href="https://docs.sauce.im/docs/cafe24-saucelive-web-sdk" class="sl-link">카페24와 소스라이브 연동</a>에서 호출합니다.</td></tr>
+        <tr><td>platform</td><td>String</td><td><span class="req">필수</span></td><td>몰의 웹빌더. <code>'cafe24'</code> 와 <code>'makeshop'</code> 을 받습니다.<br>다른 값이면 브라우저 콘솔에 <code>플랫폼은 'cafe24' 또는 'makeshop'으로 설정해주세요.</code> 를 남기고 무시합니다.<br>카페24 몰은 <a href="https://docs.sauce.im/docs/cafe24-saucelive-web-sdk" class="sl-link">카페24와 소스라이브 연동</a>에서 호출합니다.</td></tr>
       </tbody>
     </table>
   </div>

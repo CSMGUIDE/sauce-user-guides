@@ -569,7 +569,7 @@ next:
 ## 추가 테마
 
 <Callout icon="✅" theme="okay">
-  추가 테마의 설정 시 [모비두 담당자](mailto:csm_sol@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)에 문의해주세요.
+  추가 테마의 설정 시 [모비두 담당자](mailto:csm@mobidoo.co.kr) 또는 [카카오톡 채널](https://pf.kakao.com/_CKxeSG)에 문의해주세요.
 </Callout>
 
 **추가 테마**는 기본 테마와 다른 설정값을 갖는 테마를 최대 5개까지 확장하는 기능입니다.
