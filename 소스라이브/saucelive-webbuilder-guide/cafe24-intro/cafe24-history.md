@@ -33,11 +33,18 @@ next:
 
 | 챕터명                  | 날짜     | URL                                                                                                                        | 내용                                    | 버전   | 최종 |
 | :------------------- | :----- | :------------------------------------------------------------------------------------------------------------------------- | :------------------------------------ | :--- | :- |
-| 플레이어와 회원 연동          |        | [https://docs.sauce.im/docs/cafe24-saucelive-archive-v1-0](https://docs.sauce.im/docs/cafe24-saucelive-archive-v1-0)       | 초기 작성, 고객사 공유                         | V1.0 | ❌  |
-|                      | 251028 | [\<https://docs.sauce.im/docs/cafe24-saucelive>](https://docs.sauce.im/docs/cafe24-saucelive)                              | 스크립트 변경으로 인한 업데이트                     | V1.1 | ✅  |
-| 플레이어 페이지 개선 (마이그레이션) |        | [https://docs.sauce.im/docs/cafe24-saucelive-migration](https://docs.sauce.im/docs/cafe24-saucelive-migration)             | 플레이어 회원 연동(V1.1)건으로 인한 기존 고객 업데이트 가이드 | V1.0 | ✅  |
+| 플레이어와 회원 연동          |        | cafe24-saucelive-archive-v1-0 (삭제)       | 초기 작성, 고객사 공유                         | V1.0 | ❌  |
+|                      | 251028 | cafe24-saucelive (삭제)                              | 스크립트 변경으로 인한 업데이트                     | V1.1 | ❌  |
+|  | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |
+| 플레이어 페이지 개선 (마이그레이션) |        | cafe24-saucelive-migration (삭제)             | 플레이어 회원 연동(V1.1)건으로 인한 기존 고객 업데이트 가이드 | V1.0 | ❌  |
+|  | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |
 |                      |        |                                                                                                                            |                                       |      |    |
-| 플레이어 플로팅 구현          |        | [https://docs.sauce.im/docs/cafe24-saucelive-custom-floating](https://docs.sauce.im/docs/cafe24-saucelive-custom-floating) | 플로팅 구현을 위한 가이드                        | V1.0 | ✅  |
+| 플레이어 플로팅 구현          |        | cafe24-saucelive-custom-floating (삭제) | 플로팅 구현을 위한 가이드                        | V1.0 | ❌  |
+|  | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |
+|  |  |  |  |  |  |
+| 플레이어와 쇼룸 설치 | 261118 | [https://docs.sauce.im/docs/cafe24-saucelive-web-sdk](https://docs.sauce.im/docs/cafe24-saucelive-web-sdk) | 웹 SDK(새 플레이어 설치 코드) 설치 가이드(쇼룸 모달) | V1.0 | ✅ |
+| 카페24와 소스라이브 연동 (웹 SDK · 플레이어 페이지) | 261118 | [https://docs.sauce.im/docs/cafe24-saucelive-web-sdk-player-page](https://docs.sauce.im/docs/cafe24-saucelive-web-sdk-player-page) | 웹 SDK 설치 가이드(플레이어 페이지) | V1.0 | ✅ |
+| 카페24와 소스라이브 연동 (웹 SDK · 쇼룸 · 플레이어 페이지) | 261118 | [https://docs.sauce.im/docs/cafe24-saucelive-web-sdk-showroom-player-page](https://docs.sauce.im/docs/cafe24-saucelive-web-sdk-showroom-player-page) | 웹 SDK 설치 가이드(쇼룸 + 플레이어 페이지) | V1.0 | ✅ |
 |                      |        |                                                                                                                            |                                       |      |    |
 | 앱 설치와 상품 연동          |        | [https://docs.sauce.im/docs/cafe24-product](https://docs.sauce.im/docs/cafe24-product)                                     |                                       | V1.0 | ✅  |
 |                      |        |                                                                                                                            |                                       |      |    |
@@ -45,7 +52,8 @@ next:
 |                      |        |                                                                                                                            |                                       |      |    |
 | 쿠폰 설정                |        | [https://docs.sauce.im/docs/cafe24-coupon](https://docs.sauce.im/docs/cafe24-coupon)                                       |                                       | V1.0 | ✅  |
 |                      |        |                                                                                                                            |                                       |      |    |
-| 연동 시 상세 기능           |        | [https://docs.sauce.im/docs/cafe24-easy-integration-guide](https://docs.sauce.im/docs/cafe24-easy-integration-guide)       |                                       | V1.0 | ✅  |
+| 연동 시 상세 기능           |        | cafe24-easy-integration-guide (삭제)       |                                       | V1.0 | ❌  |
+|  | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |
 |                      |        |                                                                                                                            |                                       |      |    |
 | 모아보기 연동              |        | [https://docs.sauce.im/docs/cafe24-collection](https://docs.sauce.im/docs/cafe24-collection)                               |                                       | V1.0 | ✅  |
 |                      |        |                                                                                                                            |                                       |      |    |

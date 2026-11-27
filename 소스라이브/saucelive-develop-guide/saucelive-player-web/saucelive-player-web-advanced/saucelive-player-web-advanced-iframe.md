@@ -407,7 +407,7 @@ body {
 
 <div class="note-limit">
   ❗ <span><strong>신규 연동을 시작한다면 이 페이지는 적합하지 않습니다.</strong><br>
-  소스라이브는 <a class="sl-link" href="/docs/saucelive-player-web-library-installation">라이브러리 연동</a> 또는 <a class="sl-link" href="/docs/saucelive-player-web-url">URL 연동</a>을 권장합니다. 이 가이드는 기존에 iframe 방식으로 구현된 환경에서 주의사항과 제약을 안내하는 참고 문서입니다.</span>
+  소스라이브는 <a class="sl-link" href="/docs/saucelive-player-web-library-installation">라이브러리 연동</a>(소스라이브 플레이어 웹 SDK 설치) 또는 <a class="sl-link" href="/docs/saucelive-player-web-url">URL 연동</a>을 권장합니다. 이 가이드는 기존에 iframe 방식으로 구현된 환경에서 주의사항과 제약을 안내하는 참고 문서입니다.</span>
 </div>
 
 <!-- 1. 기본 삽입 -->
@@ -440,7 +440,7 @@ body {
 <!-- 2. 성능 최적화 -->
 <div class="section">
   <div class="section-title">성능 최적화 및 로딩 지연 방지</div>
-  <p class="section-sub">플레이어 진입 시 초기 빈 화면·로딩 지연을 줄이기 위한 세 가지 권장 사항입니다.</p>
+  <p class="section-sub">진입 시 빈 화면·로딩 지연을 줄이는 세 가지 권장 사항입니다.</p>
 
   <!-- 2-1. 중첩 iframe -->
   <div class="subsection">
@@ -511,7 +511,7 @@ body {
 <!-- 3. 브릿지 이벤트 통신 -->
 <div class="section">
   <div class="section-title">양방향 통신 (브릿지 이벤트)</div>
-  <p class="section-sub">플레이어의 닫기, 상품 클릭 등 이벤트를 부모 페이지에서 처리하려면 <code>message</code> 리스너를 등록해야 합니다. iframe 환경에서도 동일한 방식으로 동작합니다.</p>
+  <p class="section-sub">플레이어의 닫기, 상품 클릭 등 이벤트를 부모 페이지에서 처리하려면 <code>message</code> 리스너를 등록해야 합니다.</p>
 
   <div class="code-block">
     <div class="code-header">
@@ -538,7 +538,7 @@ body {
   </div>
 
   <div class="note-info">
-    📘 <span>이벤트 목록과 데이터 구조는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에 있습니다.</span>
+    📘 <span>부모 페이지가 받는 <code>key</code>와 <code>params</code>는 브릿지 이벤트 레퍼런스의 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload#sl-webview-names">앱 웹뷰 이름</a> 표에 있습니다.</span>
   </div>
 </div>
 
@@ -572,14 +572,14 @@ body {
 <!-- 브라우저 제약사항 -->
 <div class="section">
   <div class="section-title">브라우저 환경별 제약사항</div>
-  <p class="section-sub">iframe 방식은 브라우저 보안 정책의 영향을 직접 받습니다. 아래 제약사항이 적용됩니다.</p>
+  <p class="section-sub">iframe 방식은 브라우저 보안 정책의 영향을 직접 받습니다.</p>
 
   <div class="limit-list">
     <div class="limit-card">
       <div class="limit-icon">🍪</div>
       <div class="limit-body">
         <div class="limit-title">서드파티 쿠키 차단 (ITP)<span class="limit-tag">iOS Safari</span></div>
-        <div class="limit-desc">iOS Safari는 크로스 오리진 iframe 내 서드파티 쿠키를 기본으로 차단합니다. 플레이어가 쿠키 기반으로 로그인 세션·사용자 상태를 유지하는 경우, iOS 환경에서는 해당 정보가 저장되지 않아 매 접속 시 인증이 초기화될 수 있습니다.</div>
+        <div class="limit-desc">iOS Safari는 크로스 오리진 iframe 내 서드파티 쿠키를 기본으로 차단합니다. 플레이어가 쿠키 기반으로 로그인 세션·사용자 상태를 유지하는 경우, 해당 정보가 저장되지 않아 매 접속 시 인증이 초기화될 수 있습니다.</div>
       </div>
     </div>
     <div class="limit-card">

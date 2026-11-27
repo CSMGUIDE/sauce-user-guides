@@ -8,11 +8,10 @@ metadata:
   description: B
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: 라이브-만들기
+    - slug: live-scheduling-intro
       title: 라이브 편성하기
+      type: basic
 ---
 라이브에서 판매할 상품을 등록하거나 클립에 연결할 상품을 등록합니다.
 

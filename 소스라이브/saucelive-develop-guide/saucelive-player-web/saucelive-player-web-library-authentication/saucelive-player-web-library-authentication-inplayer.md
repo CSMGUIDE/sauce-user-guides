@@ -676,7 +676,7 @@ input[type="radio"] { display: none; }
         </div>
 
         <div class="note-info" style="margin-top:16px;">
-          📘 <span><strong>개발 코드가 필요하지 않습니다.</strong> 다른 인증 방식(<code>setMemberObject</code>, <code>setMemberToken</code>)을 호출하지 않아도 플레이어가 자동으로 로그인 모달을 처리합니다. 기존 연동 코드 변경 없이 고객성공팀을 통한 설정만으로 활성화됩니다.</span>
+          📘 <span><strong>개발 코드가 필요하지 않습니다.</strong> 다른 인증 방식(<code>init</code> 옵션 <code>auth</code>, <code>logIn</code> · <code>logInMember</code> 명령)을 쓰지 않아도 플레이어가 자동으로 로그인 모달을 처리합니다. 설치 코드 변경 없이 고객성공팀을 통한 설정만으로 활성화됩니다.</span>
         </div>
       </div>
 

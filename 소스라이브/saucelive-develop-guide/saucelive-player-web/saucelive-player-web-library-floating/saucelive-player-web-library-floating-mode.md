@@ -463,24 +463,24 @@ input[type="radio"] { display: none; }
 <div class="page-meta">
     <div class="meta-chip"><span>⏱</span> 예상 소요 시간: 5분</div>
     <div class="meta-chip"><span>📋</span> 사전 조건: <a class="sl-link" href="/docs/saucelive-player-web-library-floating">플로팅 플레이어</a> 개요 확인</div>
-    <div class="meta-chip"><span>🔧</span> <strong>필수 단계</strong> — <code>type</code> 은 생략할 수 없습니다</div>
+    <div class="meta-chip"><span>🔧</span> <span style="font-size:inherit;"><strong>필수 단계</strong> — 플로팅을 쓰려면 <code style="white-space:nowrap;">floating.type</code> 을 넣으세요</span></div>
 </div>
 
 <!-- 플로팅 모드 선택 -->
 <div class="section" id="sl-floating-mode">
   <div class="section-title">플로팅 모드 선택</div>
-  <p class="section-sub"><code>setFloatingType()</code>의 <code>type</code> 값으로 모드를 선택합니다.<br>
-  <code>type</code> 은 <strong>필수</strong>이고, 나머지 파라미터는 모두 선택입니다.</p>
+  <p class="section-sub">설치 코드 <code>init</code>의 <code>floating.type</code>으로 모드를 선택합니다.<br>
+  플로팅을 쓰려면 <code>floating.type</code> 은 <strong>필수</strong>이고, 나머지 옵션은 선택입니다.</p>
 
   <div class="fl-cmp-scroll">
     <table class="fl-cmp">
       <thead><tr><th>비교 항목</th><th>📌 기본 플로팅 <code>basic</code></th><th>📜 스크롤 플로팅 <code>scroll</code></th></tr></thead>
       <tbody>
-        <tr><td>등장 시점</td><td>페이지 로드 시 바로 플로팅 플레이어로 표시</td><td>임베드된 플레이어를 지나 스크롤할 때 플로팅으로 전환</td></tr>
-        <tr><td>전제 조건</td><td>일반 플레이어 영역이 없어도 됨</td><td>페이지에 일반 플레이어가 임베드되어 있어야 자연스러움</td></tr>
-        <tr><td>닫기 버튼</td><td>사라진 뒤 재접속 시 다시 노출</td><td>사라진 뒤 원래 위치로 스크롤하면 다시 생성</td></tr>
-        <tr><td>확대 버튼</td><td>기본 플레이어 링크로 이동</td><td>플레이어 위치(최상단)로 스크롤</td></tr>
-        <tr><td>위치 이동(드래그)</td><td>가능 — 드래그 후 가까운 모서리로 자동 정렬</td><td>불가 — 지정한 위치에 고정</td></tr>
+        <tr><td>등장 시점</td><td>페이지 로드 시 바로 플로팅(재생 시작 때 보임)</td><td>플레이어 컨테이너를 지나 스크롤하면 플로팅, 다시 보이면 컨테이너에 표시</td></tr>
+        <tr><td>전제 조건</td><td>컨테이너가 없어도 됨</td><td>컨테이너가 있어야 함(<code>&lt;span&gt;</code> 등이면 높이를 줌)</td></tr>
+        <tr><td>닫기 버튼</td><td>플레이어를 닫음</td><td>플레이어를 닫지 않고 컨테이너로 돌려보냄</td></tr>
+        <tr><td>확대 버튼</td><td>방송을 모달로 크게 보여 줌</td><td>컨테이너 위치로 스크롤</td></tr>
+        <tr><td>위치 이동(드래그)</td><td>가능 — 모서리 가까이 놓으면 붙음</td><td>가능 — 같음</td></tr>
         <tr><td>추천 상황</td><td>플로팅을 단독으로 사용하거나, 라이브 링크를 공유해 바로 시청하게 할 때</td><td>상세페이지에 플레이어가 있고, 스크롤로 지나쳐도 시청을 유지하고 싶을 때</td></tr>
       </tbody>
     </table>
@@ -489,7 +489,7 @@ input[type="radio"] { display: none; }
   <div class="mode-cards">
     <div class="mode-card">
       <h3>📌 기본 플로팅 <code style="font-size:.78rem;">type: 'basic'</code></h3>
-      <p>페이지 로드 시 바로 플로팅 플레이어 형태로 나타납니다.</p>
+      <p>페이지 로드 시 바로 플로팅으로 나타납니다.</p>
       <div class="mode-figure" style="margin:6px 0 14px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);">
       <svg viewBox="34 50 692 410" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;" font-family="'Pretendard', -apple-system, sans-serif" role="img" aria-label="기본 플로팅: 페이지 로드 시 우하단에 플로팅 플레이어가 바로 나타나는 모습">
         <rect x="40" y="56" width="680" height="398" rx="12" fill="#ffffff" stroke="#e8edf3" stroke-width="1.5"/>
@@ -522,18 +522,18 @@ input[type="radio"] { display: none; }
       </svg>
       </div>
       <ul class="mode-behavior">
-        <li>닫기 버튼: 플로팅 플레이어가 사라지며, 재접속 시 다시 노출됩니다.</li>
-        <li>확대 버튼: 기본 플레이어 링크로 리다이렉트됩니다.</li>
+        <li>닫기 버튼: 플레이어를 닫음</li>
+        <li>확대 버튼: 모달로 크게 보기</li>
       </ul>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:.8rem;color:var(--text-light);font-weight:700;letter-spacing:.3px;text-transform:uppercase;">이런 상황에 적합</div>
       <ul class="mode-behavior" style="margin-top:6px;">
-        <li>별도 일반 플레이어 영역 없이 플로팅만 단독으로 사용할 때</li>
+        <li>컨테이너 없이 플로팅만 단독으로 사용할 때</li>
         <li>라이브 링크를 공유해 바로 플로팅으로 시청하게 할 때</li>
       </ul>
     </div>
     <div class="mode-card">
       <h3>📜 스크롤 플로팅 <code style="font-size:.78rem;">type: 'scroll'</code></h3>
-      <p>플레이어가 화면에서 보이지 않을 때 스크롤 이벤트에 따라 플로팅 형태로 전환됩니다.</p>
+      <p>컨테이너가 화면에서 벗어나면 플로팅으로 전환됩니다.</p>
       <div class="mode-figure" style="margin:6px 0 14px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);">
       <svg viewBox="34 50 692 410" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;" font-family="'Pretendard', -apple-system, sans-serif" role="img" aria-label="스크롤 플로팅: 임베드된 플레이어를 지나 스크롤하면 우하단 플로팅으로 전환되는 모습">
         <defs>
@@ -589,12 +589,12 @@ input[type="radio"] { display: none; }
       </svg>
       </div>
       <ul class="mode-behavior">
-        <li>닫기 버튼: UI가 사라지지만 원래 위치로 스크롤 시 다시 생성됩니다.</li>
-        <li>확대 버튼: 최상단 위치로 스크롤을 올려줍니다.</li>
+        <li>닫기 버튼: 컨테이너로 돌려보냄</li>
+        <li>확대 버튼: 컨테이너로 스크롤</li>
       </ul>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:.8rem;color:var(--text-light);font-weight:700;letter-spacing:.3px;text-transform:uppercase;">이런 상황에 적합</div>
       <ul class="mode-behavior" style="margin-top:6px;">
-        <li>자사몰 페이지에 일반 플레이어가 이미 임베드되어 있을 때</li>
+        <li>자사몰 페이지에 컨테이너를 둘 때</li>
         <li>사용자가 스크롤해 플레이어를 지나쳐도 시청을 유지시키고 싶을 때</li>
       </ul>
     </div>
@@ -605,9 +605,11 @@ input[type="radio"] { display: none; }
       <span class="code-lang">JavaScript — 기본 플로팅</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
-    <pre>window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-window.SauceLiveLib.<span class="fn">setFloatingType</span>({ <span class="k">type</span>: <span class="s">'basic'</span> });
-window.SauceLiveLib.<span class="fn">load</span>();</pre>
+    <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+  <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+  <span class="k">broadcastId</span>: <span class="s">'라이브 ID'</span>,
+  <span class="k">floating</span>: { <span class="k">type</span>: <span class="s">'basic'</span> }
+});</pre>
   </div>
 
   <div class="code-block">
@@ -615,9 +617,16 @@ window.SauceLiveLib.<span class="fn">load</span>();</pre>
       <span class="code-lang">JavaScript — 스크롤 플로팅</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
-    <pre>window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-window.SauceLiveLib.<span class="fn">setFloatingType</span>({ <span class="k">type</span>: <span class="s">'scroll'</span> });
-window.SauceLiveLib.<span class="fn">load</span>();</pre>
+    <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+  <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+  <span class="k">broadcastId</span>: <span class="s">'라이브 ID'</span>,
+  <span class="k">floating</span>: { <span class="k">type</span>: <span class="s">'scroll'</span> }
+});
+<span class="c">// body 에 플레이어 컨테이너 &lt;div id="saucelive-player"&gt;&lt;/div&gt; 가 있어야 합니다</span></pre>
+  </div>
+
+  <div class="note-info">
+    📘 <span><code>floating.type</code> 을 넣지 않으면(<code>'none'</code>) 컨테이너에 띄우고 작은 창으로 전환하지 않습니다. 컨테이너가 없는 페이지는 <a class="sl-link" href="/docs/saucelive-player-web-library-payload#sl-floating">파라미터 레퍼런스 — floating 옵션</a>을 보세요.</span>
   </div>
 </div>
 

@@ -8,7 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
+  pages:
+    - slug: liveconsole-event-reward
+      title: 이벤트 - 리워드
+      type: basic
 ---
 <Callout icon="📌" theme="error">
   ### 비회원이 이벤트에 참여하려면 전화번호 또는 이메일 중 하나는 반드시 수집해야 합니다.

@@ -8,7 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
+  pages:
+    - slug: live-list-edit
+      title: 라이브 수정과 관리
+      type: basic
 ---
 <br />
 

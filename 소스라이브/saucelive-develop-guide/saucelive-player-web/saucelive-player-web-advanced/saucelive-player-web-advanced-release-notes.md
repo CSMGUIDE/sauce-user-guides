@@ -1,6 +1,6 @@
 ---
 title: 릴리즈 노트
-excerpt: '소스라이브 플레이어 Web 라이브러리 버전별 변경 이력입니다. 새 버전을 적용하기 전에 주요 변경 사항을 확인하세요.'
+excerpt: '소스라이브 플레이어 웹 SDK와 구형 라이브러리(`SauceLiveLib.js`)의 버전별 변경 이력입니다. 웹 SDK는 설치 코드를 고치지 않아도 새 버전이 적용되므로, 바뀐 동작을 아래 기록에서 확인하세요.'
 icon: 📝
 deprecated: false
 hidden: false
@@ -228,6 +228,30 @@ body {
 .d-str { color: var(--code-string); }
 .d-cmt { color: #64748b; font-style: italic; }
 
+/* ── 묶음 제목 · 참고 콜아웃 (다른 페이지의 같은 컴포넌트) ── */
+.section-title {
+  font-size: 1.1rem; font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px; height: 18px;
+  background: var(--brand);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.note-info {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 8px;
+  background: var(--dev-light); border: 1px solid rgba(99,102,241,.18);
+  font-size: .88rem; color: var(--text-mid);
+  margin-top: 16px; line-height: 1.65;
+}
+.note-info strong { color: var(--dev); }
+
 /* ── 업그레이드 가이드 배너 ── */
 .upgrade-banner {
   margin-top: 8px;
@@ -333,20 +357,156 @@ body {
 <body>
 <div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 <div class="page-meta">
-    <span class="meta-chip">🌐 최신 버전: v1.13.0</span>
-    <span class="meta-chip">📅 2026-08-26</span>
+    <span class="meta-chip">🌐 웹 SDK 최신: v1.5.0 · 2026-11-24</span>
+    <span class="meta-chip">📦 구형 라이브러리 마지막 기록: v1.13.0 · 2026-08-26</span>
   </div>
 
 
 
-
+<div class="section-title">소스라이브 플레이어 웹 SDK</div>
 <div class="changelog">
 
   <div class="version-block latest">
     <div class="version-meta">
+      <div class="version-num">웹 SDK v1.5.0</div>
+      <div class="version-date">2026-11-24</div>
+      <span class="version-badge badge-latest">Latest</span>
+    </div>
+    <div class="version-content">
+      <div class="version-title">컨테이너가 있는 페이지로 들어오면 방송이 컨테이너로 옮겨 뜸</div>
+      <div class="note-info" style="margin:0 0 10px;">📘 <span>1.3.1 · 1.3.2 · 1.4.0의 변경은 운영에 따로 나가지 않고 1.5.0과 함께 나갔습니다.</span></div>
+      <div class="change-list">
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-changed">변경</span>
+            <span class="change-text">
+              플로팅으로 보던 방송이 컨테이너가 있는 페이지에서 컨테이너로 옮겨 뜸
+              <span class="sub">플로팅 플레이어로 방송을 보던 시청자가 컨테이너가 있는 페이지에 들어오면, 방송이 컨테이너로 옮겨 뜹니다. 지금까지는 플로팅으로 남고 컨테이너는 비어 있었습니다. 옮길 때 플레이어를 다시 불러오므로 영상이 1~3초 멈춥니다. 끊기지 않는 플로팅을 켠 몰에서는 시청자가 그 탭에서 처음 들어가는 컨테이너 페이지를 한 번 더 불러오고, 그 뒤 뒤로 · 앞으로 가기도 페이지를 새로 불러옵니다. 방문 수 집계 도구에 그 페이지가 두 번 잡힐 수 있습니다. 옵션 · 명령 · 이벤트는 바뀌지 않습니다.</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-new">NEW</span>
+            <span class="change-text">
+              닫은 방송을 다시 띄우는 페이지 — <code>reopenClosedPathList</code>
+              <span class="sub">적은 페이지에서 컨테이너의 방송을 닫고 나가면 주소창의 방송 쿼리를 남겨, 뒤로 가기로 돌아올 때 그 방송이 컨테이너에 다시 뜹니다. 이 페이지에서는 플로팅이나 모달을 닫고 새로고침해도 라이브 중인 방송이 다시 뜹니다. 브라우저가 뒤로 가기 캐시로 화면을 되살리면 다시 띄우지 않습니다. 방송이 페이지 본문인 페이지에만 넣으세요. <a class="sl-link" href="/docs/saucelive-player-web-library-payload#sl-options">라이브러리 파라미터 레퍼런스</a></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-changed">변경</span>
+            <span class="change-text">
+              <code>open</code> 바로 뒤에 부른 <code>setPosition</code>은 연결을 기다리지 않고 위치를 바꿈
+              <span class="sub">컨테이너가 있는 페이지에서 <code>open</code> 뒤 <code>setPosition('inline')</code>을 부르면 모달이 먼저 보이지 않고 처음부터 컨테이너에 뜹니다. 조건은 <code>open</code> 앞과 <code>open</code> · <code>setPosition</code> 사이에 다른 명령이 없는 것입니다(이벤트 등록 <code>on</code>은 세지 않습니다). 위치는 먼저 바뀌어도 명령의 성공 · 실패는 플레이어 연결이 끝난 뒤에 정해집니다. 이때 <code>positionChange</code> 이벤트가 <code>open</code> · <code>ready</code>보다 먼저 올 수 있습니다. <a class="sl-link" href="/docs/saucelive-player-web-library-payload#sl-commands">라이브러리 파라미터 레퍼런스</a></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-fixed">수정</span>
+            <span class="change-text">
+              처음 부른 <code>open</code> 명령에 <code>open</code> 이벤트가 두 번 오던 문제
+              <span class="sub">플레이어를 띄우려고 처음 부른 <code>open</code> 명령에는 <code>open</code> 이벤트가 연결이 끝났을 때 한 번만 옵니다. <code>open</code>보다 앞서 다른 명령(<code>on</code>은 빼고)을 부르지 않았을 때입니다.</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-improved">개선</span>
+            <span class="change-text">
+              비어 있는 컨테이너를 숨겨도 방송이 뜸
+              <span class="sub">비어 있는 컨테이너 자체를 숨겨도(<code>#saucelive-player:empty { display: none; }</code>) Safari에서 방송이 컨테이너에 뜹니다. Chrome과 삼성 인터넷은 전에도 떴습니다. 컨테이너에 너비가 있어야 하고, 내용으로 너비가 정해지는 컨테이너(<code>inline-block</code>, 너비 없는 flex 자식)와 컨테이너를 감싼 요소를 숨긴 경우는 지금처럼 보이지 않습니다.</span>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="version-block">
+    <div class="version-meta">
+      <div class="version-num">웹 SDK v1.3.0</div>
+      <div class="version-date">2026-11-18</div>
+    </div>
+    <div class="version-content">
+      <div class="version-title">소스라이브 플레이어 웹 SDK 공개</div>
+      <div class="change-list">
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-new">NEW</span>
+            <span class="change-text">
+              설치 코드 3줄 — <code>SauceLive.Player('init', { partnerId })</code>
+              <span class="sub">설치 주소(<code>https://player.sauceflex.com/static/web-sdk/saucelive-player.min.js</code>)에 버전이 없습니다. 웹 SDK 버전이 바뀌어도 설치 코드는 고치지 않습니다. <a class="sl-link" href="/docs/saucelive-player-web-library-installation">라이브러리 설치</a></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-new">NEW</span>
+            <span class="change-text">
+              <code>on</code> 이벤트와 Promise를 돌려주는 명령
+              <span class="sub">모든 호출은 <code>SauceLive.Player('이름', 인자)</code> 꼴입니다. 이벤트는 <code>SauceLive.Player('on', 이벤트 이름, 처리 함수)</code>로 받습니다. <a class="sl-link" href="/docs/saucelive-player-web-library-payload">라이브러리 파라미터 레퍼런스</a></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-new">NEW</span>
+            <span class="change-text">
+              오류 코드 19개
+              <span class="sub"><code>error</code> 이벤트와 명령의 Promise 실패로 받습니다. <a class="sl-link" href="/docs/saucelive-player-web-advanced-errors">에러 가이드</a></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-changed">변경</span>
+            <span class="change-text">
+              공유 주소와 주소창의 방송 쿼리 — <code>slpBid</code>
+              <span class="sub">방송을 열면 주소창 주소에 <code>slpBid</code>(큐레이션이면 <code>slpVcid</code>)가 붙고, 닫으면 빠집니다. 공유 경로 <code>share</code>는 <code>target</code>과 상관없이 <code>slpBid</code>를 붙입니다. 옛 쇼룸 쿼리(<code>ssBid</code> · <code>ssVcid</code>)가 든 주소는 열리지 않습니다. <a class="sl-link" href="/docs/saucelive-player-web-library-payload#sl-options">라이브러리 파라미터 레퍼런스</a></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="change-item">
+          <div class="change-header">
+            <span class="change-tag tag-changed">변경</span>
+            <span class="change-text">
+              구형 라이브러리가 같은 페이지에 있으면 웹 SDK가 멈춤 — <code>LEGACY_MODULE_PRESENT</code>
+              <span class="sub">구형 코드가 남은 페이지에서는 웹 SDK가 플레이어를 띄우지 않고 멈추며, <code>error</code> 이벤트로 <code>LEGACY_MODULE_PRESENT</code>를 한 번 보냅니다. 구형 코드를 모든 페이지에서 지운 뒤 설치하세요. <a class="sl-link" href="/docs/saucelive-player-web-library-installation#sl-legacy-migration">구형 라이브러리에서 옮기기</a></span>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.changelog 웹 SDK -->
+
+<div class="section-title" style="margin-top:24px;">구형 라이브러리 (<code>SauceLiveLib.js</code>)</div>
+<div class="note-info" style="margin:12px 0 16px;">
+  📘 <span>아래는 구형 라이브러리의 변경 이력입니다. 구형 라이브러리를 쓰는 몰은 구형 코드를 모두 지운 뒤 웹 SDK를 설치하세요. <a class="sl-link" href="/docs/saucelive-player-web-library-installation#sl-legacy-migration">구형 라이브러리에서 옮기기</a></span>
+</div>
+<div class="changelog">
+
+  <div class="version-block">
+    <div class="version-meta">
       <div class="version-num">v1.13.0</div>
       <div class="version-date">2026-08-26</div>
-      <span class="version-badge badge-latest">Latest</span>
+      <span class="version-badge badge-minor">Minor</span>
     </div>
     <div class="version-content">
       <div class="version-title">로그아웃 처리</div>
@@ -642,7 +802,7 @@ body {
             <span class="change-tag tag-new">NEW</span>
             <span class="change-text">
               플로팅 컨트롤에 <code>data-action</code> 속성 추가
-              <span class="sub">플로팅 닫기·확대·음소거·재생 버튼에 <code>data-action</code>을 부여해 Adobe Analytics 등으로 인터랙션을 태깅할 수 있습니다. 자세한 내용은 <a class="sl-link" href="/docs/saucelive-player-web-library-floating">플로팅 플레이어</a>에 있습니다.</span>
+              <span class="sub">플로팅 닫기·확대·음소거·재생 버튼에 <code>data-action</code>을 부여해 Adobe Analytics 등으로 인터랙션을 태깅할 수 있습니다.</span>
             </span>
           </div>
         </div>

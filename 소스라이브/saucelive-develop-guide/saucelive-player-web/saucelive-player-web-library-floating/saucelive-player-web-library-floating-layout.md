@@ -469,15 +469,14 @@ input[type="radio"] { display: none; }
 <!-- 작은 창 UI 레이아웃 -->
 <div class="section" id="sl-floating-layout">
   <div class="section-title">작은 창 UI 레이아웃</div>
-  <p class="section-sub">플로팅 플레이어 위에 <strong>무엇을 그릴지</strong>를 <code>layout.type</code>으로 선택합니다. 시청 제어 버튼을 그대로 노출하는 <code>control</code>과, LIVE 뱃지만 얹어 최소한으로 노출하는 <code>badge</code> 두 가지입니다.<br>
-  <code>layout</code> 은 선택 항목이고, 생략하면 <code>control</code> 로 동작합니다.</p>
+  <p class="section-sub">플로팅 플레이어 위에 <strong>무엇을 그릴지</strong>를 <code>floating.layout.type</code>으로 선택합니다. 시청 제어 버튼을 그대로 노출하는 <code>control</code>과, LIVE 뱃지만 얹어 최소한으로 노출하는 <code>badge</code> 두 가지입니다.</p>
 
   <div class="note-info">
-    📘 <span><strong>기본값은 <code>control</code>이라 기존 코드는 그대로 두어도 동작이 바뀌지 않습니다.</strong> 뱃지형이 필요할 때만 <code>layout</code>을 추가하세요.</span>
+    📘 <span>뱃지형이 필요할 때만 <code>layout</code>을 추가하세요.</span>
   </div>
 
   <div class="mode-figure" style="margin:8px 0 18px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);">
-  <svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;" font-family="'Pretendard', -apple-system, sans-serif" role="img" aria-label="컨트롤형은 닫기·음소거·확대 3개 버튼이 작은 창 위에 표시되고 영상을 탭하면 재생·일시정지, 뱃지형은 좌상단 LIVE 뱃지와 컨테이너 밖으로 걸친 우상단 닫기 버튼만 표시되고 영상을 탭하면 전체화면으로 전환된다">
+  <svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;" font-family="'Pretendard', -apple-system, sans-serif" role="img" aria-label="컨트롤형은 확대·음소거·닫기 3개 버튼이 작은 창 위에 표시되고, 뱃지형은 좌상단 LIVE 뱃지와 우상단 닫기 버튼만 표시되고 영상을 누르면 모달로 크게 열린다">
     <rect x="0" y="0" width="660" height="300" fill="var(--surface)"/>
 
     <!-- 컨트롤형 -->
@@ -492,10 +491,8 @@ input[type="radio"] { display: none; }
       <g transform="translate(77.5,13.5) scale(0.5417)"><path d="M12 13.1799L4.35198 21L3 19.6176L10.648 11.7975L3.39616 4.3824L4.74814 3L12 10.4151L19.2519 3L20.6038 4.3824L13.352 11.7975L21 19.6176L19.648 21L12 13.1799Z" fill="#ffffff"/></g>
       <circle cx="53" cy="88" r="12" fill="#3a465e"/>
       <path d="M35 128 a18 17 0 0 1 36 0 Z" fill="#3a465e"/>
-      <circle cx="53" cy="88" r="17" fill="rgba(255,255,255,0.14)"/>
-      <path d="M48 81 L48 95 L60 88 Z" fill="#ffffff"/>
     </g>
-    <text x="165" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-mid)">버튼 3개 · 영상 탭 → 재생/일시정지</text>
+    <text x="165" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-mid)">확대 · 음소거 · 닫기 버튼</text>
     <text x="165" y="258" text-anchor="middle" font-size="11" fill="var(--text-light)">layout.buttonList 로 버튼 구성 변경</text>
 
     <!-- 구분선 -->
@@ -509,10 +506,10 @@ input[type="radio"] { display: none; }
       <text x="25" y="20" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">LIVE</text>
       <circle cx="53" cy="88" r="12" fill="#3a465e"/>
       <path d="M35 128 a18 17 0 0 1 36 0 Z" fill="#3a465e"/>
-      <circle cx="101" cy="5" r="12" fill="rgba(0,0,0,0.6)" stroke="var(--surface)" stroke-width="1.5"/>
-      <g transform="translate(94.5,-1.5) scale(0.7222)"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>
+      <circle cx="88" cy="18" r="11" fill="rgba(0,0,0,0.45)"/>
+      <g transform="translate(81.5,11.5) scale(0.7222)"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>
     </g>
-    <text x="495" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-mid)">LIVE 뱃지 + 닫기 · 영상 탭 → 전체화면</text>
+    <text x="495" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-mid)">LIVE 뱃지 + 닫기 · 누르면 모달로 크게</text>
     <text x="495" y="258" text-anchor="middle" font-size="11" fill="var(--text-light)">layout.badgeImageUrl 로 뱃지 이미지 교체</text>
   </svg>
   </div>
@@ -522,10 +519,10 @@ input[type="radio"] { display: none; }
       <thead><tr><th>비교 항목</th><th>🎛 컨트롤형 <code>control</code> (기본)</th><th>🔴 뱃지형 <code>badge</code></th></tr></thead>
       <tbody>
         <tr><td>작은 창 위에</td><td>닫기·음소거·확대 버튼</td><td>LIVE 뱃지 + 닫기(×) 버튼</td></tr>
-        <tr><td>영상을 탭하면</td><td>재생 / 일시정지</td><td><strong>전체화면으로 전환</strong></td></tr>
-        <tr><td>버튼 구성 변경</td><td>가능 (<code>layout.buttonList</code>)</td><td>불가 — 버튼이 없는 구성</td></tr>
+        <tr><td>영상을 탭하면</td><td>기본은 재생 유지.<br><code>isPauseOnClickEnabled: true</code> 면 재생 / 일시정지</td><td><strong>모달로 크게 보기</strong>.<br>스크롤 플로팅은 컨테이너로 스크롤</td></tr>
+        <tr><td>버튼 구성 변경</td><td>가능 (<code>layout.buttonList</code>)</td><td>불가 — 닫기 버튼 하나로 고정</td></tr>
         <tr><td>뱃지 이미지 교체</td><td>해당 없음</td><td>가능 (<code>layout.badgeImageUrl</code>)</td></tr>
-        <tr><td>뱃지 표시 조건</td><td>해당 없음</td><td><strong>실제 방송 중일 때만</strong> 표시 (편성표 상태에서는 노출 안 됨)</td></tr>
+        <tr><td>뱃지 표시 조건</td><td>해당 없음</td><td><strong>실제 방송 중일 때만</strong> 표시 (라이브 전 · 종료 뒤에는 숨김)</td></tr>
         <tr><td>추천 상황</td><td>시청 중 제어(음소거·확대)를 <strong>바로 쓸 수 있게</strong> 하고 싶을 때</td><td>홈·목록처럼 <strong>화면을 덜 가리면서</strong> 라이브 중임을 알리고 싶을 때</td></tr>
       </tbody>
     </table>
@@ -536,15 +533,17 @@ input[type="radio"] { display: none; }
       <span class="code-lang">JavaScript — 컨트롤형 레이아웃</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
-    <pre>window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-window.SauceLiveLib.<span class="fn">setFloatingType</span>({
-  <span class="k">type</span>: <span class="s">'basic'</span>,
-  <span class="k">layout</span>: {
-    <span class="k">type</span>: <span class="s">'control'</span>,               <span class="c">// 기본값 — layout 자체를 생략해도 동일</span>
-    <span class="k">buttonList</span>: [<span class="s">'exit'</span>]           <span class="c">// 선택 — 닫기 버튼만 노출</span>
+    <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+  <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+  <span class="k">broadcastId</span>: <span class="s">'라이브 ID'</span>,
+  <span class="k">floating</span>: {
+    <span class="k">type</span>: <span class="s">'basic'</span>,
+    <span class="k">layout</span>: {
+      <span class="k">type</span>: <span class="s">'control'</span>,     <span class="c">// 기본값 — layout 자체를 생략해도 동일</span>
+      <span class="k">buttonList</span>: [<span class="s">'exit'</span>]  <span class="c">// 선택 — 닫기 버튼만 노출. 생략하면 셋 모두, [] 면 버튼 없음</span>
+    }
   }
-});
-window.SauceLiveLib.<span class="fn">load</span>();</pre>
+});</pre>
   </div>
 
   <div class="code-block">
@@ -552,19 +551,21 @@ window.SauceLiveLib.<span class="fn">load</span>();</pre>
       <span class="code-lang">JavaScript — 뱃지형 레이아웃</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
-    <pre>window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-window.SauceLiveLib.<span class="fn">setFloatingType</span>({
-  <span class="k">type</span>: <span class="s">'basic'</span>,
-  <span class="k">layout</span>: {
-    <span class="k">type</span>: <span class="s">'badge'</span>,
-    <span class="k">badgeImageUrl</span>: <span class="s">'https://example.com/live-badge.png'</span>  <span class="c">// 선택 — 미설정 시 기본 LIVE 뱃지</span>
+    <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+  <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+  <span class="k">broadcastId</span>: <span class="s">'라이브 ID'</span>,
+  <span class="k">floating</span>: {
+    <span class="k">type</span>: <span class="s">'basic'</span>,
+    <span class="k">layout</span>: {
+      <span class="k">type</span>: <span class="s">'badge'</span>,
+      <span class="k">badgeImageUrl</span>: <span class="s">'https://example.com/live-badge.png'</span>  <span class="c">// 선택 — 미설정 시 기본 LIVE 뱃지</span>
+    }
   }
-});
-window.SauceLiveLib.<span class="fn">load</span>();</pre>
+});</pre>
   </div>
 
   <details class="sl-fold">
-    <summary><span class="sl-fold-title">뱃지 이미지 교체 시 확인할 것 <code>.png</code> · <code>.svg</code>만 지원</span></summary>
+    <summary><span class="sl-fold-title">뱃지 이미지 교체 시 확인할 것 — 투명 배경 <code>.png</code> · <code>.svg</code> 권장</span></summary>
     <div class="sl-fold-body">
       <div class="fl-cmp-scroll">
         <table class="fl-cmp">
@@ -573,16 +574,20 @@ window.SauceLiveLib.<span class="fn">load</span>();</pre>
           </thead>
           <tbody>
             <tr>
-              <td>지원 형식</td>
-              <td><code>.png</code> · <code>.svg</code> — <strong><code>.jpg</code>/<code>.jpeg</code>는 사용할 수 없습니다.</strong> 배경을 투명하게 만들 수 없어 뱃지 주변에 사각형 배경이 남기 때문입니다.</td>
+              <td>권장 형식</td>
+              <td>배경이 투명한 <code>.png</code> · <code>.svg</code>를 권장합니다. <code>.jpg</code>/<code>.jpeg</code>는 뱃지 주변에 사각형 배경이 남습니다.</td>
+            </tr>
+            <tr>
+              <td>주소</td>
+              <td><code>http</code> · <code>https</code> 주소만 씁니다(그 밖은 기본 LIVE 뱃지).</td>
             </tr>
             <tr>
               <td>권장 크기</td>
-              <td>높이 24px 기준으로 표시되며, 가로는 최대 80px까지 노출됩니다. 비율은 유지된 채 맞춰집니다.</td>
+              <td>높이 20px로 표시되며, 가로는 비율을 유지한 채 맞춰집니다.</td>
             </tr>
             <tr>
               <td>실패 시 동작</td>
-              <td>이미지 로딩이 3초를 넘기거나 실패하면 <strong>기본 LIVE 뱃지로 자동 대체</strong>됩니다. 뱃지가 아예 사라지지는 않습니다.</td>
+              <td>이미지를 불러오지 못하면 <strong>기본 LIVE 뱃지로 자동 대체</strong>됩니다.</td>
             </tr>
           </tbody>
         </table>
@@ -591,7 +596,7 @@ window.SauceLiveLib.<span class="fn">load</span>();</pre>
   </details>
 
   <div class="note-warn">
-    ⚠️ <span><strong>레이아웃에 맞지 않는 옵션은 무시됩니다.</strong> 뱃지형에 <code>buttonList</code>를 주거나 컨트롤형에 <code>badgeImageUrl</code>을 주면 해당 값만 조용히 버려지고 브라우저 콘솔에 경고가 남습니다. 설정이 반영되지 않으면 콘솔을 먼저 확인하세요.</span>
+    ⚠️ <span><strong>레이아웃에 맞지 않는 옵션은 무시됩니다.</strong> 뱃지형의 <code>buttonList</code>, 컨트롤형의 <code>badgeImageUrl</code>이 그렇고, <code>buttonList</code>에 없는 이름이 섞이면 버튼 셋을 모두 노출합니다. 설정이 반영되지 않으면 브라우저 콘솔의 경고를 먼저 확인하세요.</span>
   </div>
 </div>
 

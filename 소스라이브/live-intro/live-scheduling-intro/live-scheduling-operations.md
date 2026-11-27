@@ -8,11 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: live-scheduling-event
-      title: 쿠폰과 이벤트 설정
+    - slug: live-scheduling-coupon
+      title: 쿠폰 설정
+      type: basic
 ---
 라이브 진행 중 사용할 **상품 연결, 슬롯 배너, 인서트, 배너, 쿠폰, 관리자 채팅 자동 반복** 등 라이브 운영을 위한 설정을 합니다.
 

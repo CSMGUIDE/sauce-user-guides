@@ -30,6 +30,8 @@ next:
 
 | 챕터명         | 날짜 | URL                                                                                                | 내용            | 버전   | 최종 |
 | :---------- | :- | :------------------------------------------------------------------------------------------------- | :------------ | :--- | :- |
-| 플레이어와 회원 연동 |    | [https://docs.sauce.im/docs/shopby-saucelive](https://docs.sauce.im/docs/shopby-saucelive)         | 초기 작성, 고객사 공유 | V1.0 | ✅  |
+| 플레이어와 회원 연동 |    | shopby-saucelive (삭제)         | 초기 작성, 고객사 공유 | V1.0 | ❌  |
+|  | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |
 | 앱 설치와 상품 연동 |    | [https://docs.sauce.im/docs/shopby-product](https://docs.sauce.im/docs/shopby-product)             |               | V1.0 | ✅  |
-| 모아보기 연동     |    | [https://docs.sauce.im/docs/shopby-collect-guide](https://docs.sauce.im/docs/shopby-collect-guide) |               | V1.0 | ✅  |
+| 모아보기 연동     |    | shopby-collect-guide (삭제) |               | V1.0 | ❌  |
+|  | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |

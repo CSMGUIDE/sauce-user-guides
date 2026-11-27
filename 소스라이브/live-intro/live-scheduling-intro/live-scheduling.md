@@ -8,11 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: scheduling-basic
-      title: 기본 정보
+    - slug: live-scheduling-basic
+      title: 기본 정보 설정
+      type: basic
 ---
 라이브 개별 편성, 일괄 편성, [편성표 복사](https://docs.sauce.im/docs/live-tips-schedule-copy) 기능을 활용해 라이브를 편성하는 방법을 안내합니다.
 
@@ -37,7 +36,7 @@ next:
 **STEP 2.** 필수 입력 항목과 선택 항목 중 필요한 정보를 입력합니다.
 
 <Callout icon="📘" theme="info">
-  ### 항목별 입력 방법은 <Anchor target="_blank" href="https://docs.sauce.im/docs/live-scheduling-basic">기본 정보</Anchor>, <Anchor target="_blank" href="https://docs.sauce.im/docs/live-scheduling-operations">운영 정보</Anchor>, <Anchor target="_blank" href="https://docs.sauce.im/docs/live-scheduling-event#/">쿠폰과 이벤트 설정</Anchor>, <Anchor target="_blank" href="https://docs.sauce.im/docs/live-showroom#/">쇼룸과 모아보기 설정</Anchor> 챕터에서 확인할 수 있습니다.
+  ### 항목별 입력 방법은 <Anchor target="_blank" href="https://docs.sauce.im/docs/live-scheduling-basic">기본 정보</Anchor>, <Anchor target="_blank" href="https://docs.sauce.im/docs/live-scheduling-operations">운영 정보</Anchor>, <Anchor target="_blank" href="https://docs.sauce.im/docs/live-scheduling-coupon">쿠폰 설정</Anchor>, [이벤트 설정](https://docs.sauce.im/docs/live-scheduling-event), <Anchor target="_blank" href="https://docs.sauce.im/docs/live-showroom#/">쇼룸과 모아보기 설정</Anchor> 챕터에서 확인할 수 있습니다.
 </Callout>
 
 **STEP 3.** **저장**을 클릭합니다.
@@ -90,5 +89,3 @@ next:
 자세한 내용은 [편성표 복사](https://docs.sauce.im/docs/live-tips-schedule-copy) 챕터에서 확인할 수 있습니다.
 
 ![](https://files.readme.io/58b74e86e870d3a4526b5ead8a707c33f2477b1fd17e4986483909ed0d95fd91-image.png)
-
-<br />

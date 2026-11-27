@@ -133,7 +133,7 @@ next:
 <Callout icon="➕" theme="default">
   ### 아래 타이틀을 클릭하고 더 많은 🔗연동 정보🔗를 확인해보세요.
 
-  * [플레이어와 회원 연동](https://docs.sauce.im/docs/makeshop-saucelive)
+  * [메이크샵과 소스라이브 연동](https://docs.sauce.im/docs/makeshop-saucelive-web-sdk)
   * [쇼룸 연동](https://docs.sauce.im/docs/makeshop-showroom)
 </Callout>
 

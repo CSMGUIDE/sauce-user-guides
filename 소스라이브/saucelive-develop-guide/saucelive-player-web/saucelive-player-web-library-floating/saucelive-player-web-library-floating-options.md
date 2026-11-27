@@ -1,6 +1,6 @@
 ---
 title: 위치·크기·이동 영역
-excerpt: '작은 창을 어디에 얼마나 크게 띄울지, 어느 범위 안에서 움직이게 할지 정하는 옵션입니다. `setFloatingType()` 의 전체 파라미터를 함께 정리합니다.'
+excerpt: '작은 창을 어디에 얼마나 크게 띄울지, 어느 범위 안에서 움직이게 할지 정하는 옵션입니다. `floating` 옵션 전체를 함께 정리합니다.'
 icon: 📐
 deprecated: false
 hidden: false
@@ -470,7 +470,7 @@ input[type="radio"] { display: none; }
 <!-- 세부 옵션 커스텀 -->
 <div class="section">
   <div class="section-title">위치·크기·이동 영역</div>
-  <p class="section-sub">플로팅 플레이어를 어디에 얼마나 크게 띄울지, 어느 범위 안에서 움직이게 할지 정합니다. 아래 옵션은 <strong>초기화 방식(<code>setInit</code> · <code>setOnAirInit</code>)과 UI 레이아웃(컨트롤형 · 뱃지형)에 관계없이 동일하게 적용</strong>됩니다. 전체 파라미터는 <a class="sl-link" href="/docs/saucelive-player-web-library-payload#setFloatingType">파라미터 레퍼런스 — setFloatingType</a>에 있습니다.</p>
+  <p class="section-sub">플로팅 플레이어를 어디에 얼마나 크게 띄울지, 어느 범위 안에서 움직이게 할지 정합니다. 아래 옵션은 설치 코드 <code>init</code>의 <code>floating</code>에 넣으며, <strong>띄울 방송 · UI 레이아웃과 관계없이 같게 적용</strong>됩니다. 전체 옵션은 <a class="sl-link" href="/docs/saucelive-player-web-library-payload#sl-floating">파라미터 레퍼런스 — floating</a>에 있습니다.</p>
   <div class="mode-figure" style="margin:8px 0 18px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);">
   <svg viewBox="24 58 676 438" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;" font-family="'Pretendard', -apple-system, sans-serif" role="img" aria-label="컨트롤형 레이아웃의 플로팅 플레이어 노출 위치 4분면(기본값 bottom right)과 닫기·음소거·확대 버튼 구성">
     <rect x="30" y="66" width="660" height="420" rx="12" fill="#ffffff" stroke="#e8edf3" stroke-width="1.5"/>
@@ -509,11 +509,11 @@ input[type="radio"] { display: none; }
     <path d="M645 343 C 645 230, 340 186, 250 186" stroke="#52627a" stroke-width="1.2" fill="none"/>
 
     <text x="244" y="190" text-anchor="end" font-size="12.5" font-weight="700" fill="#1a2332">exit</text>
-    <text x="244" y="205" text-anchor="end" font-size="10.5" font-weight="500" fill="#52627a">닫기 — 재접속 시 다시 노출</text>
+    <text x="244" y="205" text-anchor="end" font-size="10.5" font-weight="500" fill="#52627a">닫기 — 플레이어를 닫음</text>
     <text x="244" y="222" text-anchor="end" font-size="12.5" font-weight="700" fill="#1a2332">mute</text>
     <text x="244" y="237" text-anchor="end" font-size="10.5" font-weight="500" fill="#52627a">음소거 토글</text>
     <text x="244" y="254" text-anchor="end" font-size="12.5" font-weight="700" fill="#1a2332">fullscreen</text>
-    <text x="244" y="269" text-anchor="end" font-size="10.5" font-weight="500" fill="#52627a">확대 — 기본 플레이어로 이동</text>
+    <text x="244" y="269" text-anchor="end" font-size="10.5" font-weight="500" fill="#52627a">확대 — 모달로 크게 보기</text>
 
     <text x="606" y="490" text-anchor="middle" font-size="11" font-weight="600" fill="#52627a">size · position · layout 으로 커스텀</text>
   </svg>
@@ -525,71 +525,70 @@ input[type="radio"] { display: none; }
     </thead>
     <tbody>
       <tr>
-        <td>type</td>
+        <td>floating.type</td>
         <td>'basic' | 'scroll'</td>
         <td><span class="req">필수</span></td>
-        <td>—</td>
-        <td>플로팅 모드 타입</td>
+        <td><code>'none'</code></td>
+        <td>플로팅 모드 타입. 플로팅을 쓰려면 넣으세요. 값마다 동작은 <a class="sl-link" href="/docs/saucelive-player-web-library-floating-mode">플로팅 모드</a>에 있습니다.</td>
       </tr>
       <tr>
-        <td>size</td>
-        <td>{ width, height? }</td>
+        <td>floating.size</td>
+        <td>{ width?, height? }</td>
         <td><span class="opt-badge">선택</span></td>
-        <td>—</td>
-        <td>플로팅 플레이어 크기. CSS 값으로 지정합니다. (예: <code>{ width: '135px', height: '230px' }</code>)</td>
+        <td><code>width: '140px'</code></td>
+        <td>플로팅 플레이어 크기. CSS 길이 문자열로 지정합니다. (예: <code>{ width: '135px', height: '230px' }</code>). <code>height</code>를 생략하면 세로 9:16입니다.</td>
       </tr>
       <tr>
-        <td>position</td>
-        <td>{ position, offsetX?, offsetY? }</td>
+        <td>floating.position</td>
+        <td>{ position?, offsetX?, offsetY? }</td>
         <td><span class="opt-badge">선택</span></td>
         <td><code>bottom right</code></td>
         <td>플로팅 노출 위치.<br>
           <code>'top left'</code> · <code>'top right'</code> · <code>'bottom left'</code> · <code>'bottom right'</code> 중 선택<br>
-          기본 20px 여백이 적용되며, <code>offsetX</code>/<code>offsetY</code>로 미세 조정할 수 있습니다.</td>
+          기본 20px 여백에 <code>offsetX</code>/<code>offsetY</code>를 더합니다.</td>
       </tr>
       <tr>
-        <td>restrictionArea</td>
-        <td>{ element? | elementId? }</td>
+        <td>floating.restrictionArea</td>
+        <td>{ element } | { elementId }</td>
         <td><span class="opt-badge">선택</span></td>
         <td>—</td>
-        <td>플로팅 플레이어가 이동할 수 있는 영역을 특정 HTML 요소 안으로 제한합니다.</td>
+        <td>끌어 옮길 수 있는 영역을 HTML 요소 안으로 제한합니다.</td>
       </tr>
       <tr>
-        <td>layout</td>
-        <td>{ type, badgeImageUrl?, buttonList? }</td>
+        <td>floating.layout</td>
+        <td>{ type?, badgeImageUrl?, buttonList? }</td>
         <td><span class="opt-badge">선택</span></td>
         <td><code>{ type: 'control' }</code></td>
         <td>작은 창 위에 그릴 UI를 지정합니다.<br>
           <code>type</code> — <code>'control'</code>(기본, 버튼형) 또는 <code>'badge'</code>(LIVE 뱃지형)<br>
           <code>badgeImageUrl</code> — 뱃지형 전용, 뱃지 이미지 교체<br>
-          <code>buttonList</code> — 컨트롤형 전용, 노출할 버튼 지정. <code>'exit'</code> 닫기 · <code>'mute'</code> 음소거 · <code>'fullscreen'</code> 확대. 미설정 시 기본 3개<br>
+          <code>buttonList</code> — 컨트롤형 전용, 노출할 버튼 지정. <code>'exit'</code> 닫기 · <code>'mute'</code> 음소거 · <code>'fullscreen'</code> 확대. 넣은 버튼만 노출(1~3개 어떤 조합이든), 생략하면 3개<br>
           자세한 내용은 <a class="sl-link" href="/docs/saucelive-player-web-library-floating-layout">작은 창 UI 레이아웃</a>에 있습니다.</td>
       </tr>
     </tbody>
   </table>
-  <div class="note-warn">
-    ⚠️ <span><strong><code>layout.buttonList</code>는 1개 또는 3개만 지정하세요.</strong> 2개만 지정하면 기본 3개 구성(<code>['exit','mute','fullscreen']</code>)으로 되돌아갑니다. 버튼 2개용 레이아웃이 없어 의도적으로 그렇게 처리됩니다.</span>
-  </div>
 
   <div class="code-block">
     <div class="code-header">
       <span class="code-lang">JavaScript — 커스텀 옵션 예시</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
-    <pre>window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-window.SauceLiveLib.<span class="fn">setFloatingType</span>({
-  <span class="k">type</span>: <span class="s">'basic'</span>,
-  <span class="k">size</span>: { <span class="k">width</span>: <span class="s">'135px'</span>, <span class="k">height</span>: <span class="s">'230px'</span> },
-  <span class="k">restrictionArea</span>: { <span class="k">element</span>: document.body },
-  <span class="k">position</span>: { <span class="k">position</span>: <span class="s">'bottom right'</span> },
-  <span class="k">layout</span>: { <span class="k">type</span>: <span class="s">'control'</span>, <span class="k">buttonList</span>: [<span class="s">'exit'</span>] }  <span class="c">// 닫기 버튼만 노출</span>
-});
-window.SauceLiveLib.<span class="fn">load</span>();</pre>
+    <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+  <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+  <span class="k">broadcastId</span>: <span class="s">'라이브 ID'</span>,
+  <span class="k">floating</span>: {
+    <span class="k">type</span>: <span class="s">'basic'</span>,
+    <span class="k">size</span>: { <span class="k">width</span>: <span class="s">'135px'</span>, <span class="k">height</span>: <span class="s">'230px'</span> },
+    <span class="k">restrictionArea</span>: { <span class="k">element</span>: document.body },
+    <span class="k">position</span>: { <span class="k">position</span>: <span class="s">'bottom right'</span>, <span class="k">offsetY</span>: <span class="v">60</span> },  <span class="c">// 아래 간격 20 + 60 = 80px</span>
+    <span class="k">layout</span>: { <span class="k">type</span>: <span class="s">'control'</span>, <span class="k">buttonList</span>: [<span class="s">'exit'</span>] }  <span class="c">// 닫기 버튼만 노출</span>
+  }
+});</pre>
   </div>
 
-  <div class="note-limit">
-    ❗ <span><strong>드래그와 스냅(자동 정렬)은 기본 플로팅(<code>basic</code>) 전용입니다.</strong> 기본 플로팅에서는 시청자가 플로팅 플레이어를 끌어서 옮길 수 있고, 손을 떼면 화면 모서리(상단 좌/우, 하단 좌/우) 중 가장 가까운 곳으로 자동 정렬됩니다. 별도 설정 없이 적용되며, <code>restrictionArea</code>로 이동 영역을 제한한 경우 그 영역의 모서리를 기준으로 정렬됩니다.<br>
-    <strong>스크롤 플로팅(<code>scroll</code>)은 위치가 고정</strong>되어 시청자가 옮길 수 없습니다. 단 <code>position</code>으로 <strong>노출 위치를 지정하는 것은 두 모드 모두 가능</strong>합니다 — "개발자가 위치를 정하는 것"과 "시청자가 옮기는 것"은 다른 기능입니다.</span>
+  <div class="note-info">
+    📘 <span><strong>시청자는 플로팅 플레이어를 끌어서 옮길 수 있습니다.</strong> 모드와 상관없이, 놓은 위치가 화면 모서리에서 100px 안이면 그 모서리에 붙습니다. 이동 범위를 좁히려면 <code>restrictionArea</code>를 지정하세요.<br>
+    <code>position</code>은 처음 노출 위치를 정합니다. "개발자가 위치를 정하는 것"과 "시청자가 옮기는 것"은 다른 기능입니다.</span>
   </div>
 </div>
 

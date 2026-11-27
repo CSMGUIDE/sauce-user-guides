@@ -8,11 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: vod-rhksflgkrl
-      title: VOD 관리하기
+    - slug: vod-relive
+      title: VOD · ReLive 관리하기
+      type: basic
 ---
 라이브 종료 후에는 송출 프로그램과 소스 어드민(라이브콘솔) 두 곳 모두에서 반드시 종료 작업을 해야 합니다.<br />정상적으로 종료해야만 방송이 자동으로 **다시보기 VOD** 로 전환됩니다.
 

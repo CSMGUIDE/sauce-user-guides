@@ -642,12 +642,12 @@ input[type="radio"] { display: none; }
 <div class="section" id="sl-simple">
   <div class="section-title">간편 인증 적용</div>
         <div class="fit-callout simple-fit">
-          ⚡ <span><strong>이 방식이 적합한 상황</strong> — JWT 서버 구현이 어렵거나 웹빌더 연동을 시도할 때.</span>
+          ⚡ <span><strong>이 방식이 적합한 상황</strong> — JWT 서버 구현이 어려울 때.</span>
         </div>
 
         <p style="font-size:.92rem;color:var(--text-mid);margin-bottom:16px;line-height:1.7;">
-          <code>setMemberObject()</code>로 회원 ID와 닉네임을 플레이어에 직접 전달합니다.
-          서버 구현 없이 빠르게 적용할 수 있지만, 클라이언트에서 ID를 직접 전달하므로 위변조 방지가 되지 않습니다.
+          설치 코드의 <code>init</code> 옵션 <code>auth.member</code>로 회원 ID와 닉네임을 직접 전달합니다.
+          서버 구현 없이 빠르게 적용할 수 있지만 위변조 방지가 되지 않습니다.
         </p>
 
         <div class="code-block">
@@ -655,19 +655,25 @@ input[type="radio"] { display: none; }
             <span class="code-lang">HTML — 간편 인증</span>
             <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
           </div>
-          <pre><span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">'sauce_live'</span><span class="t">&gt;&lt;/div&gt;</span>
-<span class="t">&lt;script</span> <span class="k">type</span><span class="p">=</span><span class="s">"text/javascript"</span>
-        <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/js/SauceLiveLib.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+          <pre><span class="c">&lt;!-- &lt;head&gt; 안: 설치 코드 --&gt;</span>
+<span class="t">&lt;script&gt;</span>(function(w,n){var s=w[n]=w[n]||{};s.Player=s.Player||function(){(s.Player.q=s.Player.q||[]).push(arguments)}})(window,<span class="s">'SauceLive'</span>);<span class="t">&lt;/script&gt;</span>
+<span class="t">&lt;script</span> <span class="k">async</span> <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/web-sdk/saucelive-player.min.js"</span><span class="t">&gt;&lt;/script&gt;</span>
 <span class="t">&lt;script&gt;</span>
-  window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-  window.SauceLiveLib.<span class="fn">setMemberObject</span>({
-    <span class="k">memberId</span>: <span class="s">'고객사 회원 고유 ID'</span>,  <span class="c">// 필수</span>
-    <span class="k">nickName</span>: <span class="s">'채팅에 표시될 닉네임'</span>, <span class="c">// 필수</span>
-    <span class="k">age</span>: <span class="s">'20'</span>,      <span class="c">// 선택 (통계용: 10, 20, 30, 40, 50, 60)</span>
-    <span class="k">gender</span>: <span class="s">'m'</span>,   <span class="c">// 선택 (통계용: 'm' 남성, 'w' 여성)</span>
+  SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+    <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+    <span class="k">auth</span>: {
+      <span class="k">member</span>: {
+        <span class="k">memberId</span>: <span class="s">'고객사 회원 고유 ID'</span>,  <span class="c">// 필수</span>
+        <span class="k">nickname</span>: <span class="s">'채팅에 표시될 닉네임'</span>, <span class="c">// 필수</span>
+        <span class="k">age</span>: <span class="s">'20'</span>,      <span class="c">// 선택 (통계용: 10, 20, 30, 40, 50, 60)</span>
+        <span class="k">gender</span>: <span class="s">'m'</span>,   <span class="c">// 선택 (통계용: 'm' 남성, 'w' 여성)</span>
+      },
+    }
   });
-  window.SauceLiveLib.<span class="fn">load</span>();
-<span class="t">&lt;/script&gt;</span></pre>
+<span class="t">&lt;/script&gt;</span>
+
+<span class="c">&lt;!-- 플레이어 컨테이너 --&gt;</span>
+<span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">"saucelive-player"</span><span class="t">&gt;&lt;/div&gt;</span></pre>
         </div>
 
         <div class="table-scroll">
@@ -677,12 +683,14 @@ input[type="radio"] { display: none; }
           </thead>
           <tbody>
             <tr><td>memberId</td><td>String</td><td><span class="req">필수</span></td><td>—</td><td>고객사 고유 회원 ID</td></tr>
-            <tr><td>nickName</td><td>String</td><td><span class="req">필수</span></td><td>—</td><td>채팅창에 표시되는 닉네임</td></tr>
-            <tr><td>memberType</td><td>"0" | "1"</td><td><span class="opt-badge">선택</span></td><td>—</td><td>회원 구분. <code>"1"</code> = 회원, <code>"0"</code> = 비회원</td></tr>
-            <tr><td>age</td><td>String</td><td><span class="opt-badge">선택</span></td><td>—</td><td>통계 데이터 수집용 나이대. (예: <code>'10'</code>, <code>'20'</code>, <code>'30'</code> …)</td></tr>
-            <tr><td>gender</td><td>String</td><td><span class="opt-badge">선택</span></td><td>—</td><td>통계 데이터 수집용 성별. <code>'m'</code> 남성, <code>'w'</code> 여성</td></tr>
+            <tr><td>nickname</td><td>String</td><td><span class="req">필수</span></td><td>—</td><td>채팅창에 표시되는 닉네임</td></tr>
+            <tr><td>age</td><td>String</td><td><span class="opt-badge">선택</span></td><td>—</td><td>통계용 나이대(<code>'10'</code>, <code>'20'</code> …)</td></tr>
+            <tr><td>gender</td><td>String</td><td><span class="opt-badge">선택</span></td><td>—</td><td>통계용 성별(<code>'m'</code> 남성, <code>'w'</code> 여성)</td></tr>
           </tbody>
         </table>
+        </div>
+        <div class="note-info">
+          📘 <span><code>memberType</code>은 쓰지 않습니다. 간편 인증 시청자는 모두 회원입니다.</span>
         </div>
 
         <div class="subsection-title">로그인 상태에 따른 분기 처리 예시</div>
@@ -691,51 +699,54 @@ input[type="radio"] { display: none; }
             <span class="code-lang">JavaScript</span>
             <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
           </div>
-          <pre><span class="c">// 1. 고객사 API로 로그인 회원 정보를 조회합니다</span>
-const response = await <span class="fn">fetch</span>(<span class="s">\`YOUR_MEMBER_API\`</span>);
-const { memberId, nickName } = await response.<span class="fn">json</span>();
+          <pre><span class="c">// 설치 코드의 init 을 로그인 상태에 따라 나눕니다</span>
+<span class="c">// 1. 몰 서버가 페이지에 넣은 로그인 회원 정보. 로그인 하지 않은 상태면 null</span>
+const member = window.MALL_MEMBER ?? null;
 
-<span class="c">// 2. URL 파라미터에서 라이브 ID를 가져옵니다</span>
-const params = <span class="k">new</span> <span class="fn">URLSearchParams</span>(window.location.search);
-const broadcastId = params.<span class="fn">get</span>(<span class="s">'broadcastId'</span>);
-
-if (memberId && broadcastId) {
-  <span class="c">// 3a. 로그인 사용자: 회원 정보와 함께 플레이어 실행</span>
-  window.SauceLiveLib.<span class="fn">setInit</span>({ broadcastId });
-  window.SauceLiveLib.<span class="fn">setMemberObject</span>({ memberId, nickName });
-  window.SauceLiveLib.<span class="fn">load</span>();
-} else if (broadcastId) {
-  <span class="c">// 3b. 로그인 하지 않은 상태: 게스트로 실행</span>
-  window.SauceLiveLib.<span class="fn">setInit</span>({ broadcastId });
-  window.SauceLiveLib.<span class="fn">setMemberToken</span>(<span class="s">'guest'</span>);
-  window.SauceLiveLib.<span class="fn">load</span>();
-}</pre>
+SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+  <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+  <span class="c">// 2a. 로그인 사용자: 회원 정보와 함께 플레이어 실행</span>
+  <span class="c">// 2b. 로그인 하지 않은 상태: auth 를 넣지 않아 게스트로 실행</span>
+  ...(member ? { <span class="k">auth</span>: { <span class="k">member</span>: { <span class="k">memberId</span>: member.id, <span class="k">nickname</span>: member.nickname } } } : {}),
+});</pre>
         </div>
 
         <div class="note-warn">
           ⚠️ <span><strong>보안 주의</strong> — 간편 인증은 클라이언트에서 회원 ID를 직접 전달하므로 임의의 ID로 악용될 수 있습니다.</span>
         </div>
 
-        <div class="note-info">
-          📘 <span><code>setMemberToken('guest')</code> 는 저장된 회원 토큰을 폐기하는 예약값입니다. 생략하면 이전에 로그인한 회원으로 진입합니다 — <a class="sl-link" href="/docs/saucelive-player-web-library-authentication-logout">로그아웃 처리</a>에 있습니다.</span>
+        <div class="note-warn">
+          ⚠️ <span>로그인 하지 않은 상태에서는 <code>auth</code>를 넣지 마세요. <code>memberId</code> · <code>nickname</code>이 비면 <code>INVALID_OPTIONS</code> 오류로 플레이어를 띄우지 않습니다. 로그아웃은 <a class="sl-link" href="/docs/saucelive-player-web-library-authentication-logout">로그아웃 처리</a>를 따르세요.</span>
+        </div>
+
+        <div class="subsection-title">페이지를 옮기지 않고 로그인할 때</div>
+        <p style="font-size:.92rem;color:var(--text-mid);margin-bottom:16px;line-height:1.7;">
+          로그인을 마친 뒤 <code>auth.member</code>와 같은 값으로 <code>logInMember</code> 명령을 호출하세요.
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
+          </div>
+          <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'logInMember'</span>, { <span class="k">memberId</span>: <span class="s">'고객사 회원 고유 ID'</span>, <span class="k">nickname</span>: <span class="s">'채팅에 표시될 닉네임'</span> });</pre>
         </div>
 
         <div class="divider" style="margin: 24px 0;"></div>
 
         <div class="subsection-title">⬆ JWT 인증으로 전환이 필요한 경우</div>
-        <p style="font-size:.88rem;color:var(--text-mid);line-height:1.7;margin-bottom:12px;">간편 인증으로 시작했더라도 아래 상황에서는 JWT 인증으로 전환이 필요합니다.</p>
+        <p style="font-size:.88rem;color:var(--text-mid);line-height:1.7;margin-bottom:12px;">아래 상황이면 JWT 인증으로 전환하세요.</p>
         <div class="upgrade-triggers">
           <div class="upgrade-trigger">
             <div class="ut-icon">🚨</div>
-            <div class="ut-text"><strong>타인 ID 악용 신고가 발생했을 때</strong> — 간편 인증은 클라이언트에서 memberId를 임의로 조작할 수 있습니다.</div>
+            <div class="ut-text"><strong>타인 ID 악용 신고가 발생했을 때</strong> — memberId를 임의로 바꿀 수 있습니다.</div>
           </div>
           <div class="upgrade-trigger">
             <div class="ut-icon">🛒</div>
-            <div class="ut-text"><strong>쿠폰·리워드 발급과 연계해 실제 비용이 발생하는 기능을 붙일 때</strong> — 위변조된 ID로 중복 수령이 가능하므로 JWT 인증이 필요합니다.</div>
+            <div class="ut-text"><strong>쿠폰·리워드 발급과 연계해 실제 비용이 발생하는 기능을 붙일 때</strong> — 위변조된 ID로 중복 수령할 수 있습니다.</div>
           </div>
         </div>
         <div class="note-info" style="margin-top:12px;">
-          📘 <span><strong>간편 인증 → JWT 전환.</strong> <code>setMemberObject()</code>를 <code>setMemberToken()</code>으로 교체하고, 서버에서 JWT를 발급해 전달합니다. 나머지 코드는 그대로 유지됩니다.</span>
+          📘 <span><strong>간편 인증 → JWT 전환.</strong> <code>auth: { member }</code>를 <code>auth: { token }</code>으로, <code>logInMember</code>를 <code>logIn</code>으로 바꾸고, 서버에서 JWT를 발급해 전달합니다.</span>
         </div>
       </div>
 

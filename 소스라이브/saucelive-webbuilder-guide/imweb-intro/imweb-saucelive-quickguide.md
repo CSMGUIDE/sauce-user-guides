@@ -143,7 +143,7 @@ metadata:
   </div>
 
   <div class="card-container">
-    <a href="https://docs.sauce.im/docs/imweb-saucelive" target="_blank" class="guide-card">
+    <a href="mailto:csm@mobidoo.co.kr" class="guide-card">
       <div class="card-header">
         <div class="icon-bg">
           <svg viewBox="0 0 448 512"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"/></svg>
@@ -153,8 +153,8 @@ metadata:
           <span class="title-text">플레이어와 회원 연동</span>
         </div>
       </div>
-      <span class="desc-text">아임웹 회원 정보를 소스라이브 플레이어와 안전하게 연동하여 원활한 시청 환경을 제공합니다.</span>
-      <div class="link-arrow">가이드 보기 →</div>
+      <span class="desc-text">쇼핑몰 주소와 파트너 ID를 적어 모비두 담당자에게 메일로 요청하세요.</span>
+      <div class="link-arrow">메일로 요청하기 →</div>
     </a>
 
     <a href="https://docs.sauce.im/docs/imweb-product" target="_blank" class="guide-card">
@@ -192,34 +192,6 @@ metadata:
       <div class="link-arrow">가이드 보기 →</div>
     </a>
 
-
-    <a href="https://docs.sauce.im/docs/imweb-saucelive-custom-floating" target="_blank" class="guide-card">
-      <div class="card-header">
-        <div class="icon-bg">
-          <svg viewBox="0 0 512 512"><path d="M0 224c0-17.7 14.3-32 32-32s32 14.3 32 32V448h384V224c0-17.7 14.3-32 32-32s32 14.3 32 32V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V224zM256 0a32 32 0 0 1 32 32V224c0 17.7-14.3 32-32 32s-32-14.3-32-32V32a32 32 0 0 1 32-32z"/></svg>
-        </div>
-        <div class="title-area">
-          <span class="title-text">플레이어 플로팅 구현</span>
-        </div>
-      </div>
-      <span class="desc-text">페이지를 이동해도 작은 화면으로 라이브를 계속 시청할 수 있도록 플로팅 UI를 구현합니다.</span>
-      <div class="link-arrow">가이드 보기 →</div>
-    </a>
-
-    <a href="https://docs.sauce.im/docs/imweb-easy-integration-guide" target="_blank" class="guide-card">
-  <div class="card-header">
-    <div class="icon-bg">
-      <svg viewBox="0 0 640 512">
-        <path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/>
-      </svg>
-    </div>
-    <div class="title-area">
-      <span class="title-text">연동 시 상세 기능</span>
-    </div>
-  </div>
-  <span class="desc-text">플로팅, 로그인, 리워드 등 아임웹 연동 시 작동하는 상세 기능을 확인합니다.</span>
-  <div class="link-arrow">가이드 보기 →</div>
-</a>
 
 
 </div>

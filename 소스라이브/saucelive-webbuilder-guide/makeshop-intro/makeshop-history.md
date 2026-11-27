@@ -30,9 +30,13 @@ next:
 
 | 챕터명         | 날짜     | URL                                                                                                    | 내용                                                                   | 버전   | 최종 |
 | :---------- | :----- | :----------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------- | :--- | :- |
-| 플레이어와 회원 연동 |        | [https://docs.sauce.im/docs/makeshop-saucelive](https://docs.sauce.im/docs/makeshop-saucelive)         | 초기 작성, 고객사 공유                                                        | V1.0 |    |
+| 플레이어와 회원 연동 |        | makeshop-saucelive (삭제)         | 초기 작성, 고객사 공유                                                        | V1.0 |    |
 |             | 251113 | 링크는 위와 동일                                                                                              | 세이브힐즈, 편성표에서 URL 복사 시 팝업 글자가 깨지는 현상으로 스크립트 내부에 charset="UTF-8"  를 추가 | V1.1 |    |
-|             | 251117 | 링크는 위와 동일                                                                                              | 실명 닉네임에서 마스킹 처리 추가                                                   | V1.2 | ✅  |
+|             | 251117 | 링크는 위와 동일                                                                                              | 실명 닉네임에서 마스킹 처리 추가                                                   | V1.2 | ❌  |
+|  | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |
+| 메이크샵과 소스라이브 연동 | 261118 | [https://docs.sauce.im/docs/makeshop-saucelive-web-sdk](https://docs.sauce.im/docs/makeshop-saucelive-web-sdk) | 웹 SDK(새 플레이어 설치 코드) 설치 가이드(쇼룸 모달) | V1.0 | ✅ |
+| 메이크샵과 소스라이브 연동 (웹 SDK · 플레이어 페이지) | 261118 | [https://docs.sauce.im/docs/makeshop-saucelive-web-sdk-player-page](https://docs.sauce.im/docs/makeshop-saucelive-web-sdk-player-page) | 웹 SDK 설치 가이드(플레이어 페이지) | V1.0 | ✅ |
+| 메이크샵과 소스라이브 연동 (웹 SDK · 쇼룸 · 플레이어 페이지) | 261118 | [https://docs.sauce.im/docs/makeshop-saucelive-web-sdk-showroom-player-page](https://docs.sauce.im/docs/makeshop-saucelive-web-sdk-showroom-player-page) | 웹 SDK 설치 가이드(쇼룸 + 플레이어 페이지) | V1.0 | ✅ |
 | 앱 설치와 상품 연동 |        | [https://docs.sauce.im/docs/makeshop-product](https://docs.sauce.im/docs/makeshop-product)             |                                                                      | V1.0 | ✅  |
 | 모아보기 연동     |        | [https://docs.sauce.im/docs/makeshop-collect-guide](https://docs.sauce.im/docs/makeshop-collect-guide) |                                                                      | V1.0 | ✅  |
 | 쇼룸연동        |        | https://docs.sauce.im/docs/makeshop-showroom                                                           | 초기 작성                                                                | V1.0 | ✅  |

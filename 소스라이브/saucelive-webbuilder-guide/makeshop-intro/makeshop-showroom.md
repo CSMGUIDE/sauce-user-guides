@@ -15,7 +15,7 @@ next:
 > 📘 쇼룸 설치를 성공적으로 진행하기 위해서는,
 >
 > 1. **소스라이브**나 **소스클립** 파트너 계약을 완료하고 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 파트너 계정을 발급 받아야 합니다.
-> 2. 계정 발급 후, 회원 연동과 스크립트 삽입을 통해 플레이어를 설치한 후 사용할 수 있습니다.
+> 2. 계정 발급 후, [메이크샵과 소스라이브 연동](https://docs.sauce.im/docs/makeshop-saucelive-web-sdk)에서 플레이어를 설치하고 로그인을 연동한 뒤 사용할 수 있습니다.
 
 <br />
 
@@ -316,6 +316,6 @@ next:
 <Callout icon="➕" theme="default">
   ### 아래 타이틀을 클릭하고 더 많은 🔗연동 정보🔗를 확인해보세요.
 
-  * [플레이어와 회원 연동](https://docs.sauce.im/docs/makeshop-saucelive)
+  * [메이크샵과 소스라이브 연동](https://docs.sauce.im/docs/makeshop-saucelive-web-sdk)
   * [상품 연동](https://docs.sauce.im/docs/makeshop-product)
 </Callout>

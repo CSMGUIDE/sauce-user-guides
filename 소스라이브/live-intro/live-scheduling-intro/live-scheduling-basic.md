@@ -10,11 +10,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: scheduling-operations
-      title: 운영 정보
+    - slug: live-scheduling-media
+      title: 화면 구성 설정
+      type: basic
 ---
 라이브를 편성할 때 가장 먼저 입력해야 하는 항목입니다.<br />타이틀, 라이브 기간, 화면 비율 등 주요 정보를 설정하며, 라이브 편성의 필수 단계입니다.
 

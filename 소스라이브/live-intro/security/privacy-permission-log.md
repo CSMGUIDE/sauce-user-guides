@@ -7,6 +7,11 @@ deprecated: false
 hidden: false
 metadata:
   robots: index
+next:
+  pages:
+    - slug: live-prep
+      title: 라이브 준비하기
+      type: basic
 ---
 계정의 개인정보 취급 이력을 관리하기 위해, 개인정보열람권한이 있는 마스터 관리자는 계정의 신규 생성·삭제·정보 수정 내역을 조회할 수 있습니다.
 

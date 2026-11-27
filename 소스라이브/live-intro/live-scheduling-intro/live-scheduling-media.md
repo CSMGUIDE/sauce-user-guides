@@ -5,6 +5,11 @@ deprecated: false
 hidden: false
 metadata:
   robots: index
+next:
+  pages:
+    - slug: live-scheduling-player
+      title: 플레이어 템플릿 설정
+      type: basic
 ---
 화면 구성 설정에서는 라이브 편성표에 업로드 되는 이미지, 동영상 항목 전반에 대한 설명입니다.
 

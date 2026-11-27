@@ -10,11 +10,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: mall-integration
-      title: 자사몰과 연동하기
+    - slug: privacy-permission-log
+      title: 개인정보 권한 변경기록
+      type: basic
 ---
 시청자의 개인정보가 포함된 엑셀 파일을 안전하게 관리하기 위해, 다운로드 시 비밀번호를 입력하도록 설정할 수 있습니다.
 

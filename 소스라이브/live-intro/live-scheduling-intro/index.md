@@ -29,7 +29,8 @@ next:
 - [화면 구성 설정](https://docs.sauce.im/docs/live-scheduling-media) : 플레이어 화면을 구성하는 **라이브 예고, 라이브 소개, 로딩 이미지, 큐레이션 썸네일** 항목을 설정할 수 있습니다.
 - [플레이어 템플릿 설정](https://docs.sauce.im/docs/live-scheduling-player) : 플레이어 화면을 라이브마다 다른 템플릿으로 설정할 수 있습니다.
 - [운영 정보 설정](https://docs.sauce.im/docs/live-scheduling-operations) : 기본 항목 외에 라이브 진행과 시청자 소통·참여를 위한 **연결 상품, 인서트, 관리자 채팅 자동 반복, 배너** 항목을 설정할 수 있습니다.
-- [쿠폰과 이벤트 설정](https://docs.sauce.im/docs/live-scheduling-event) : 시청자 소통·참여를 위한 **쿠폰**과 **이벤트** (퀴즈, 구매인증, 메시지, 투표) 관련 항목을 설정할 수 있습니다.
+- [쿠폰 설정](https://docs.sauce.im/docs/live-scheduling-coupon) : 시청자 소통·참여를 위한 **쿠폰** 항목을 설정할 수 있습니다.
+- [이벤트 설정](https://docs.sauce.im/docs/live-scheduling-event) : 시청자 소통·참여를 위한 **이벤트** (구매인증, 복권, 퀴즈, 메시지, 투표) 관련 항목을 설정할 수 있습니다.
 - [쇼룸 설정](https://docs.sauce.im/docs/live-showroom) : 라이브 편성 이후 예정된 라이브 목록에서 **쇼룸**에 콘텐츠가 노출되도록 설정할 수 있습니다.
 
   - 쇼룸 설정 : 쇼룸 설정 아이콘 클릭 후 설정

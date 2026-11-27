@@ -1,8 +1,6 @@
 ---
 title: WEB
-excerpt: >-
-  자사몰 웹 환경에 소스라이브 플레이어를 연동하기 위한 가이드입니다. 연동 방식을 선택하고 아래 권장 순서대로 진행하면 빠르게 연동을 완료할
-  수 있습니다.
+excerpt: '자사몰 웹 환경에 소스라이브 플레이어를 연동하기 위한 가이드입니다. 연동 방식을 선택하고 아래 권장 순서대로 진행하면 빠르게 연동을 완료할 수 있습니다.'
 deprecated: false
 hidden: false
 metadata:
@@ -473,7 +471,7 @@ body {
     <span class="step-badge">Overview</span>
     <span class="step-title">소스라이브 플레이어로 할 수 있는 것</span>
   </div>
-  <p class="step-sub">스크립트 한 줄로 자사몰 페이지에 라이브 방송을 붙입니다.<br>시청·채팅·상품·쿠폰은 <strong>플레이어 안에 들어 있어</strong>, 자사몰은 실행과 이벤트 처리만 맡습니다.</p>
+  <p class="step-sub">설치 코드 몇 줄로 자사몰 페이지에 라이브 방송을 붙입니다.<br>시청·채팅·상품·쿠폰은 <strong>플레이어 안에 들어 있어</strong>, 자사몰은 실행과 이벤트 처리만 맡습니다.</p>
 
   <div class="sl-hero">
     <div class="sl-hero-shot">
@@ -481,9 +479,9 @@ body {
     </div>
     <ul class="sl-hero-list">
       <li><strong>라이브·VOD 재생</strong> — 진행 중인 방송과 지난 방송을 같은 방법으로 띄웁니다</li>
-      <li><strong>채팅</strong> — 게스트도 참여할 수 있고, 회원은 발급된 닉네임으로 표시됩니다</li>
+      <li><strong>채팅</strong> — 게스트도 참여하고, 회원은 닉네임으로 표시됩니다</li>
       <li><strong>상품 목록</strong> — 방송 중 상품을 보여 주고 자사몰 구매 화면으로 보냅니다</li>
-      <li><strong>쿠폰·리워드</strong> — 시청자가 받은 쿠폰과 달성한 리워드를 자사몰이 처리합니다</li>
+      <li><strong>쿠폰·리워드</strong> — 받은 쿠폰과 달성한 리워드를 자사몰이 처리합니다</li>
       <li><strong>플로팅 플레이어</strong> — 다른 페이지로 이동해도 작은 창으로 시청이 이어집니다</li>
       <li><strong>회원 연동</strong> — 토큰 하나로 회원 이름·이벤트 참여가 연결됩니다</li>
     </ul>
@@ -496,26 +494,27 @@ body {
     <span class="step-badge">STEP 0</span>
     <span class="step-title">플레이어 첫 실행</span>
   </div>
-  <p class="step-sub">스크립트 한 줄과 함수 두 번 호출로 플레이어가 뜹니다. <code>broadcastId</code>에 소스 어드민에서 확인한 라이브 ID를 넣습니다.</p>
+  <p class="step-sub">설치 코드와 플레이어 컨테이너를 넣으면 라이브 중인 방송이 재생됩니다. <code>partnerId</code>는 모비두 담당자가 발급합니다.</p>
 
   <div class="code-block">
     <div class="code-header">
       <span class="code-lang">HTML — 최소 구성</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
-    <pre><span class="t">&lt;script</span> <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/js/SauceLiveLib.js"</span><span class="t">&gt;&lt;/script&gt;</span>
-<span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">'sauce_live'</span><span class="t">&gt;&lt;/div&gt;</span>
+    <pre><span class="c">&lt;!-- &lt;head&gt; 안 --&gt;</span>
+<span class="t">&lt;script&gt;</span>(function(w,n){var s=w[n]=w[n]||{};s.Player=s.Player||function(){(s.Player.q=s.Player.q||[]).push(arguments)}})(window,<span class="s">'SauceLive'</span>);<span class="t">&lt;/script&gt;</span>
+<span class="t">&lt;script</span> <span class="k">async</span> <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/web-sdk/saucelive-player.min.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+<span class="t">&lt;script&gt;</span>SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, { <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span> });<span class="t">&lt;/script&gt;</span>
 
-<span class="t">&lt;script&gt;</span>
-window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoaded"</span>, () =&gt; {
-  window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-  window.SauceLiveLib.<span class="fn">load</span>();
-});
-<span class="t">&lt;/script&gt;</span></pre>
+<span class="c">&lt;!-- 플레이어 컨테이너 --&gt;</span>
+<span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">"saucelive-player"</span><span class="t">&gt;&lt;/div&gt;</span></pre>
   </div>
 
   <div class="note-info">
-    📘 <span><strong>라이브러리 방식</strong>의 최소 구성입니다. 사용자 인증·브릿지 이벤트·플로팅 플레이어는 이 위에 얹습니다. 스크립트를 넣기 어려운 환경이라면 아래 <strong>URL 방식</strong>을 확인하세요.</span>
+    📘 <span><strong>라이브러리 방식</strong>의 최소 구성으로, 소스라이브 플레이어 웹 SDK를 몰 페이지에 설치합니다. 인증·브릿지 이벤트·플로팅은 이 위에 얹습니다. 스크립트를 넣기 어려우면 아래 <strong>URL 방식</strong>을 확인하세요.</span>
+  </div>
+  <div class="note">
+    📌 <span>구형 라이브러리(<code>SauceLiveLib.js</code>)를 쓰고 있다면 먼저 <a class="sl-link" href="/docs/saucelive-player-web-library-installation#sl-legacy-migration">구형 코드를 지우세요</a>. 남아 있으면 웹 SDK가 멈춥니다.</span>
   </div>
 </div>
 
@@ -534,13 +533,13 @@ window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoade
       <span class="featured-tag">추천</span>
       <div class="card-emoji">📦</div>
       <h3>라이브러리 방식</h3>
-      <p>JS 라이브러리를 삽입해 자사몰 페이지에 플레이어를 직접 구성합니다. 인증·플로팅·브릿지 이벤트 등 부가 기능을 함께 사용할 수 있습니다.</p>
+      <p>웹 SDK를 설치해 자사몰 페이지에 플레이어를 직접 구성합니다. 인증·플로팅·브릿지 이벤트 등 부가 기능을 함께 사용할 수 있습니다.</p>
       <span class="card-arrow">작업 순서 확인 ↓</span>
     </label>
     <label for="method-url" class="card" style="--c:var(--brand);" onclick="(function(b){var cards=document.querySelectorAll('.method-cards .card');cards.forEach(function(c){c.classList.remove('featured')});b.classList.add('featured');var s2=document.querySelector('.method-step2');if(s2){s2.querySelectorAll('.method-panel').forEach(function(p){p.style.display='none'});var rid=b.getAttribute('for');var pcls=rid==='method-lib'?'panel-lib':'panel-url';var pn=s2.querySelector('.method-panel.'+pcls);if(pn)pn.style.display='block'}setTimeout(function(){var e=document.getElementById('step2');if(e)e.scrollIntoView({block:'start'})},50)})(this)">
       <div class="card-emoji">🔗</div>
       <h3>URL 방식</h3>
-      <p>어드민에서 발급된 라이브 URL로 사용자를 이동시켜 플레이어를 실행합니다. JS 삽입 없이 빠르게 시작할 수 있습니다.</p>
+      <p>어드민에서 발급된 라이브 URL로 사용자를 이동시켜 플레이어를 실행합니다.</p>
       <span class="card-arrow">작업 순서 확인 ↓</span>
     </label>
   </div>
@@ -567,8 +566,8 @@ window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoade
       </tr>
       <tr>
         <td>사용자 인증</td>
-        <td>게스트 모드 / 간편 인증 / JWT / 플레이어 내 로그인 선택 가능</td>
-        <td>게스트 모드 / JWT (쿼리 파라미터 방식) / 플레이어 내 로그인 선택 가능</td>
+        <td>게스트 모드 / 간편 인증 / JWT / 플레이어 내 로그인</td>
+        <td>게스트 모드 / JWT (쿼리 파라미터 방식) / 플레이어 내 로그인</td>
       </tr>
       <tr>
         <td>브릿지 이벤트</td>
@@ -588,9 +587,6 @@ window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoade
     </tbody>
   </table>
 
-  <div class="note-info">
-    📘 <span><strong>두 방식을 함께 사용할 수 있습니다.</strong> 자사몰 내에는 라이브러리 방식으로 플레이어를 삽입하고, SNS·이메일 등 외부 공유용으로는 URL 방식을 병행하는 것이 일반적입니다.</span>
-  </div>
 </div>
 
 <!-- STEP 2: 권장 작업 순서 (method radio 형제 요소) -->
@@ -608,7 +604,7 @@ window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoade
         <div class="order-num">1</div>
         <div class="order-text">
           <strong>라이브러리 설치</strong>
-          <span>라이브러리 스크립트 삽입 및 기본 표시 확인</span>
+          <span>웹 SDK 설치 코드 삽입 및 기본 표시 확인</span>
         </div>
         <span class="order-arrow">→</span>
       </a>
@@ -616,7 +612,7 @@ window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoade
         <div class="order-num">2</div>
         <div class="order-text">
           <strong>사용자 인증</strong>
-          <span>게스트 모드·간편 인증·JWT·플레이어 내 로그인 중 서비스에 맞는 방식 선택</span>
+          <span>게스트 모드·간편 인증·JWT·플레이어 내 로그인 중 선택</span>
         </div>
         <span class="order-arrow">→</span>
       </a>
@@ -624,13 +620,13 @@ window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoade
         <div class="order-num opt">3</div>
         <div class="order-text">
           <strong>브릿지 이벤트 연동 <span class="opt-tag">선택</span></strong>
-          <span>플레이어 ↔ 자사몰 간 이벤트 핸들링 — 상품 클릭, 쿠폰 발급, 리워드 처리</span>
+          <span>상품 클릭·쿠폰·리워드를 자사몰에서 처리</span>
           <div class="sub-links">
-            <a href="/docs/saucelive-player-web-bridge" class="sub-link">브릿지 이벤트 연동</a>
             <a href="/docs/saucelive-player-web-bridge-login" class="sub-link">로그인 연동</a>
             <a href="/docs/saucelive-player-web-bridge-product-click" class="sub-link">상품 클릭 연동</a>
             <a href="/docs/saucelive-player-web-bridge-coupon" class="sub-link">쿠폰 연동</a>
             <a href="/docs/saucelive-player-web-bridge-reward" class="sub-link">리워드 연동</a>
+            <a href="/docs/saucelive-player-web-bridge-notification" class="sub-link">라이브 알림 버튼 연동</a>
             <a href="/docs/saucelive-player-web-bridge-payload" class="sub-link">브릿지 이벤트 레퍼런스</a>
           </div>
         </div>
@@ -639,35 +635,32 @@ window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoade
         <div class="order-num opt">4</div>
         <div class="order-text">
           <strong>플로팅 플레이어 <span class="opt-tag">선택</span></strong>
-          <span>페이지 이동 시에도 플레이어를 작은 화면으로 계속 시청할 수 있도록 구현</span>
+          <span>페이지를 옮겨도 작은 창으로 이어 보기</span>
         </div>
         <span class="order-arrow">→</span>
       </a>
     </ul>
-    <div class="note-info">
-      📘 <span><strong>문제 해결.</strong> 연동 중 오류가 생겼다면 <a class="sl-link" href="/docs/saucelive-player-web-advanced-errors">에러 가이드</a>와 <a class="sl-link" href="/docs/saucelive-player-web-advanced-faq">자주 묻는 질문</a>을 먼저 확인해 주세요.</span>
-    </div>
   </div>
 
   <!-- ── URL 방식 패널 ── -->
   <div class="method-panel panel-url">
-    <p class="step-sub">URL 방식은 별도 설치 없이 라이브 URL 하나로 시작합니다.</p>
+    <p class="step-sub">별도 설치 없이 라이브 URL 하나로 시작합니다.</p>
     <a href="/docs/saucelive-player-web-url" class="url-start-card">
       <span class="url-start-icon">🔗</span>
       <div>
         <h3>URL 연동 시작하기</h3>
-        <p>단축 URL / 풀 URL 구성 방법, 파라미터 설정, 시나리오별 예시를 한 페이지에서 확인할 수 있습니다.</p>
+        <p>단축 URL · 풀 URL 구성, 파라미터, 시나리오별 예시</p>
       </div>
       <span class="url-start-arrow">→</span>
     </a>
     <div class="note-info">
-      📘 <span><strong>두 방식 사이 전환.</strong> URL 방식으로 시작한 뒤 인증·브릿지 이벤트·플로팅 기능이 필요해지면 라이브러리 방식으로 옮길 수 있습니다. 라이브 ID 는 그대로 쓰고 스크립트만 추가합니다.</span>
-    </div>
-    <div class="note-info">
-      📘 <span><strong>문제 해결.</strong> 연동 중 오류가 생겼다면 <a class="sl-link" href="/docs/saucelive-player-web-advanced-errors">에러 가이드</a>와 <a class="sl-link" href="/docs/saucelive-player-web-advanced-faq">자주 묻는 질문</a>을 먼저 확인해 주세요.</span>
+      📘 <span><strong>두 방식 사이 전환.</strong> 인증·브릿지 이벤트·플로팅 기능이 필요해지면 라이브러리 방식으로 옮기세요. 라이브 ID는 그대로 쓰고 설치 코드만 추가합니다.</span>
     </div>
   </div>
 
+  <div class="note-info">
+    📘 <span><strong>문제 해결.</strong> 연동 중 오류가 생겼다면 <a class="sl-link" href="/docs/saucelive-player-web-advanced-errors">에러 가이드</a>와 <a class="sl-link" href="/docs/saucelive-player-web-advanced-faq">자주 묻는 질문</a>을 먼저 확인하세요.</span>
+  </div>
 </div>
 
 <div class="divider"></div>
@@ -676,8 +669,8 @@ window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoade
 <a href="/docs/saucelive-player-web-advanced-release-notes" class="api-bar">
   <span class="api-bar-icon">📋</span>
   <div>
-    <strong>라이브러리 릴리즈노트</strong>
-    <span>라이브러리 버전별 변경사항을 확인하세요.</span>
+    <strong>릴리즈 노트</strong>
+    <span>버전별 변경사항을 확인하세요.</span>
   </div>
   <span class="api-bar-arrow">→</span>
 </a>
@@ -687,7 +680,7 @@ window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoade
   <span class="api-bar-icon">⚡</span>
   <div>
     <strong>API 문서</strong>
-    <span>서버 간 연동을 위한 인증 방식 및 전체 API 규격을 확인할 수 있습니다.</span>
+    <span>서버 간 연동 인증과 전체 API 규격</span>
   </div>
   <span class="api-bar-arrow">→</span>
 </a>

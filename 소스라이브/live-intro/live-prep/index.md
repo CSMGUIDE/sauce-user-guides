@@ -22,5 +22,3 @@ next:
 
 * [상점 정보 설정](https://docs.sauce.im/docs/live-prep-store-info)
 * [카테고리 설정](https://docs.sauce.im/docs/live-prep-category)
-* [모아보기 가이드](https://docs.sauce.im/docs/collection)
-* [쇼룸 가이드](https://docs.sauce.im/docs/showroom-vod)

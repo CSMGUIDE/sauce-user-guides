@@ -1,6 +1,6 @@
 ---
 title: 띄울 방송 정하기
-excerpt: '작은 창에 띄울 라이브를 정하는 방법입니다. 라이브 ID 를 지정하는 `setInit` 과 진행 중인 라이브를 자동 선택하는 `setOnAirInit` 중 하나만 호출합니다.'
+excerpt: '작은 창에 띄울 라이브를 정하는 방법입니다. `broadcastId` 로 라이브 ID를 지정하거나, 생략해서 진행 중인 라이브를 자동으로 선택합니다.'
 icon: 📡
 deprecated: false
 hidden: false
@@ -464,23 +464,24 @@ input[type="radio"] { display: none; }
 <div class="page-meta">
     <div class="meta-chip"><span>⏱</span> 예상 소요 시간: 5~10분</div>
     <div class="meta-chip"><span>📋</span> 사전 조건: <a class="sl-link" href="/docs/saucelive-player-web-library-floating-mode">플로팅 모드</a> 선택</div>
-    <div class="meta-chip"><span>🔧</span> <strong>필수 단계</strong> — 두 함수 중 하나는 반드시 호출합니다</div>
+    <div class="meta-chip"><span>🔧</span> <strong>필수 단계</strong> — 라이브 ID를 넣을지 정하세요</div>
 </div>
 
 <!-- 띄울 방송 정하기 -->
 <div class="section" id="sl-broadcast-select">
   <div class="section-title">띄울 방송 정하기</div>
-  <p class="section-sub">플레이어를 초기화하는 함수는 두 가지이고, <strong>둘 중 하나만</strong> 호출합니다.<br>
-  띄울 라이브가 정해져 있으면 <code>setInit()</code>, "지금 진행 중인 라이브"를 자동으로 띄우려면 <code>setOnAirInit()</code>을 사용합니다.</p>
+  <p class="section-sub">띄울 방송은 설치 코드 <code>init</code>의 <code>broadcastId</code>로 정합니다.<br>
+  띄울 라이브가 정해져 있으면 <code>broadcastId</code>를 넣고, "지금 진행 중인 라이브"를 자동으로 띄우려면 생략하세요.</p>
 
   <div class="fl-cmp-scroll">
     <table class="fl-cmp">
-      <thead><tr><th>비교 항목</th><th>🎯 라이브 ID 지정 <code>setInit</code></th><th>🔄 진행 중인 라이브 자동 선택 <code>setOnAirInit</code></th></tr></thead>
+      <thead><tr><th>비교 항목</th><th>🎯 라이브 ID 지정 <code>broadcastId</code> 넣음</th><th>�� 진행 중인 라이브 자동 선택 <code>broadcastId</code> 생략</th></tr></thead>
       <tbody>
-        <tr><td>필요한 값</td><td><code>broadcastId</code> (라이브 ID)</td><td><code>partnerId</code> (파트너 ID)</td></tr>
-        <tr><td>어떤 방송</td><td>지정한 그 라이브</td><td>진행 중인 라이브 중 <strong>가장 최근에 시작한</strong> 라이브</td></tr>
-        <tr><td>방송 결정 시점</td><td>호출하는 순간 확정</td><td><code>load()</code> 시점에 자동 조회 후 확정</td></tr>
-        <tr><td>진행 중인 라이브가 없으면</td><td>해당 없음</td><td><strong>아무것도 표시하지 않음</strong> (오류 아님)</td></tr>
+        <tr><td>필요한 값</td><td><code>partnerId</code> + <code>broadcastId</code> (라이브 ID)</td><td><code>partnerId</code> (파트너 ID)</td></tr>
+        <tr><td>어떤 방송</td><td>지정한 그 라이브. 라이브 전 · 종료 뒤에도 띄움</td><td>진행 중인 라이브 중 <strong>가장 최근에 시작한</strong> 라이브</td></tr>
+        <tr><td>방송 결정 시점</td><td><code>init</code> 시 확정</td><td>페이지 로드 시 조회 후 확정</td></tr>
+        <tr><td>플레이어 컨테이너</td><td>없어도 됨(없으면 작은 창으로 띄움)</td><td><strong>필요</strong>. 자사몰은 컨테이너가 있는 페이지에서만 찾아 띄움</td></tr>
+        <tr><td>진행 중인 라이브가 없으면</td><td>해당 없음</td><td><strong>아무것도 표시하지 않음</strong> (오류 아님). 1분마다 다시 확인</td></tr>
         <tr><td>페이지마다 할 일</td><td>페이지별로 라이브 ID를 넣어야 함</td><td><strong>코드 수정 없이</strong> 라이브가 열릴 때마다 자동 반영</td></tr>
         <tr><td>추천 상황</td><td>기획전·상품 상세처럼 <strong>보여줄 라이브가 정해진</strong> 페이지</td><td>홈·목록처럼 <strong>지금 하는 라이브를 항상 노출</strong>하고 싶을 때</td></tr>
       </tbody>
@@ -492,9 +493,11 @@ input[type="radio"] { display: none; }
       <span class="code-lang">JavaScript — 라이브 ID 지정</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
-    <pre>window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-window.SauceLiveLib.<span class="fn">setFloatingType</span>({ <span class="k">type</span>: <span class="s">'basic'</span> });
-window.SauceLiveLib.<span class="fn">load</span>();</pre>
+    <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+  <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+  <span class="k">broadcastId</span>: <span class="s">'라이브 ID'</span>,
+  <span class="k">floating</span>: { <span class="k">type</span>: <span class="s">'basic'</span> }
+});</pre>
   </div>
 
   <div class="code-block">
@@ -502,21 +505,23 @@ window.SauceLiveLib.<span class="fn">load</span>();</pre>
       <span class="code-lang">JavaScript — 진행 중인 라이브 자동 선택</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
-    <pre>window.SauceLiveLib.<span class="fn">setOnAirInit</span>({ <span class="k">partnerId</span>: <span class="s">'파트너ID를 입력해주세요'</span> });
-window.SauceLiveLib.<span class="fn">setFloatingType</span>({ <span class="k">type</span>: <span class="s">'basic'</span> });
-window.SauceLiveLib.<span class="fn">load</span>();</pre>
+    <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+  <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+  <span class="k">floating</span>: { <span class="k">type</span>: <span class="s">'basic'</span> }
+});
+<span class="c">// body 에 플레이어 컨테이너 &lt;div id="saucelive-player"&gt;&lt;/div&gt; 가 있어야 진행 중인 라이브를 찾아 띄웁니다</span></pre>
   </div>
 
   <div class="note">
-    📌 <span><strong>파트너 ID</strong>는 계약 완료 후 모비두 담당자로부터 발급받는 값입니다. 라이브 ID처럼 라이브마다 달라지지 않고 고객사당 하나로 고정되므로, 한 번 심어두면 이후 라이브가 열릴 때마다 별도 작업 없이 자동으로 노출됩니다.</span>
+    📌 <span><strong>파트너 ID</strong>는 계약 완료 후 모비두 담당자가 발급하는 고객사당 하나의 값입니다. 한 번 넣어 두면 라이브가 열릴 때마다 자동으로 노출됩니다.</span>
   </div>
 
   <div class="note-limit">
-    ❗ <span><strong>방송은 페이지가 로드될 때 한 번만 선택됩니다.</strong> 시청자가 페이지를 열어둔 상태에서 다른 라이브가 새로 시작해도 자동으로 갈아타지 않습니다. 새 라이브는 페이지를 다시 열 때 반영됩니다.</span>
+    ❗ <span><strong>방송은 한 번 선택되면 바뀌지 않습니다.</strong> 다른 라이브가 새로 시작하면 페이지를 다시 열 때 반영됩니다.</span>
   </div>
 
-  <div class="note-limit">
-    ❗ <span><strong>두 함수를 함께 호출하지 마세요.</strong> 나중에 호출한 쪽이 앞의 설정을 덮어씁니다. 또한 <code>setInit</code>에 <code>broadcastId</code>가, <code>setOnAirInit</code>에 <code>partnerId</code>가 없으면 초기화가 중단되고 브라우저 콘솔에 오류가 남습니다.</span>
+  <div class="note-warn">
+    ⚠️ <span><strong><code>partnerId</code>는 빠뜨리지 마세요.</strong> <code>partnerId</code>가 없거나 <a class="sl-link" href="/docs/saucelive-player-web-library-payload#sl-options">라이브 ID 형식</a>이 틀리면 <code>INVALID_OPTIONS</code> 오류로 플레이어를 띄우지 않습니다. 라이브 ID가 틀려도 진행 중인 라이브를 대신 띄우지 않습니다.</span>
   </div>
 </div>
 
@@ -524,7 +529,7 @@ window.SauceLiveLib.<span class="fn">load</span>();</pre>
 <div class="section">
   <div class="section-title">진행 중인 라이브 자동 선택 완성 예시</div>
 
-  <p class="section-sub">홈처럼 "지금 하는 라이브가 있으면 알려주는" 화면에 적합한 구성입니다. <code>partnerId</code>를 교체하면 실행됩니다.</p>
+  <p class="section-sub">홈처럼 "지금 하는 라이브가 있으면 알려주는" 화면에 맞는 구성입니다. <code>partnerId</code>를 교체하면 실행됩니다.</p>
 
   <div class="code-block">
     <div class="code-header">
@@ -534,25 +539,23 @@ window.SauceLiveLib.<span class="fn">load</span>();</pre>
     <pre><span class="t">&lt;html&gt;</span>
 <span class="t">&lt;head&gt;</span>
   <span class="t">&lt;meta</span> <span class="k">name</span><span class="p">=</span><span class="s">"viewport"</span> <span class="k">content</span><span class="p">=</span><span class="s">"width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"</span> <span class="t">/&gt;</span>
-  <span class="t">&lt;script</span> <span class="k">type</span><span class="p">=</span><span class="s">"text/javascript"</span>
-          <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/js/SauceLiveLib.js"</span><span class="t">&gt;&lt;/script&gt;</span>
   <span class="t">&lt;style&gt;</span>
     html, body { margin: <span class="v">0</span>; padding: <span class="v">0</span>; background-color: <span class="s">#333</span>; }
   <span class="t">&lt;/style&gt;</span>
+  <span class="c">&lt;!-- 설치 코드 --&gt;</span>
+  <span class="t">&lt;script&gt;</span>(function(w,n){var s=w[n]=w[n]||{};s.Player=s.Player||function(){(s.Player.q=s.Player.q||[]).push(arguments)}})(window,<span class="s">'SauceLive'</span>);<span class="t">&lt;/script&gt;</span>
+  <span class="t">&lt;script</span> <span class="k">async</span> <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/web-sdk/saucelive-player.min.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+  <span class="t">&lt;script&gt;</span>
+    SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+      <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+      <span class="k">floating</span>: { <span class="k">type</span>: <span class="s">'basic'</span>, <span class="k">layout</span>: { <span class="k">type</span>: <span class="s">'badge'</span> } }
+    });
+  <span class="t">&lt;/script&gt;</span>
 <span class="t">&lt;/head&gt;</span>
 <span class="t">&lt;body&gt;</span>
-  <span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">'sauce_live'</span><span class="t">&gt;&lt;/div&gt;</span>
+  <span class="c">&lt;!-- 플레이어 컨테이너 --&gt;</span>
+  <span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">"saucelive-player"</span><span class="t">&gt;&lt;/div&gt;</span>
 <span class="t">&lt;/body&gt;</span>
-<span class="t">&lt;script&gt;</span>
-window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoaded"</span>, () => {
-  window.SauceLiveLib.<span class="fn">setOnAirInit</span>({ <span class="k">partnerId</span>: <span class="s">'파트너ID를 입력해주세요'</span> });
-  window.SauceLiveLib.<span class="fn">setFloatingType</span>({
-    <span class="k">type</span>: <span class="s">'basic'</span>,
-    <span class="k">layout</span>: { <span class="k">type</span>: <span class="s">'badge'</span> }
-  });
-  window.SauceLiveLib.<span class="fn">load</span>();
-});
-<span class="t">&lt;/script&gt;</span>
 <span class="t">&lt;/html&gt;</span></pre>
   </div>
 </div>

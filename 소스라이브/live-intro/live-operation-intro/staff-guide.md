@@ -8,7 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
+  pages:
+    - slug: faq
+      title: FAQ
+      type: basic
 ---
 파트너사의 스탭 계정 권한으로 소스 어드민에 접속하고, 라이브 전 정보 공유와 라이브 중 채팅 관리를 위한 방송 운영 정보 탭을 활용하는 방법에 대한 가이드입니다.
 

@@ -142,7 +142,7 @@ metadata:
   </div>
 
   <div class="card-container">
-    <a href="https://docs.sauce.im/docs/shopby-saucelive" target="_blank" class="guide-card">
+    <a href="mailto:csm@mobidoo.co.kr" class="guide-card">
       <div class="card-header">
         <div class="icon-bg">
           <svg viewBox="0 0 448 512"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"/></svg>
@@ -152,8 +152,8 @@ metadata:
           <span class="title-text">플레이어와 회원 연동</span>
         </div>
       </div>
-      <span class="desc-text">샵바이 회원 정보를 소스라이브 플레이어와 안전하게 연동하여 원활한 시청 환경을 제공합니다.</span>
-      <div class="link-arrow">가이드 보기 →</div>
+      <span class="desc-text">쇼핑몰 주소와 파트너 ID를 적어 모비두 담당자에게 메일로 요청하세요.</span>
+      <div class="link-arrow">메일로 요청하기 →</div>
     </a>
 
     <a href="https://docs.sauce.im/docs/shopby-product" target="_blank" class="guide-card">

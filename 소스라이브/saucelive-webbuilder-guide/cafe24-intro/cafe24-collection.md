@@ -19,7 +19,7 @@ next:
 > 📘 모아보기 설치를 성공적으로 진행하기 위해서는,
 >
 > 1. **소스라이브** 파트너 계약을 완료하고 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 파트너 계정을 발급 받아야 합니다.
-> 2. 모아보기 연동은 회원 연동과 라이브 설치를 완료한 후에 사용 가능합니다.
+> 2. 모아보기 연동은 [플레이어와 쇼룸 설치](https://docs.sauce.im/docs/cafe24-saucelive-web-sdk)에서 플레이어를 설치하고 로그인을 연동한 뒤 사용할 수 있습니다.
 
 <br />
 
@@ -172,12 +172,10 @@ PC Web 모드에서 회원 연동 작업이 완료되었습니다.
 <Callout icon="➕" theme="default">
   ### 아래 타이틀을 클릭하고 더 많은 🔗연동 정보🔗를 확인해보세요.
 
-  * [플레이어와 회원 연동](https://docs.sauce.im/docs/cafe24-saucelive)
-  * [플레이어 플로팅 구현](https://docs.sauce.im/docs/cafe24-saucelive-custom-floating)
+  * [플레이어와 쇼룸 설치](https://docs.sauce.im/docs/cafe24-saucelive-web-sdk)
   * [앱 설치와 상품 연동](https://docs.sauce.im/docs/cafe24-product)
   * [주문 연동](https://docs.sauce.im/docs/cafe24-order)
   * [쿠폰 설정](https://docs.sauce.im/docs/cafe24-coupon)
-  * [연동 시 상세 기능](https://docs.sauce.im/docs/cafe24-easy-integration-guide)
   * [모아보기 연동](https://docs.sauce.im/docs/cafe24-collection)
   * [쇼룸 연동](https://docs.sauce.im/docs/cafe24-showroom)
 </Callout>

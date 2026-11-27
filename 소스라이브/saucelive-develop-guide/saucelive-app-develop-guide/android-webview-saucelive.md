@@ -21,9 +21,9 @@ SauceLive에서 제공하는 기본 플레이어 URL을 WebView에 직접 로드
 
 ### 방식 B. 커스텀 도메인 연동 (라이브러리 사용)
 
-고객사 도메인의 웹페이지에 SauceLive JS 라이브러리를 설치한 후, 해당 웹페이지를 WebView에 로드합니다.
+고객사 도메인의 웹페이지에 소스라이브 플레이어 웹 SDK를 설치한 후, 해당 웹페이지를 WebView에 로드합니다.
 
-👉 소스라이브 라이브러리 연동이 필요한 경우, 별도 라이브러리 가이드를 참고해 주세요. <Anchor target="_blank" href="https://docs.sauce.im/docs/saucelive-player-web-library">🔗 소스라이브 라이브러리</Anchor>
+👉 소스라이브 라이브러리 연동이 필요한 경우, 별도 라이브러리 가이드를 참고해 주세요. <Anchor target="_blank" href="https://docs.sauce.im/docs/saucelive-player-web-library">🔗 라이브러리 연동</Anchor>
 
 ### 방식 C. 커스텀 도메인 연동 (라이브러리 미사용)
 
@@ -88,7 +88,7 @@ fun setupWebView(webView: WebView) {
 
 ```kotlin
 val broadcastId = "YOUR_BROADCAST_ID" 
-val sauceLiveUrl = "[https://player.sauceflex.com/broadcast/$broadcastId](https://player.sauceflex.com/broadcast/$broadcastId)"
+val sauceLiveUrl = "https://player.sauceflex.com/broadcast/$broadcastId"
 webView.loadUrl(sauceLiveUrl)
 ```
 
@@ -97,7 +97,7 @@ webView.loadUrl(sauceLiveUrl)
 라이브러리 사용 여부(방식 B, C)와 관계없이, Android 앱에서는 고객사 도메인으로 구축된 웹페이지 URL을 동일하게 로드합니다.
 
 ```kotlin
-val clientDomainUrl = "[https://www.your-domain.com/live-player?broadcastId=YOUR_BROADCAST_ID](https://www.your-domain.com/live-player?broadcastId=YOUR_BROADCAST_ID)"
+val clientDomainUrl = "https://www.your-domain.com/live-player?broadcastId=YOUR_BROADCAST_ID"
 webView.loadUrl(clientDomainUrl)
 ```
 
@@ -107,15 +107,20 @@ webView.loadUrl(clientDomainUrl)
 
 SauceLive 플레이어 내부에서 발생하는 액션을 네이티브 앱에서 처리하려면 `JavascriptInterface`를 등록해야 합니다.
 
-웹에서 전달되는 JSON 객체인 `payload` 데이터를 파싱하여 네이티브 앱 동작을 구현할 수 있습니다.
+웹에서 전달되는 JSON 문자열인 `payload` 데이터를 파싱하여 네이티브 앱 동작을 구현할 수 있습니다.
+
+> 📘 방식 B는 이 절의 메서드를 등록하지 않습니다
+>
+> 이 절의 `sauceflex…` 메서드는 방식 A와 방식 C에서 등록합니다. 방식 B는 `sauceflex…` 이름을 등록하지 않고, 앱이 정한 이름의 브릿지 하나(예: `shopApp`)만 등록해 고객사 웹페이지가 넘기는 이벤트를 받습니다. 방식 B의 코드는 [🔗 앱 웹뷰 브릿지](https://docs.sauce.im/docs/saucelive-player-web-bridge-webview)를 참고하세요.
 
 ## 5.1 브릿지 객체 생성
 
 ```kotlin
 import android.content.Context
 import android.webkit.JavascriptInterface
+import android.webkit.WebView
 
-class SauceLiveBridge(private val context: Context) {
+class SauceLiveBridge(private val context: Context, private val webView: WebView) {
 
     // 예시 1: 공유하기 버튼 클릭 시
     @JavascriptInterface
@@ -125,23 +130,38 @@ class SauceLiveBridge(private val context: Context) {
     
     // 예시 2: AOS 쿠폰 앱스킴 클릭 시
     @JavascriptInterface
-    fun sauceflexCouponAosScheme(url: String) {
-        // 전달받은 딥링크(url) 파싱 및 인앱 화면 이동 처리
+    fun sauceflexCouponAndroidScheme(payload: String) {
+        // 전달받은 JSON(payload)의 schemeUrl(딥링크) 파싱 및 인앱 화면 이동 처리
     }
     
+    // 값이 없는 메서드(예: sauceflexMoveExit)는 인자 없이 선언합니다. 인자 수가 다르면 호출되지 않습니다.
     // 그 외 Payload 문서에 정의된 메서드들을 필요에 따라 추가 구현합니다.
 }
 
 ```
 
-👉 전체 Payload 규격과 메서드는  [🔗 SauceLive Payload 스펙 가이드 문서](https://docs.sauce.im/docs/saucelive-player-web-bridge-payload)를 참고해 주세요.
+👉 전체 Payload 규격과 메서드는  [🔗 브릿지 이벤트 레퍼런스 › 앱 웹뷰 이름](https://docs.sauce.im/docs/saucelive-player-web-bridge-payload#sl-webview-names)을 참고해 주세요.
 
 ## 5.2 WebView에 브릿지 연결
 
 ```kotlin
 // Bridge 클래스 초기화 시 context와 webView 인스턴스를 함께 넘겨줍니다.
-webView.addJavascriptInterface(SauceLiveBridge(this, webView), "AndroidBridge")
+// 등록 이름은 "sauceflex"로 고정입니다.
+webView.addJavascriptInterface(SauceLiveBridge(this, webView), "sauceflex")
 ```
+
+## 5.3 앱에서 플레이어로 전달
+
+방식 A에서는 앱이 웹뷰에서 `window.postMessage(JSON.stringify({ key, params }), '*')`를 실행해 플레이어로 전달합니다. 라이브 알림 신청(`sauceflexTurnOnNotification`)을 받았다면 결과(`sauceflexTurnOnNotificationCallback`)를 반드시 전달합니다. 전달하지 않으면 알림 버튼이 잠긴 채 남습니다. 시청자가 앱에서 로그인하면 `accessToken` 쿼리를 붙인 플레이어 URL을 다시 로드합니다.
+
+```kotlin
+webView.evaluateJavascript(
+    "window.postMessage(JSON.stringify({ key: 'sauceflexTurnOnNotificationCallback', " +
+    "params: { broadcastId: '$broadcastId', result: 'success' } }), '*')", null
+)
+```
+
+👉 전달할 수 있는 key와 params는 [🔗 앱 웹뷰 브릿지](https://docs.sauce.im/docs/saucelive-player-web-bridge-webview)를 참고해 주세요.
 
 ***
 
@@ -168,7 +188,7 @@ Android 네이티브 앱에서 화면 분할(PIP) 모드를 지원하려면 3단
 
 ```kotlin
 @JavascriptInterface
-fun sauceflexEnter(payload: String?) {
+fun sauceflexEnter() {
     activity.runOnUiThread {
         // 웹 플레이어에 PIP 사용 가능 상태 전달
         webView.evaluateJavascript(
@@ -184,7 +204,7 @@ fun sauceflexEnter(payload: String?) {
 
 ```kotlin
 @JavascriptInterface
-fun sauceflexPictureInPicture(payload: String?) {
+fun sauceflexPictureInPicture() {
     activity.runOnUiThread {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val pipBuilder = PictureInPictureParams.Builder()
@@ -199,7 +219,7 @@ fun sauceflexPictureInPicture(payload: String?) {
                //비율에 맞게 PIP 뷰 생성 (로고 뜨는 거 방지)
                val rect = android.graphics.Rect()
                binding.webView.getGlobalVisibleRect(rect)
-               setAspectRatio(Rational(rect.width(),rect.height())
+               setAspectRatio(Rational(rect.width(),rect.height()))
 
 
              }
@@ -286,7 +306,7 @@ class WebViewActivity : ComponentActivity() {
                                 //비율에 맞게 PIP 뷰 생성 (로고 뜨는 거 방지)
                                 val rect = android.graphics.Rect()
                                 binding.webView.getGlobalVisibleRect(rect)
-                                setAspectRatio(Rational(rect.width(),rect.height())
+                                setAspectRatio(Rational(rect.width(),rect.height()))
 
 
                             }
@@ -298,7 +318,7 @@ class WebViewActivity : ComponentActivity() {
                 }
             }
 
-            webView.loadUrl("[https://player.sauceflex.com/broadcast/YOUR_BROADCAST_ID](https://player.sauceflex.com/broadcast/YOUR_BROADCAST_ID)")
+            webView.loadUrl("https://player.sauceflex.com/broadcast/YOUR_BROADCAST_ID")
         }
     }
 
@@ -311,10 +331,10 @@ class WebViewActivity : ComponentActivity() {
 
         if (isInPictureInPictureMode) {
             // PIP 진입 시: 플레이어 내부 UI(버튼, 채팅 등) 숨김 처리
-            binding.webView.evaluateJavascript("dispatchEvent(window.sauceflexPictureInPictureOn);") {}
+            binding.webView.evaluateJavascript("window.postMessage(JSON.stringify({ key: 'sauceFlexPIP', params: true }), '*')") {}
         } else {
             // PIP 해제(전체화면 복귀) 시: 플레이어 내부 UI 다시 노출
-            binding.webView.evaluateJavascript("dispatchEvent(window.sauceflexPictureInPictureOff);") {}
+            binding.webView.evaluateJavascript("window.postMessage(JSON.stringify({ key: 'sauceFlexPIP', params: false }), '*')") {}
         }
     }
 }

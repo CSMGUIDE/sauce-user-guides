@@ -8,11 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: 업로드-vod-copy
-      title: VOD 정보 수정하기
+    - slug: vod-edit
+      title: VOD 정보 수정
+      type: basic
 ---
 별도의 영상을 **LIVE** > **VOD** > **VOD 업로드**를 통해 직접 등록한 VOD를 **업로드 VOD**라고 합니다. **업로드 VOD**는 공개 일시 설정, 하이라이트 구간 설정, 미리보기 설정 등 다양한 기능을 제공합니다.
 

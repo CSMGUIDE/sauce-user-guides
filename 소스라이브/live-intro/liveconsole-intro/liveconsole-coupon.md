@@ -8,11 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: 리워드-제공-이벤트
-      title: 리워드 제공 이벤트
+    - slug: liveconsole-events
+      title: 이벤트
+      type: basic
 ---
 <Callout icon="📘" theme="info">
   [라이브 편성하기 > 쿠폰](https://docs.sauce.im/docs/live-scheduling-coupon) 항목에서 라이브를 편성하며 쿠폰을 설정할 수 있습니다.

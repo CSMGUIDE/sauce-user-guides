@@ -25,8 +25,11 @@ metadata:
 
 | 챕터명         | 날짜 | URL                                                                                                                      | 내용            | 버전   | 최종 |
 | :---------- | :- | :----------------------------------------------------------------------------------------------------------------------- | :------------ | :--- | :- |
-| 플레이어와 회원 연동 |    | [https://docs.sauce.im/docs/imweb-saucelive](https://docs.sauce.im/docs/imweb-saucelive)                                 | 초기 작성, 고객사 공유 | V1.0 | ✅  |
+| 플레이어와 회원 연동 |    | imweb-saucelive (삭제)                                 | 초기 작성, 고객사 공유 | V1.0 | ❌  |
+|  | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |
 | 앱 설치와 상품 연동 |    | [https://docs.sauce.im/docs/imweb-product](https://docs.sauce.im/docs/imweb-product)                                     | 초기 작성, 고객사 공유 | V1.0 | ✅  |
 | 주문 연동       |    | [https://docs.sauce.im/docs/imweb-order](https://docs.sauce.im/docs/imweb-order)                                         | 초기 작성, 고객사 공유 | V1.0 | ✅  |
-| 연동 시 상세 기능  |    | [https://docs.sauce.im/docs/godomall-easy-integration-guide](https://docs.sauce.im/docs/godomall-easy-integration-guide) | 초기 작성, 고객사 공유 | V1.0 | ✅  |
-| 플레이어 플로팅 구현 |    | https://docs.sauce.im/docs/imweb-saucelive-custom-floating                                                               | 초기 작성, 고객사 공유 | V1.0 | ✅  |
+| 연동 시 상세 기능  |    | godomall-easy-integration-guide (삭제) | 초기 작성, 고객사 공유 | V1.0 | ❌  |
+|  | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |
+| 플레이어 플로팅 구현 |    | imweb-saucelive-custom-floating (삭제)                                                                                   | 초기 작성, 고객사 공유 | V1.0 | ❌  |
+|  | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |

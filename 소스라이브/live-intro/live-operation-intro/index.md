@@ -10,7 +10,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
+  pages:
+    - slug: staff-role
+      title: 스탭 역할과 관리
+      type: basic
 ---
 방송 운영 정보는 파트너사가 협력사 담당자(제작사, 판매사, 촬영사 등)를 스탭으로 초대해 함께 방송을 효율적으로 운영하도록 돕는 기능입니다.
 

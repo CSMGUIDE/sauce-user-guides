@@ -8,11 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: 퀴즈-이벤트
-      title: 퀴즈 이벤트
+    - slug: liveconsole-analytics-widget
+      title: 실시간 통계와 위젯 설정
+      type: basic
 ---
 리워드 이벤트는 일정 시간 이상 라이브를 시청한 시청자에게 보상을 제공하여 몰입도를 높이고 상품 구매를 유도할 수 있는 기능입니다. 라이브 진행 중 언제든 이벤트 장치로 활용할 수 있습니다.
 

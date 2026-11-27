@@ -1,6 +1,6 @@
 ---
 title: 자주 묻는 질문 (FAQ)
-excerpt: '소스라이브 플레이어 연동 중 자주 묻는 질문과 답변을 카테고리별로 모았습니다. 질문을 클릭하면 답변이 펼쳐집니다.'
+excerpt: '소스라이브 플레이어 웹 SDK 연동 중 자주 묻는 질문과 답변을 카테고리별로 모았습니다. 질문을 클릭하면 답변이 펼쳐집니다.'
 icon: ❓
 deprecated: false
 hidden: false
@@ -321,8 +321,8 @@ body {
 
 <!-- 카테고리 필터 -->
 <div class="filter-tabs">
-  <div class="filter-tab active" onclick="(function(b){var d=document;var c='all';d.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active')});b.classList.add('active');d.querySelectorAll('.faq-group').forEach(function(g){g.style.display=(c==='all'||g.dataset.group===c)?'':'none'});d.querySelectorAll('.faq-item').forEach(function(i){i.style.display=(c==='all'||i.dataset.category===c)?'':'none'})})(this)">전체 <span class="count">17</span></div>
-  <div class="filter-tab" onclick="(function(b){var d=document;var c='install';d.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active')});b.classList.add('active');d.querySelectorAll('.faq-group').forEach(function(g){g.style.display=(c==='all'||g.dataset.group===c)?'':'none'});d.querySelectorAll('.faq-item').forEach(function(i){i.style.display=(c==='all'||i.dataset.category===c)?'':'none'})})(this)">🔧 설치 및 설정 <span class="count">5</span></div>
+  <div class="filter-tab active" onclick="(function(b){var d=document;var c='all';d.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active')});b.classList.add('active');d.querySelectorAll('.faq-group').forEach(function(g){g.style.display=(c==='all'||g.dataset.group===c)?'':'none'});d.querySelectorAll('.faq-item').forEach(function(i){i.style.display=(c==='all'||i.dataset.category===c)?'':'none'})})(this)">전체 <span class="count">18</span></div>
+  <div class="filter-tab" onclick="(function(b){var d=document;var c='install';d.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active')});b.classList.add('active');d.querySelectorAll('.faq-group').forEach(function(g){g.style.display=(c==='all'||g.dataset.group===c)?'':'none'});d.querySelectorAll('.faq-item').forEach(function(i){i.style.display=(c==='all'||i.dataset.category===c)?'':'none'})})(this)">🔧 설치 및 설정 <span class="count">6</span></div>
   <div class="filter-tab" onclick="(function(b){var d=document;var c='auth';d.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active')});b.classList.add('active');d.querySelectorAll('.faq-group').forEach(function(g){g.style.display=(c==='all'||g.dataset.group===c)?'':'none'});d.querySelectorAll('.faq-item').forEach(function(i){i.style.display=(c==='all'||i.dataset.category===c)?'':'none'})})(this)">🔐 인증 <span class="count">5</span></div>
   <div class="filter-tab" onclick="(function(b){var d=document;var c='bridge';d.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active')});b.classList.add('active');d.querySelectorAll('.faq-group').forEach(function(g){g.style.display=(c==='all'||g.dataset.group===c)?'':'none'});d.querySelectorAll('.faq-item').forEach(function(i){i.style.display=(c==='all'||i.dataset.category===c)?'':'none'})})(this)">🔗 브릿지 이벤트 <span class="count">4</span></div>
   <div class="filter-tab" onclick="(function(b){var d=document;var c='general';d.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active')});b.classList.add('active');d.querySelectorAll('.faq-group').forEach(function(g){g.style.display=(c==='all'||g.dataset.group===c)?'':'none'});d.querySelectorAll('.faq-item').forEach(function(i){i.style.display=(c==='all'||i.dataset.category===c)?'':'none'})})(this)">💡 일반 <span class="count">3</span></div>
@@ -334,15 +334,17 @@ body {
 
   <div class="faq-item" data-category="install">
     <div class="faq-q" onclick="(function(q){var i=q.closest('.faq-item');var b=i.querySelector('.faq-body');var o=!b.hidden;i.classList.toggle('open',!o);b.hidden=o})(this)">
-      <span class="faq-q-text">스크립트는 <code>&lt;head&gt;</code>와 <code>&lt;body&gt;</code> 중 어디에 넣어야 하나요?</span>
+      <span class="faq-q-text">설치 코드는 <code>&lt;head&gt;</code>와 <code>&lt;body&gt;</code> 중 어디에 넣어야 하나요?</span>
       <span class="faq-badge install">설치</span>
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p>둘 다 가능합니다. <strong><code>&lt;head&gt;</code>에 넣으면 페이지 로드 시점에 라이브러리가 미리 준비</strong>되어 더 안정적입니다. <code>&lt;body&gt;</code> 하단에 넣어도 동작하지만, 스크립트 실행 전에 <code>SauceLiveLib</code>을 호출하면 오류가 발생할 수 있습니다.</p>
+      <p>플레이어를 표시할 <strong>모든 페이지의 <code>&lt;head&gt;</code> 안</strong>에 넣으세요. <code>saucelive-player.min.js</code> 스크립트는 <code>async</code>라 페이지 로딩을 늦추지 않습니다. 웹 SDK를 다 내려받기 전에 호출한 명령은 대기열에 쌓였다가 차례로 실행됩니다.</p>
       <div class="faq-code"><pre><span class="c">&lt;!-- 권장: head에 삽입 --&gt;</span>
 <span class="t">&lt;head&gt;</span>
-  <span class="t">&lt;script</span> <span class="k">src</span>=<span class="s">"https://player.sauceflex.com/static/js/SauceLiveLib.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+  <span class="t">&lt;script&gt;</span>(function(w,n){var s=w[n]=w[n]||{};s.Player=s.Player||function(){(s.Player.q=s.Player.q||[]).push(arguments)}})(window,<span class="s">'SauceLive'</span>);<span class="t">&lt;/script&gt;</span>
+  <span class="t">&lt;script</span> <span class="k">async</span> <span class="k">src</span>=<span class="s">"https://player.sauceflex.com/static/web-sdk/saucelive-player.min.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+  <span class="t">&lt;script&gt;</span>SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, { <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span> });<span class="t">&lt;/script&gt;</span>
 <span class="t">&lt;/head&gt;</span></pre></div>
       <div class="faq-links">
         <a href="/docs/saucelive-player-web-library-installation" class="faq-link-chip">📦 라이브러리 설치 →</a>
@@ -357,11 +359,11 @@ body {
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p><strong>소스라이브 어드민 → 라이브 편성 → 해당 라이브의 송출 정보</strong>에서 확인할 수 있습니다. 테스트 라이브는 stage 환경에서 생성하고, <code>env: 'stage'</code> 옵션을 함께 전달하세요.</p>
-      <div class="faq-code"><pre>window.SauceLiveLib.<span class="fn">setInit</span>({
-  <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span>,
-  <span class="k">env</span>: <span class="s">'stage'</span>  <span class="c">// 테스트 환경에서만 사용</span>
-})</pre></div>
+      <p><strong>소스라이브 어드민 → 라이브 편성 → 해당 라이브의 송출 정보</strong>에서 확인할 수 있습니다. <code>broadcastId</code>는 선택 옵션입니다. 넣지 않으면 라이브 중인 방송 가운데 가장 최근에 시작한 방송이 표시되고, 정해 둔 방송을 띄울 때만 <code>init</code> 옵션에 넣습니다. 테스트 라이브는 stage 환경에서 생성하고, 설치 코드의 <code>saucelive-player.min.js</code> 주소를 스테이지 주소(<code>https://stage.player.sauceflex.com/static/web-sdk/saucelive-player.min.js</code>)로 바꾸세요.</p>
+      <div class="faq-code"><pre>SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+  <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+  <span class="k">broadcastId</span>: <span class="s">'라이브 ID'</span>  <span class="c">// 정해 둔 방송을 띄울 때만</span>
+});</pre></div>
     </div>
   </div>
 
@@ -374,9 +376,10 @@ body {
     <div class="faq-body" hidden>
       <p>연동 방식은 필요한 기능에 따라 선택하세요.</p>
       <ul>
-        <li><strong>라이브러리 방식</strong> — 플로팅 기능, 브릿지 이벤트 제어, 사용자 인증 등 고급 기능이 필요할 때. 스크립트 한 줄 삽입 후 JS로 제어합니다.</li>
+        <li><strong>라이브러리 방식</strong> — 플로팅 기능, 브릿지 이벤트 제어, 사용자 인증 등 고급 기능이 필요할 때. 소스라이브 플레이어 웹 SDK 설치 코드를 넣은 뒤 JS로 제어합니다.</li>
         <li><strong>URL 방식</strong> — 설치 없이 라이브 URL만으로 빠르게 연동할 때. 단, 고급 기능 사용 불가.</li>
       </ul>
+      <p>앱이 플레이어 주소를 웹뷰로 바로 열면 <a class="sl-link" href="/docs/saucelive-player-web-bridge-webview">앱 웹뷰 브릿지</a>를 확인하세요.</p>
       <div class="faq-links">
         <a href="/docs/saucelive-player-web" class="faq-link-chip">📋 WEB 개발 가이드 →</a>
       </div>
@@ -390,14 +393,11 @@ body {
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p><code>id="sauce_live"</code>인 컨테이너 요소에 CSS로 직접 지정합니다. 플레이어는 컨테이너 크기에 맞게 자동으로 채워집니다. 전체 화면으로 사용하려면 <code>width: 100%; height: 100vh;</code>를 적용하세요.</p>
-      <div class="faq-code"><pre><span class="c">/* CSS */</span>
-<span class="k">#sauce_live</span> {
+      <p><code>id="saucelive-player"</code>인 컨테이너 요소에 CSS로 직접 지정합니다. 높이를 지정하지 않으면 웹 SDK가 컨테이너 너비에 맞춘 세로 9:16 높이(창 높이 이하)를 넣습니다. 컨테이너는 비워 두세요. 전체 화면으로 사용하려면 <code>setPosition</code> 명령에 <code>'fullscreen'</code>을 넘기세요.</p>
+      <div class="faq-code"><pre><span class="c">/* CSS — 높이를 직접 정할 때 */</span>
+<span class="k">#saucelive-player</span> {
   width: <span class="v">100%</span>;
-  height: <span class="v">100vh</span>;
-  position: <span class="v">fixed</span>;
-  top: <span class="v">0</span>; left: <span class="v">0</span>;
-  z-index: <span class="v">9999</span>;
+  height: <span class="v">640px</span>;
 }</pre></div>
       <div class="faq-links">
         <a href="/docs/saucelive-player-web-library-installation" class="faq-link-chip">⚙️ 라이브러리 설치 →</a>
@@ -412,12 +412,26 @@ body {
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p>SPA 환경에서는 페이지 전환 시 컨테이너 DOM이 사라질 수 있어 플레이어가 비정상 종료될 수 있습니다. 다음 사항을 확인하세요.</p>
+      <p>SPA 환경에서는 페이지 전환 시 컨테이너 DOM이 사라질 수 있습니다. 다음 사항을 확인하세요.</p>
       <ul>
-        <li>컴포넌트 마운트 이후(<code>useEffect</code>, <code>mounted</code>)에 <code>load()</code>를 호출하세요.</li>
-        <li>컴포넌트 언마운트 시 컨테이너를 DOM에서 제거하기 전 플레이어를 정리하세요.</li>
-        <li>브릿지 이벤트 <code>message</code> 리스너는 컴포넌트 언마운트 시 <code>removeEventListener</code>로 반드시 해제하세요.</li>
+        <li>설치 코드는 페이지 전환과 무관한 <code>&lt;head&gt;</code>에 한 번만 넣으세요. <code>init</code>을 두 번 호출하면 <code>ALREADY_INITIALIZED</code>로 실패합니다.</li>
+        <li>컨테이너가 아직 없으면 웹 SDK가 생길 때까지 기다립니다. 방송을 표시하는 동안 컨테이너를 지우면 플레이어가 닫히고 <code>close</code> 이벤트가 발생합니다.</li>
+        <li>이벤트 등록은 컴포넌트 언마운트 시 <code>on</code>이 돌려준 함수로 반드시 해제하세요. 이 함수는 <code>ready</code> 이벤트 뒤에 <code>on</code>을 호출해야 받습니다.</li>
       </ul>
+    </div>
+  </div>
+
+  <div class="faq-item" data-category="install">
+    <div class="faq-q" onclick="(function(q){var i=q.closest('.faq-item');var b=i.querySelector('.faq-body');var o=!b.hidden;i.classList.toggle('open',!o);b.hidden=o})(this)">
+      <span class="faq-q-text">구형 라이브러리(<code>SauceLiveLib.js</code>)를 쓰던 몰은 어떻게 옮기나요?</span>
+      <span class="faq-badge install">설치</span>
+      <span class="faq-chevron">▾</span>
+    </div>
+    <div class="faq-body" hidden>
+      <p>구형 코드(<code>SauceLiveLib.js</code>를 부르는 <code>&lt;script&gt;</code>와 <code>SauceLiveLib.</code>으로 시작하는 호출)를 <strong>모든 페이지에서 지운 뒤</strong> 웹 SDK 설치 코드를 넣으세요. 구형 코드가 남은 페이지에서는 웹 SDK가 플레이어를 띄우지 않고 멈추며, <code>error</code> 이벤트로 <code>LEGACY_MODULE_PRESENT</code>를 한 번 보냅니다.</p>
+      <div class="faq-links">
+        <a href="/docs/saucelive-player-web-library-installation#sl-legacy-migration" class="faq-link-chip">📦 구형 라이브러리에서 옮기기 →</a>
+      </div>
     </div>
   </div>
 </div>
@@ -433,14 +447,13 @@ body {
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p>플레이어는 인증에 성공한 회원 토큰을 <strong>플레이어 도메인의 쿠키</strong>에 저장합니다. 자사몰과 도메인이 다르므로 자사몰에서 로그아웃해도 이 쿠키는 남고, 토큰 없이 다시 진입하면 남아 있는 쿠키가 사용됩니다.</p>
-      <p>로그아웃 시 예약값 <code>guest</code> 를 전달하면 저장된 회원 토큰을 폐기합니다.</p>
+      <p>URL · 브릿지 방식으로 띄운 플레이어는 인증에 성공한 회원 토큰을 <strong>플레이어 도메인의 쿠키</strong>에 저장합니다(라이브러리 방식은 쿠키에 남기지 않습니다). 자사몰과 도메인이 다르므로 자사몰에서 로그아웃해도 이 쿠키는 남고, 토큰 없이 다시 진입하면 남아 있는 쿠키가 사용됩니다.</p>
+      <p>로그아웃 시 아래 방법으로 저장된 회원 토큰을 폐기하세요.</p>
       <ul>
-        <li><strong>라이브러리 방식</strong> — <code>setMemberToken('guest')</code></li>
+        <li><strong>라이브러리 방식</strong> — <code>SauceLive.Player('logOut')</code></li>
         <li><strong>URL 방식</strong> — <code>?accessToken=guest</code></li>
         <li><strong>브릿지</strong> — <code>sauceflexEnterAsGuest</code></li>
       </ul>
-      <p><code>setMemberToken(' ')</code> 처럼 빈 값을 전달하면 플레이어가 토큰으로 해석하지 못해 저장된 쿠키를 그대로 사용합니다.</p>
       <div class="faq-links">
         <a href="/docs/saucelive-player-web-library-authentication-logout" class="faq-link-chip">🚪 로그아웃 처리 →</a>
       </div>
@@ -449,15 +462,15 @@ body {
 
   <div class="faq-item" data-category="auth">
     <div class="faq-q" onclick="(function(q){var i=q.closest('.faq-item');var b=i.querySelector('.faq-body');var o=!b.hidden;i.classList.toggle('open',!o);b.hidden=o})(this)">
-      <span class="faq-q-text"><code>setMemberObject</code>와 <code>setMemberToken</code>의 차이는 무엇인가요?</span>
+      <span class="faq-q-text">간편 인증과 JWT 인증의 차이는 무엇인가요?</span>
       <span class="faq-badge auth">인증</span>
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p>두 함수 모두 사용자 정보를 플레이어에 전달하지만 보안 수준이 다릅니다.</p>
+      <p>두 방식 모두 사용자 정보를 플레이어에 전달하지만 보안 수준이 다릅니다.</p>
       <ul>
-        <li><strong>setMemberObject</strong> — 사용자 정보를 JS 객체로 직접 전달. 빠르고 간편하지만 클라이언트 측 위변조 가능성이 있습니다.</li>
-        <li><strong>setMemberToken</strong> — 서버에서 RS256 개인키로 서명한 JWT를 전달. 위변조 방지가 적용된 <strong>권장 방식</strong>입니다.</li>
+        <li><strong>간편 인증</strong>(<code>auth: { member }</code> · <code>logInMember</code>) — 사용자 정보를 JS 객체로 직접 전달. 빠르고 간편하지만 클라이언트 측 위변조 가능성이 있습니다.</li>
+        <li><strong>JWT 인증</strong>(<code>auth: { token }</code> · <code>logIn</code>) — 서버에서 RS256 개인키로 서명한 JWT를 전달. 위변조 방지가 적용된 <strong>권장 방식</strong>입니다.</li>
       </ul>
       <div class="faq-links">
         <a href="/docs/saucelive-player-web-library-authentication" class="faq-link-chip">🔐 사용자 인증 가이드 →</a>
@@ -476,7 +489,7 @@ body {
       <div class="faq-code"><pre><span class="c">// ❌ 클라이언트에서 직접 PEM 키 사용 — 절대 금지</span>
 <span class="c">// ✅ 서버 API를 호출하여 토큰을 받아옴</span>
 <span class="k">const</span> { token } = <span class="k">await</span> <span class="fn">fetch</span>(<span class="s">'/api/live-token'</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>())
-window.SauceLiveLib.<span class="fn">setMemberToken</span>(token)</pre></div>
+SauceLive.<span class="fn">Player</span>(<span class="s">'logIn'</span>, token)</pre></div>
     </div>
   </div>
 
@@ -492,7 +505,7 @@ window.SauceLiveLib.<span class="fn">setMemberToken</span>(token)</pre></div>
         <li>JWT Header에 <code>"typ": "JWT"</code>와 <code>"alg": "RS256"</code>이 모두 포함되어 있나요?</li>
         <li>소스라이브 어드민에서 발급받은 PEM 키로 서명했나요?</li>
         <li>Payload의 필수 필드(<code>partnerId</code>, <code>memberId</code>, <code>nickName</code>, <code>memberType</code>)가 모두 있나요?</li>
-        <li><code>setInit()</code> 호출 이후에 <code>setMemberToken()</code>을 호출했나요?</li>
+        <li>토큰을 시작 옵션 <code>auth: { token }</code>이나 <code>logIn</code> 명령으로 넘겼나요? 토큰이 거절되면 <code>MEMBER_TOKEN_FAILED</code> 오류가 전달됩니다.</li>
       </ul>
       <div class="faq-links">
         <a href="/docs/saucelive-player-web-advanced-errors" class="faq-link-chip">🔍 에러 가이드 →</a>
@@ -507,10 +520,9 @@ window.SauceLiveLib.<span class="fn">setMemberToken</span>(token)</pre></div>
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p>네. 인증 없이 시청 가능합니다. <code>setMemberObject()</code>나 <code>setMemberToken()</code>을 호출하지 않으면 자동으로 로그인 하지 않은 상태로 동작합니다. 단, 채팅·쿠폰 등 로그인이 필요한 기능은 사용할 수 없습니다.</p>
-      <div class="faq-code"><pre><span class="c">// 게스트 모드 — 인증 함수 없이 바로 load()</span>
-window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> })
-window.SauceLiveLib.<span class="fn">load</span>()</pre></div>
+      <p>네. 인증 없이 시청 가능합니다. 시작 옵션 <code>auth</code>를 넣지 않으면 자동으로 로그인 하지 않은 상태로 동작합니다. 단, 채팅·쿠폰 등 로그인이 필요한 기능은 사용할 수 없습니다.</p>
+      <div class="faq-code"><pre><span class="c">// 게스트 모드 — auth 옵션 없이 설치 코드만</span>
+SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, { <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span> })</pre></div>
     </div>
   </div>
 </div>
@@ -526,13 +538,13 @@ window.SauceLiveLib.<span class="fn">load</span>()</pre></div>
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p>상품 클릭은 자사몰에서 <strong>브릿지 이벤트 리스너를 직접 구현</strong>해야 동작합니다. 소스라이브 플레이어는 이벤트를 전송할 뿐, 페이지 이동 등의 처리는 고객사 코드에서 수행합니다.</p>
-      <div class="faq-code"><pre>window.<span class="fn">addEventListener</span>(<span class="s">'message'</span>, (e) => {
-  <span class="k">if</span> (<span class="k">typeof</span> e.data !== <span class="s">'string'</span>) <span class="k">return</span>
-  <span class="k">const</span> { key, params } = JSON.<span class="fn">parse</span>(e.data)
-  <span class="k">if</span> (key === <span class="s">'sauceflexMoveProduct'</span>) {
-    window.location.href = params.linkUrl
-  }
+      <p>웹 SDK는 <code>productClick</code>을 등록하지 않으면 상품의 <code>linkUrl</code>로 이동합니다. 이동하지 않으면 다음을 확인하세요.</p>
+      <ul>
+        <li><code>productClick</code>을 등록했다면 기본 동작이 실행되지 않습니다. 처리 함수 안에서 직접 이동하세요.</li>
+        <li>주소가 http · https · tel이나 <code>appSchemeList</code>에 넣은 앱스킴이 아니면 이동하지 않고 <code>BLOCKED_URL</code> 오류로 알립니다.</li>
+      </ul>
+      <div class="faq-code"><pre>SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'productClick'</span>, (e) => {
+  window.location.href = e.linkUrl
 })</pre></div>
       <div class="faq-links">
         <a href="/docs/saucelive-player-web-bridge-product-click" class="faq-link-chip">🛍️ 상품 클릭 연동 →</a>
@@ -550,12 +562,13 @@ window.SauceLiveLib.<span class="fn">load</span>()</pre></div>
     <div class="faq-body" hidden>
       <p>다음 원인을 확인하세요.</p>
       <ul>
-        <li><strong>중첩 iframe 구조</strong> — 플레이어가 다른 iframe 내부에 삽입된 경우 이벤트가 누락될 수 있습니다. 최상위 페이지에서 직접 삽입하세요.</li>
-        <li><strong>리스너 등록 위치</strong> — <code>load()</code> 호출 이전에 리스너를 등록했는지 확인하세요.</li>
-        <li><strong>메시지 검증 조건</strong> — <code>typeof e.data === 'string'</code> 조건이 잘못 설정된 경우 모든 메시지를 걸러낼 수 있습니다.</li>
+        <li><strong>웹 SDK 시작 실패</strong> — 플레이어가 표시되지 않았으면 이벤트도 발생하지 않습니다. 에러 가이드에서 오류 코드를 확인하세요.</li>
+        <li><strong>이벤트 이름</strong> — <code>SauceLive.Player('on', 이벤트 이름, 처리 함수)</code>의 이름을 브릿지 이벤트 레퍼런스와 대조하세요.</li>
+        <li><strong>디버그 로그</strong> — <code>init</code> 옵션에 <code>isDebugEnabled: true</code>를 더하면 콘솔에 <code>[SauceLive Player]</code>로 시작하는 로그가 남습니다.</li>
       </ul>
       <div class="faq-links">
-        <a href="/docs/saucelive-player-web-advanced-iframe" class="faq-link-chip">📋 iframe 연동 가이드 →</a>
+        <a href="/docs/saucelive-player-web-advanced-errors" class="faq-link-chip">🔍 에러 가이드 →</a>
+        <a href="/docs/saucelive-player-web-bridge-payload" class="faq-link-chip">📚 브릿지 이벤트 레퍼런스 →</a>
       </div>
     </div>
   </div>
@@ -569,8 +582,8 @@ window.SauceLiveLib.<span class="fn">load</span>()</pre></div>
     <div class="faq-body" hidden>
       <p>쿠폰 클릭 이벤트 유형(<code>couponType</code>)에 따라 브릿지 이벤트 구현 여부가 달라집니다.</p>
       <ul>
-        <li><code>link</code> / <code>newWindow</code> — 브릿지 이벤트에서 <code>sauceflexMoveCoupon</code> case를 구현해야 합니다.</li>
-        <li><code>download</code> / <code>custom</code> — 브릿지 이벤트가 없으면 동작하지 않습니다. 반드시 구현이 필요합니다.</li>
+        <li><code>link</code> / <code>newWindow</code> — 브릿지 이벤트 없이 그 주소로 이동하거나 새 창으로 엽니다. 자사몰에서 직접 처리하려면 <code>couponClick</code>을 등록하세요.</li>
+        <li><code>download</code> / <code>custom</code> — 브릿지 이벤트가 없으면 동작하지 않습니다. <code>couponClick</code> 구현이 반드시 필요합니다.</li>
         <li><code>apiDownload</code> — 어드민에 API URL이 등록된 경우 브릿지 이벤트 없이 자동 처리됩니다.</li>
       </ul>
       <div class="faq-links">
@@ -586,15 +599,10 @@ window.SauceLiveLib.<span class="fn">load</span>()</pre></div>
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p>플로팅 모드에서 전체 화면 전환은 브릿지 이벤트 콜백 함수를 통해 처리합니다. 전역에 아래 두 함수를 정의하지 않으면 동작하지 않습니다.</p>
-      <div class="faq-code"><pre><span class="c">// 플로팅 → 전체 화면 전환</span>
-window.<span class="fn">sauceflexFloatingModeFullscreen</span> = () => {
-  document.getElementById(<span class="s">'sauce_live'</span>).style.display = <span class="s">'block'</span>
-}
-<span class="c">// 전체 화면 → 플로팅 축소</span>
-window.<span class="fn">sauceflexFloatingModeExit</span> = () => {
-  document.getElementById(<span class="s">'sauce_live'</span>).style.display = <span class="s">'none'</span>
-}</pre></div>
+      <p>웹 SDK는 플로팅 플레이어의 확대 버튼을 누르면 방송을 모달로 크게 엽니다(<code>floating.type</code>이 <code>'scroll'</code>이면 컨테이너로 스크롤). 전역 콜백 함수는 필요하지 않습니다. <code>floatingFullscreenClick</code>을 등록했다면 기본 동작이 실행되지 않으므로, 처리 함수 안에서 위치를 바꾸세요.</p>
+      <div class="faq-code"><pre>SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'floatingFullscreenClick'</span>, () => {
+  SauceLive.<span class="fn">Player</span>(<span class="s">'setPosition'</span>, <span class="s">'modal'</span>)
+})</pre></div>
       <div class="faq-links">
         <a href="/docs/saucelive-player-web-library-floating" class="faq-link-chip">🪄 플로팅 플레이어 가이드 →</a>
       </div>
@@ -613,7 +621,7 @@ window.<span class="fn">sauceflexFloatingModeExit</span> = () => {
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p>네. 소스라이브는 방송 종료 후 자동으로 VOD를 제공합니다. 동일한 <code>broadcastId</code>로 접속하면 녹화된 영상이 재생됩니다. VOD 제공 여부는 어드민에서 방송별로 설정할 수 있습니다.</p>
+      <p>네. 소스라이브는 방송 종료 후 자동으로 VOD를 제공합니다. 동일한 <code>broadcastId</code>를 <code>init</code> 옵션이나 <code>open</code> 명령에 넣으면 녹화된 영상이 재생됩니다. VOD 제공 여부는 어드민에서 방송별로 설정할 수 있습니다.</p>
     </div>
   </div>
 
@@ -642,9 +650,12 @@ window.<span class="fn">sauceflexFloatingModeExit</span> = () => {
       <span class="faq-chevron">▾</span>
     </div>
     <div class="faq-body" hidden>
-      <p>iframe으로 연동한 경우 <code>allow</code> 속성에 <code>fullscreen</code>이 포함되어 있는지 확인하세요. 라이브러리 방식에서는 컨테이너에 <code>position: fixed; width: 100%; height: 100%;</code>를 설정하면 전체 화면처럼 동작합니다.</p>
+      <p>iframe으로 연동한 경우 <code>allow</code> 속성에 <code>fullscreen</code>이 포함되어 있는지 확인하세요. 라이브러리 방식에서는 <code>setPosition</code> 명령에 <code>'fullscreen'</code>을 넘기면 전체 화면으로 전환됩니다.</p>
       <div class="faq-code"><pre><span class="c">&lt;!-- iframe 방식: allow 속성 확인 --&gt;</span>
-<span class="t">&lt;iframe</span> <span class="k">allow</span>=<span class="s">"autoplay; fullscreen; picture-in-picture"</span> ...<span class="t">&gt;&lt;/iframe&gt;</span></pre></div>
+<span class="t">&lt;iframe</span> <span class="k">allow</span>=<span class="s">"autoplay; fullscreen; picture-in-picture"</span> ...<span class="t">&gt;&lt;/iframe&gt;</span>
+
+<span class="c">// 라이브러리 방식</span>
+SauceLive.<span class="fn">Player</span>(<span class="s">'setPosition'</span>, <span class="s">'fullscreen'</span>)</pre></div>
       <div class="faq-links">
         <a href="/docs/saucelive-player-web-advanced-iframe" class="faq-link-chip">📋 iframe 연동 가이드 →</a>
       </div>
@@ -656,7 +667,7 @@ window.<span class="fn">sauceflexFloatingModeExit</span> = () => {
 <div class="contact-banner">
   <div class="contact-text">
     <h3>여전히 해결이 안 되셨나요?</h3>
-    <p>위 FAQ에서 해결하지 못한 문제는 고객성공팀으로 문의해 주세요.<br>문의 시 오류 메시지, 사용 환경, 재현 단계를 함께 전달해 주세요.</p>
+    <p>위 FAQ에서 해결하지 못한 문제는 고객성공팀으로 문의하세요.<br>문의 시 오류 메시지, 사용 환경, 재현 단계를 함께 전달해 주세요.</p>
   </div>
   <div class="contact-btns">
     <a href="mailto:csm@mobidoo.co.kr" class="contact-btn primary" target="_blank" rel="noopener noreferrer">📧 이메일 문의</a>

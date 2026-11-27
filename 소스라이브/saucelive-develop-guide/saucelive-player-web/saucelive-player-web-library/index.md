@@ -1,6 +1,6 @@
 ---
 title: 라이브러리 연동
-excerpt: 'JS 라이브러리를 삽입해 자사몰 페이지에 소스라이브 플레이어를 직접 구성하는 방식입니다. 사용자 인증·플로팅·브릿지 이벤트 등 부가 기능을 모두 활용할 수 있습니다.'
+excerpt: '소스라이브 플레이어 웹 SDK를 설치해 자사몰 페이지에 플레이어를 직접 구성하는 방식입니다. 사용자 인증·플로팅·브릿지 이벤트 등 부가 기능을 모두 활용할 수 있습니다.'
 icon: 📦
 deprecated: false
 hidden: false
@@ -261,7 +261,7 @@ a.order-item:hover .order-num.opt { background: var(--text-mid); }
       <div class="order-num">1</div>
       <div class="order-text">
         <strong>라이브러리 설치</strong>
-        <span>라이브러리 스크립트 삽입 및 기본 표시 확인</span>
+        <span>웹 SDK 설치 코드 삽입 및 기본 표시 확인</span>
       </div>
       <span class="order-arrow">→</span>
     </a>
@@ -285,7 +285,7 @@ a.order-item:hover .order-num.opt { background: var(--text-mid); }
       <div class="order-num opt">4</div>
       <div class="order-text">
         <strong>라이브러리 파라미터 레퍼런스 <span class="opt-tag">참고</span></strong>
-        <span>setInit · setMemberObject · setMemberToken · setFloatingType 전체 파라미터 확인</span>
+        <span>시작 옵션 · 명령 · 이벤트 · 오류 코드 전체 확인</span>
       </div>
       <span class="order-arrow">→</span>
     </a>

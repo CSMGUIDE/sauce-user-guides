@@ -14,7 +14,7 @@ metadata:
 - **소스라이브 계정이 이미 있다면**, 소스라이브 어드민에 로그인 후 아임웹의 소스라이브 앱 설치가 진행 가능합니다.
 
 <Callout icon="📘" theme="info">
-  아임웹에 소스라이브 연동 앱을 설치하기 전, 아래 정보를 [모비두 고객성공팀](mailto:csm_sol@mobidoo.co.kr)에 미리 전달해 주세요.
+  아임웹에 소스라이브 연동 앱을 설치하기 전, 아래 정보를 [모비두 고객성공팀](mailto:csm@mobidoo.co.kr)에 미리 전달하세요.
 
     <Image align="center" src="https://files.readme.io/a8cd449022ecb5e6e2a8b9b509428fd15ce7e1d8ba1a498655bce1d7ccc59fa4-__2.png" />
 </Callout>
@@ -166,8 +166,5 @@ metadata:
 <Callout icon="➕" theme="default">
   ### 아래 타이틀을 클릭하고 더 많은 🔗연동 정보🔗를 확인해보세요.
 
-  - [플레이어와 회원 연동](https://docs.sauce.im/docs/imweb-saucelive)
   - [주문 연동](https://docs.sauce.im/docs/imweb-order)
-  - [플레이어 플로팅 구현](https://docs.sauce.im/docs/imweb-saucelive-custom-floating)
-  - [연동 시 상세 기능](https://docs.sauce.im/docs/imweb-easy-integration-guide)
 </Callout>

@@ -10,7 +10,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
+  pages:
+    - slug: live-analysis
+      title: 라이브
+      type: basic
 ---
 **소스 어드민** > **분석** > **대시보드**에 대한 설명입니다. 대시보드는 다음과 같이 활용할 수 있습니다.
 

@@ -1,6 +1,6 @@
 ---
 title: 고급·문제해결
-excerpt: 'iframe 연동, 에러 대응, 자주 묻는 질문, 라이브러리 릴리즈 노트 등 심화 설정과 문제 해결을 위한 가이드입니다.'
+excerpt: 'iframe 연동, 에러 대응, 자주 묻는 질문, 릴리즈 노트 등 심화 설정과 문제 해결을 위한 가이드입니다.'
 icon: 🔧
 deprecated: false
 hidden: false
@@ -217,7 +217,7 @@ body {
     <a href="/docs/saucelive-player-web-advanced-release-notes" class="guide-card">
       <div class="gc-emoji">📝</div>
       <div class="gc-title">릴리즈 노트</div>
-      <div class="gc-desc">웹 라이브러리 버전별 변경사항과 신기능을 확인할 수 있습니다.</div>
+      <div class="gc-desc">소스라이브 플레이어 웹 SDK와 구형 라이브러리의 버전별 변경사항과 신기능을 확인할 수 있습니다.</div>
       <div class="gc-arrow">가이드 보기 →</div>
     </a>
   </div>

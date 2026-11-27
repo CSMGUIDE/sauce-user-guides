@@ -1,6 +1,6 @@
 ---
 title: 브릿지 이벤트 연동
-excerpt: '소스라이브 플레이어와 자사몰·네이티브 앱 사이의 양방향 이벤트 통신 구조입니다. 상품 클릭, 쿠폰 다운로드, 로그인 요청 등 플레이어 내 이벤트가 발생하면 자사몰에서 직접 처리할 수 있습니다. 브릿지 이벤트는 실행 환경(웹·Android·iOS)을 자동 감지하여 적합한 방식으로 이벤트를 전달합니다.'
+excerpt: '소스라이브 플레이어와 자사몰 사이의 양방향 이벤트 통신 구조입니다. 상품 클릭, 쿠폰 다운로드, 로그인 요청 등 플레이어 내 이벤트가 발생하면 자사몰에서 직접 처리할 수 있습니다. 소스라이브 플레이어 웹 SDK의 `on`으로 필요한 이벤트만 등록하고, 등록하지 않은 클릭은 웹 SDK가 기본 동작으로 처리합니다.'
 icon: 🌉
 deprecated: false
 hidden: false
@@ -562,13 +562,13 @@ body {
 <div class="page-meta">
     <div class="meta-chip"><span>⏱</span> 예상 소요 시간: 5분</div>
 
-    <div class="meta-chip"><span>📋</span> 사전 조건: 라이브러리 기본 설정 또는 URL 연동 완료</div>
+    <div class="meta-chip"><span>📋</span> 사전 조건: <a class="sl-link" href="/docs/saucelive-player-web-library-installation">라이브러리 설치</a> 완료</div>
 </div>
 
 <!-- 브릿지 이벤트 동작 원리 -->
 <div class="section">
   <div class="section-title">브릿지 이벤트 동작 원리</div>
-  <p class="section-sub">플레이어에서 이벤트가 발생하면 실행 환경을 자동으로 감지하여 아래 세 가지 방식 중 하나로 전달합니다. 자사몰 또는 네이티브 앱은 해당 환경에 맞는 방식으로 수신 처리를 구현합니다.</p>
+  <p class="section-sub">플레이어에서 이벤트가 발생하면 소스라이브 플레이어 웹 SDK가 자사몰 페이지로 전달합니다. 자사몰은 <code>SauceLive.Player('on', 이벤트 이름, 처리 함수)</code>로 필요한 이벤트의 수신 처리를 구현합니다.</p>
 
   <div class="bridge-diagram">
     <div class="bd-box left">
@@ -577,184 +577,52 @@ body {
       <div class="bd-desc">상품 클릭, 쿠폰 다운로드, 로그인 버튼 클릭, 리워드 달성 등의 액션 발생 시 브릿지 이벤트를 통해 전달합니다.</div>
     </div>
     <div class="bd-center">
-      <div class="bd-label" style="margin-bottom:10px;">환경 자동 감지</div>
+      <div class="bd-label" style="margin-bottom:10px;">웹 SDK</div>
       <div class="bd-env-rows">
         <div class="bd-env-row">
           <span class="bd-env-tag web">웹</span>
-          <span class="bd-env-method">postMessage / addEventListener</span>
-        </div>
-        <div class="bd-env-row">
-          <span class="bd-env-tag aos">Android</span>
-          <span class="bd-env-method">window.sauceflex[key]()</span>
-        </div>
-        <div class="bd-env-row">
-          <span class="bd-env-tag ios">iOS</span>
-          <span class="bd-env-method">webkit.messageHandlers[key]</span>
+          <span class="bd-env-method">SauceLive.Player('on', …)</span>
         </div>
       </div>
       <div class="bd-arrow" style="margin-top:10px;">→</div>
     </div>
     <div class="bd-box right">
-      <div class="bd-label">자사몰 / 네이티브 앱</div>
+      <div class="bd-label">자사몰</div>
       <div class="bd-title">이벤트 처리</div>
-      <div class="bd-desc">등록한 리스너 또는 인터페이스에서 이벤트를 수신하고, 페이지 이동·API 호출 등 원하는 동작을 수행합니다.</div>
+      <div class="bd-desc">등록한 처리 함수에서 이벤트를 수신하고, 페이지 이동·API 호출 등 원하는 동작을 수행합니다.</div>
     </div>
   </div>
 
   <div class="note-info">
-    📘 <span><strong>환경별 수신 데이터 구조가 다릅니다.</strong> 웹 환경은 <code>{"{ key, params }"}</code> 형태의 JSON 문자열을 수신하며 <code>key</code>로 이벤트를 구분합니다. Android·iOS 네이티브 환경은 <code>params</code>만 JSON 문자열로 수신하며, 호출된 메서드·핸들러 이름 자체가 이벤트 key 역할을 합니다.</span>
+    📘 <span>앱 웹뷰에서 플레이어를 열 때는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-webview">앱 웹뷰 브릿지</a>를 확인하세요. 앱이 플레이어 주소를 바로 열면 이벤트는 앱의 네이티브 브릿지로 전달됩니다.</span>
   </div>
 </div>
 
 <!-- 적용 방법 -->
 <div class="section">
   <div class="section-title">적용 방법</div>
-  <p class="section-sub">실행 환경에 맞는 탭을 선택하세요. 구현해야 할 이벤트만 추가합니다.</p>
+  <p class="section-sub">설치 코드 뒤에 구현해야 할 이벤트만 추가합니다.</p>
 
-  <input type="radio" name="bridge-env" id="benv-web" checked hidden>
-  <input type="radio" name="bridge-env" id="benv-aos" hidden>
-  <input type="radio" name="bridge-env" id="benv-ios" hidden>
-  <div class="env-tab-nav">
-    <label for="benv-web" class="env-tab-label is-active" onclick="(function(b){var n=b.parentElement,ls=n.querySelectorAll('.env-tab-label'),idx=Array.prototype.indexOf.call(ls,b);ls.forEach(function(l,i){l.classList.toggle('is-active',i===idx)});var ps=n.parentElement.querySelectorAll('.env-panel');ps.forEach(function(p,i){p.style.display=i===idx?'block':'none'})})(this)">웹 (JavaScript)</label>
-    <label for="benv-aos" class="env-tab-label" onclick="(function(b){var n=b.parentElement,ls=n.querySelectorAll('.env-tab-label'),idx=Array.prototype.indexOf.call(ls,b);ls.forEach(function(l,i){l.classList.toggle('is-active',i===idx)});var ps=n.parentElement.querySelectorAll('.env-panel');ps.forEach(function(p,i){p.style.display=i===idx?'block':'none'})})(this)">Android (Kotlin)</label>
-    <label for="benv-ios" class="env-tab-label" onclick="(function(b){var n=b.parentElement,ls=n.querySelectorAll('.env-tab-label'),idx=Array.prototype.indexOf.call(ls,b);ls.forEach(function(l,i){l.classList.toggle('is-active',i===idx)});var ps=n.parentElement.querySelectorAll('.env-panel');ps.forEach(function(p,i){p.style.display=i===idx?'block':'none'})})(this)">iOS (Swift)</label>
-  </div>
-
-  <!-- 웹 탭 -->
-  <div class="env-panel" id="epanel-web" style="display:block;">
-    <div class="code-block">
+  <div class="code-block">
       <div class="code-header">
         <span class="code-lang">JavaScript</span>
         <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
       </div>
-      <pre>window.<span class="fn">addEventListener</span>(<span class="s">'message'</span>, (e) => {
-  <span class="c">// 데이터가 문자열인 경우에만 처리</span>
-  <span class="k">if</span> (<span class="k">typeof</span> e.data !== <span class="s">'string'</span>) <span class="k">return</span>
-  <span class="k">const</span> { key, params } = JSON.<span class="fn">parse</span>(e.data)
+      <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'loginClick'</span>, (e) => {
+  <span class="c">// e.broadcastId · shopId · shopName 로 요청 출처 식별 가능</span>
+  location.href = <span class="s">'/login'</span>
+})
 
-  <span class="k">switch</span> (key) {
-    <span class="k">case</span> <span class="s">'sauceflexMoveProduct'</span>:
-      window.location.href = params.linkUrl
-      <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexMoveLogin'</span>:
-      <span class="c">// params.broadcastId · shopId · shopName 로 요청 출처 식별 가능</span>
-      window.location.href = <span class="s">'/login'</span>
-      <span class="k">break</span>
-    <span class="c">// 필요한 이벤트를 추가하세요</span>
-  }
-})</pre>
-    </div>
-    <div class="note-warn">
-      ⚠️ <span><strong>이벤트 데이터 검증:</strong> <code>typeof e.data !== 'string'</code> 조건으로 다른 출처의 메시지를 걸러내세요. 브라우저 확장 프로그램 등에서도 <code>message</code> 이벤트가 발생할 수 있습니다.</span>
-    </div>
-  </div>
+SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'productClick'</span>, (e) => {
+  <span class="c">// 등록하지 않으면 웹 SDK가 linkUrl로 이동한다. 새 창으로 열 때만 등록</span>
+  window.<span class="fn">open</span>(e.linkUrl, <span class="s">'_blank'</span>)
+})
 
-  <!-- Android 탭 -->
-  <div class="env-panel" id="epanel-aos">
-    <div class="code-block">
-      <div class="code-header">
-        <span class="code-lang">Kotlin — JavascriptInterface 정의</span>
-        <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
-      </div>
-      <pre><span class="c">// 1. JavascriptInterface 클래스 정의</span>
-<span class="k">class</span> <span class="fn">SauceflexBridge</span> {
-
-    <span class="c">// params가 있는 이벤트 — JSON 문자열로 수신</span>
-    @JavascriptInterface
-    <span class="k">fun</span> <span class="fn">sauceflexMoveProduct</span>(payload: String?) {
-        <span class="k">val</span> params = JSONObject(payload ?: <span class="k">return</span>)
-        <span class="k">val</span> linkUrl = params.<span class="fn">getString</span>(<span class="s">"linkUrl"</span>)
-        <span class="c">// 상품 페이지로 이동</span>
-    }
-
-    <span class="c">// params가 없는 이벤트 — 인자 없이 호출됨</span>
-    @JavascriptInterface
-    <span class="k">fun</span> <span class="fn">sauceflexMoveExit</span>() {
-        <span class="c">// 이전 화면으로 이동</span>
-    }
-
-    <span class="c">// 로그인 요청 — params(broadcastId·shopId·shopName)와 함께 호출됨</span>
-    @JavascriptInterface
-    <span class="k">fun</span> <span class="fn">sauceflexMoveLogin</span>(payload: String?) {
-        <span class="k">val</span> params = JSONObject(payload ?: <span class="s">"{}"</span>)
-        <span class="k">val</span> shopId = params.<span class="fn">optString</span>(<span class="s">"shopId"</span>, <span class="s">""</span>)
-        <span class="c">// 로그인 페이지로 이동</span>
-    }
-
-    <span class="c">// 필요한 이벤트를 추가하세요</span>
-}</pre>
+<span class="c">// 필요한 이벤트를 추가하세요</span></pre>
     </div>
-    <div class="code-block">
-      <div class="code-header">
-        <span class="code-lang">Kotlin — WebView에 등록</span>
-        <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
-      </div>
-      <pre><span class="c">// 2. WebView에 "sauceflex" 이름으로 등록</span>
-webView.settings.javaScriptEnabled = <span class="k">true</span>
-webView.<span class="fn">addJavascriptInterface</span>(<span class="fn">SauceflexBridge</span>(), <span class="s">"sauceflex"</span>)</pre>
-    </div>
-    <div class="note-info">
-      📘 <span>이벤트 이름(예: <code>sauceflexMoveProduct</code>)이 메서드 이름과 동일합니다. 등록 이름은 반드시 <strong><code>"sauceflex"</code></strong>로 고정해야 합니다.</span>
-    </div>
-  </div>
-
-  <!-- iOS 탭 -->
-  <div class="env-panel" id="epanel-ios">
-    <div class="code-block">
-      <div class="code-header">
-        <span class="code-lang">Swift — WKWebView 설정</span>
-        <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
-      </div>
-      <pre><span class="c">// 1. 이벤트별 message handler 등록</span>
-<span class="k">let</span> config = <span class="fn">WKWebViewConfiguration</span>()
-<span class="k">let</span> contentController = <span class="fn">WKUserContentController</span>()
-contentController.<span class="fn">add</span>(self, name: <span class="s">"sauceflexMoveProduct"</span>)
-contentController.<span class="fn">add</span>(self, name: <span class="s">"sauceflexMoveLogin"</span>)
-contentController.<span class="fn">add</span>(self, name: <span class="s">"sauceflexMoveExit"</span>)
-<span class="c">// 필요한 이벤트를 추가하세요</span>
-config.userContentController = contentController
-<span class="k">let</span> webView = <span class="fn">WKWebView</span>(frame: .zero, configuration: config)</pre>
-    </div>
-    <div class="code-block">
-      <div class="code-header">
-        <span class="code-lang">Swift — WKScriptMessageHandler 구현</span>
-        <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
-      </div>
-      <pre><span class="c">// 2. 이벤트 수신 처리</span>
-<span class="k">extension</span> <span class="fn">ViewController</span>: WKScriptMessageHandler {
-    <span class="k">func</span> <span class="fn">userContentController</span>(
-        _ userContentController: WKUserContentController,
-        didReceive message: WKScriptMessage
-    ) {
-        <span class="c">// params가 없는 이벤트는 body가 null</span>
-        <span class="k">if let</span> payload = message.body <span class="k">as</span>? String,
-           <span class="k">let</span> data = payload.<span class="fn">data</span>(using: .utf8),
-           <span class="k">let</span> params = <span class="k">try</span>? JSONSerialization.<span class="fn">jsonObject</span>(with: data) <span class="k">as</span>? [String: Any] {
-            <span class="c">// params가 있는 이벤트</span>
-            <span class="k">switch</span> message.name {
-            <span class="k">case</span> <span class="s">"sauceflexMoveProduct"</span>:
-                <span class="k">let</span> linkUrl = params[<span class="s">"linkUrl"</span>] <span class="k">as</span>? String
-                <span class="c">// 상품 페이지로 이동</span>
-            <span class="k">case</span> <span class="s">"sauceflexMoveLogin"</span>:
-                <span class="k">let</span> shopId = params[<span class="s">"shopId"</span>] <span class="k">as</span>? String
-                <span class="c">// 로그인 페이지로 이동</span>
-            <span class="k">default</span>: <span class="k">break</span>
-            }
-        } <span class="k">else</span> {
-            <span class="c">// params가 없는 이벤트</span>
-            <span class="k">switch</span> message.name {
-            <span class="k">case</span> <span class="s">"sauceflexMoveExit"</span>:
-                <span class="c">// 이전 화면으로 이동</span>
-                <span class="k">break</span>
-            <span class="k">default</span>: <span class="k">break</span>
-            }
-        }
-    }
-}</pre>
-    </div>
-    <div class="note-info">
-      📘 <span>등록한 handler 이름(예: <code>"sauceflexMoveProduct"</code>)이 이벤트 key와 동일합니다. <code>message.name</code>으로 어떤 이벤트인지 구분합니다.</span>
-    </div>
+  <div class="note-warn">
+    ⚠️ <span><strong>등록한 클릭은 기본 이동(링크 이동 · 플로팅 이어 보기)이 실행되지 않습니다.</strong> 필요한 이동은 처리 함수에서 모두 구현하세요.<br>
+    방송마다 다르게 처리하려면 처리 함수 안에서 <code>broadcastId</code>로 구분하세요.</span>
   </div>
 </div>
 
@@ -764,7 +632,7 @@ config.userContentController = contentController
 <!-- 브릿지 없이 동작하는 것 -->
 <div class="section">
   <div class="section-title">브릿지 없이 동작하는 것</div>
-  <p class="section-sub">아래 동작에는 자사몰 코드가 필요하지 않습니다. 플레이어가 자체적으로 처리합니다.</p>
+  <p class="section-sub">아래 동작에는 자사몰 코드가 필요하지 않습니다. 플레이어와 웹 SDK가 자체적으로 처리합니다.</p>
 
   <ul class="auto-list">
     <li class="auto-item">
@@ -777,32 +645,40 @@ config.userContentController = contentController
     </li>
     <li class="auto-item">
       <div class="auto-mark">&#10003;</div>
-      <div class="auto-body"><strong>쿠폰 <code>apiDownload</code></strong> — 어드민에 등록한 고객사 API 를 플레이어가 직접 호출합니다</div>
+      <div class="auto-body"><strong>쿠폰 <code>apiDownload</code></strong> — 어드민에 등록한 고객사 API를 플레이어가 직접 호출합니다</div>
     </li>
     <li class="auto-item">
       <div class="auto-mark">&#10003;</div>
-      <div class="auto-body"><strong>쿠폰 <code>link</code>·<code>newWindow</code></strong> — 브릿지를 정의하지 않으면 플레이어가 해당 URL 로 직접 이동시킵니다</div>
+      <div class="auto-body"><strong>상품·배너·리워드·쿠폰 <code>link</code></strong> — 클릭 이벤트를 등록하지 않으면 웹 SDK가 <code>linkUrl</code>로 이동합니다. 같은 자사몰 안의 주소면 플레이어를 플로팅으로 줄여 다음 페이지에서 이어 재생합니다(조건은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-product-click">상품 클릭 연동</a>)</div>
+    </li>
+    <li class="auto-item">
+      <div class="auto-mark">&#10003;</div>
+      <div class="auto-body"><strong>쿠폰 <code>newWindow</code> · 슬롯 배너</strong> — 등록하지 않으면 웹 SDK가 새 창으로 엽니다. 슬롯 배너는 설정에 따라 같은 창에서 엽니다</div>
+    </li>
+    <li class="auto-item">
+      <div class="auto-mark">&#10003;</div>
+      <div class="auto-body"><strong>공유·닫기</strong> — 등록하지 않으면 웹 SDK가 자사몰 페이지 주소를 공유하고, 닫기는 플레이어를 닫습니다</div>
     </li>
   </ul>
 
   <div class="note-limit" style="margin-top:16px;">
-    ❗ <span>브릿지가 없으면 <strong>동작하지 않는 것</strong>도 있습니다. 쿠폰 <code>download</code>·<code>custom</code>, 로그인 이동, 상품 이동, 리워드 처리, 라이브 알림 신청·해제는 자사몰이 받아서 처리해야 합니다.</span>
+    ❗ <span>이벤트를 등록하지 않으면 <strong>동작하지 않는 것</strong>도 있습니다. 로그인 이동(<code>loginClick</code>), 쿠폰 <code>download</code>·<code>custom</code>(<code>couponClick</code>), 라이브 알림 신청·해제(<code>notificationRequest</code>)는 자사몰이 받아서 처리해야 합니다.</span>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">지원 이벤트 목록</div>
-  <p class="section-sub">소스라이브 플레이어가 전송하는 이벤트 목록과 각 이벤트의 상세 가이드입니다. 전체 <code>params</code> 필드 구조는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에서 확인하세요.</p>
+  <p class="section-sub">웹 SDK가 전송하는 주요 이벤트 목록과 각 이벤트의 상세 가이드입니다. 이벤트 값의 전체 필드 구조는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에서 확인하세요.</p>
 
   <div class="note-info" style="margin-bottom:16px; margin-top:0;">
     📘 <span><strong>구현 우선순위</strong><br>
-    대부분의 쇼핑몰은 <strong>로그인 연동</strong>과 <strong>상품 클릭 연동</strong>이 필수입니다. 쿠폰·리워드는 해당 기능을 어드민에서 활성화한 경우에만 구현합니다.</span>
+    자사몰은 <strong>로그인 연동</strong>이 필수입니다. 상품 클릭·리워드·쿠폰 <code>link</code>·<code>newWindow</code>는 등록하지 않아도 웹 SDK가 기본 동작으로 처리하므로, 기본 동작과 다르게 처리할 때 등록하세요. 쿠폰 <code>download</code>·<code>custom</code>과 라이브 알림은 해당 기능을 어드민에서 활성화한 경우에만 구현합니다.</span>
   </div>
 
   <table class="simple-table">
     <thead>
       <tr>
-        <th>이벤트 key</th>
+        <th>이벤트</th>
         <th>카테고리</th>
         <th style="min-width:80px;">구현 조건</th>
         <th>설명</th>
@@ -811,38 +687,38 @@ config.userContentController = contentController
     </thead>
     <tbody>
       <tr>
-        <td>sauceflexMoveLogin</td>
+        <td>loginClick</td>
         <td>로그인 연동</td>
         <td><span class="priority-tag must">필수</span></td>
-        <td>게스트가 채팅·쿠폰 등 로그인 필요 기능에 접근할 때 전송됩니다. <code>params.broadcastId</code>·<code>shopId</code>·<code>shopName</code>으로 요청 출처를 식별할 수 있습니다.</td>
+        <td>게스트가 채팅·쿠폰 등 로그인 필요 기능에 접근할 때 전송됩니다. <code>broadcastId</code>·<code>shopId</code>·<code>shopName</code>으로 요청 출처를 식별할 수 있습니다. 등록하지 않으면 로그인 페이지로 이동하지 않습니다.</td>
         <td><a class="sl-link" href="/docs/saucelive-player-web-bridge-login" style="white-space:nowrap;">가이드 보기 →</a></td>
       </tr>
       <tr>
-        <td>sauceflexMoveProduct</td>
+        <td>productClick</td>
         <td>상품 클릭</td>
-        <td><span class="priority-tag must">필수</span></td>
-        <td>플레이어 내 상품을 클릭했을 때 전송됩니다. <code>params.linkUrl</code>에 상품 페이지 URL이 포함됩니다.</td>
+        <td><span class="priority-tag recommend">직접 처리 시</span></td>
+        <td>플레이어 내 상품을 클릭했을 때 전송됩니다. <code>linkUrl</code>에 상품 페이지 URL이 포함됩니다. 등록하지 않으면 웹 SDK가 이 URL로 이동합니다.</td>
         <td><a class="sl-link" href="/docs/saucelive-player-web-bridge-product-click" style="white-space:nowrap;">가이드 보기 →</a></td>
       </tr>
       <tr>
-        <td>sauceflexMoveCoupon</td>
+        <td>couponClick</td>
         <td>쿠폰 버튼 클릭</td>
-        <td><span class="priority-tag recommend">쿠폰 사용 시</span></td>
+        <td><span class="priority-tag recommend">download·custom 쿠폰 사용 시</span></td>
         <td>쿠폰 버튼 클릭 시 전송됩니다. <code>couponType</code>으로 처리 방식을 구분합니다. 쿠폰 코드·ID 등이 포함됩니다.</td>
         <td><a class="sl-link" href="/docs/saucelive-player-web-bridge-coupon" style="white-space:nowrap;">가이드 보기 →</a></td>
       </tr>
       <tr>
-        <td>sauceflexMoveReward</td>
+        <td>rewardClick</td>
         <td>리워드 CLICK 버튼 클릭</td>
-        <td><span class="priority-tag recommend">리워드 캠페인 시</span></td>
-        <td>리워드 달성 후 CLICK 버튼을 클릭할 때 전송됩니다. 리워드 처리를 위한 링크 URL이 포함됩니다.</td>
+        <td><span class="priority-tag recommend">직접 처리 시</span></td>
+        <td>리워드 달성 후 CLICK 버튼을 클릭할 때 전송됩니다. 리워드 처리를 위한 링크 URL이 포함됩니다. 등록하지 않으면 웹 SDK가 이 URL로 이동합니다.</td>
         <td><a class="sl-link" href="/docs/saucelive-player-web-bridge-reward" style="white-space:nowrap;">가이드 보기 →</a></td>
       </tr>
       <tr>
-        <td>sauceflexTurnOnNotification</td>
+        <td>notificationRequest</td>
         <td>라이브 알림 버튼</td>
         <td><span class="priority-tag recommend">라이브 알림 사용 시</span></td>
-        <td>라이브 예고 플레이어의 알림 버튼을 누를 때 전송됩니다. 알림 받기/해제 처리 후 콜백 이벤트를 다시 전송해야 합니다.</td>
+        <td>라이브 예고 플레이어의 알림 버튼을 누를 때 전송됩니다. 알림 신청·해제 처리 후 <code>respondToNotification</code> 명령으로 결과를 돌려줘야 합니다.</td>
         <td><a class="sl-link" href="/docs/saucelive-player-web-bridge-notification" style="white-space:nowrap;">가이드 보기 →</a></td>
       </tr>
     </tbody>
@@ -851,16 +727,15 @@ config.userContentController = contentController
 
 <div class="divider"></div>
 
-<!-- 플레이어로 보내는 이벤트 -->
+<!-- 플레이어로 보내는 명령 -->
 <div class="section">
-  <div class="section-title">플레이어로 보내는 이벤트</div>
-  <p class="section-sub">방향이 반대인 이벤트입니다. 자사몰·네이티브 앱이 플레이어로 전송합니다.<br>
-  웹은 플레이어 <code>iframe</code> 의 <code>contentWindow.postMessage</code>, 앱 웹뷰는 <code>evaluateJavascript</code> 로 <code>window.postMessage</code> 를 호출합니다.</p>
+  <div class="section-title">플레이어로 보내는 명령</div>
+  <p class="section-sub">방향이 반대인 호출입니다. 자사몰이 <code>SauceLive.Player('명령', 인자)</code>로 플레이어에 전송하고, 결과를 Promise로 돌려받습니다.</p>
 
   <table class="simple-table">
     <thead>
       <tr>
-        <th>이벤트 key</th>
+        <th>명령</th>
         <th style="min-width:80px;">전송 시점</th>
         <th>설명</th>
         <th style="min-width:100px;">상세 가이드</th>
@@ -868,15 +743,21 @@ config.userContentController = contentController
     </thead>
     <tbody>
       <tr>
-        <td><code>sauceflexEnterAsGuest</code></td>
-        <td><code>sauceflexEnter</code> 수신 직후</td>
-        <td>플레이어에 저장된 회원 토큰을 폐기하고 게스트로 진입시킵니다. 자사몰 로그아웃을 플레이어에 반영할 때 사용합니다.</td>
+        <td><code>logIn</code><br><code>logInMember</code></td>
+        <td>자사몰 로그인 후</td>
+        <td>회원 토큰(JWT 인증) 또는 회원 아이디·별명(간편 인증)으로 시청자를 회원으로 전환합니다.</td>
+        <td><a class="sl-link" href="/docs/saucelive-player-web-library-authentication">가이드 보기 →</a></td>
+      </tr>
+      <tr>
+        <td><code>logOut</code><br><code>enterAsGuest</code></td>
+        <td>자사몰 로그아웃 후</td>
+        <td>시청자를 게스트로 전환합니다. 자사몰 로그아웃을 플레이어에 반영할 때 사용합니다. 두 명령의 동작은 같습니다.</td>
         <td><a class="sl-link" href="/docs/saucelive-player-web-library-authentication-logout">가이드 보기 →</a></td>
       </tr>
       <tr>
-        <td><code>sauceflexTurnOnNotificationCallback</code><br><code>sauceflexTurnOffNotificationCallback</code></td>
+        <td><code>respondToNotification</code></td>
         <td>알림 처리 후</td>
-        <td>라이브 알림 신청·해제 결과를 알립니다. 콜백이 올 때까지 알림 버튼이 잠깁니다.</td>
+        <td>라이브 알림 신청·해제 결과를 알립니다. 결과를 받을 때까지 알림 버튼이 잠깁니다.</td>
         <td><a class="sl-link" href="/docs/saucelive-player-web-bridge-notification">가이드 보기 →</a></td>
       </tr>
     </tbody>
@@ -885,7 +766,7 @@ config.userContentController = contentController
 
 <!-- 레퍼런스 안내 -->
 <div class="note-info" style="margin-top: 48px;">
-  📘 <span>각 이벤트의 전체 <code>params</code> 필드 구조와 타입은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에서 확인하세요.</span>
+  📘 <span>각 이벤트 값의 전체 필드 구조와 타입은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에서 확인하세요.</span>
 </div>
 
 

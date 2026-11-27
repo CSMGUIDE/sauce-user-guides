@@ -21,9 +21,9 @@ SauceLive에서 제공하는 기본 플레이어 URL을 `WKWebView`에 직접 �
 
 ### 방식 B. 커스텀 도메인 연동 (라이브러리 사용)
 
-고객사 도메인의 웹페이지에 SauceLive JS 라이브러리를 설치한 후, 해당 웹페이지를 `WKWebView`에 로드합니다.
+고객사 도메인의 웹페이지에 소스라이브 플레이어 웹 SDK를 설치한 후, 해당 웹페이지를 `WKWebView`에 로드합니다.
 
-👉소스라이브 라이브러리 연동이 필요한 경우, 별도 라이브러리 가이드를 참고해 주세요. [🔗 소스라이브 라이브러리 ](https://docs.sauce.im/docs/saucelive-player-web-library)
+👉소스라이브 라이브러리 연동이 필요한 경우, 별도 라이브러리 가이드를 참고해 주세요. [🔗 라이브러리 연동](https://docs.sauce.im/docs/saucelive-player-web-library)
 
 ### 방식 C. 커스텀 도메인 연동 (라이브러리 미사용)
 
@@ -149,7 +149,11 @@ webView.load(URLRequest(url: clientDomainUrl))
 
 # 5. JavaScript 브릿지 연동 (Bridge Integration)
 
-SauceLive 플레이어 내부에서 발생하는 액션을 네이티브 앱에서 처리하기 위해 `WKScriptMessageHandler`를 등록합니다.<br />웹에서 전달하는 JSON 객체인 `payload` 데이터를 파싱하여 네이티브 앱 동작을 구현할 수 있습니다.
+SauceLive 플레이어 내부에서 발생하는 액션을 네이티브 앱에서 처리하기 위해 `WKScriptMessageHandler`를 등록합니다.<br />웹에서 전달하는 JSON 문자열인 `payload` 데이터를 파싱하여 네이티브 앱 동작을 구현할 수 있습니다.
+
+> 📘 방식 B는 이 절의 핸들러를 등록하지 않습니다
+>
+> 이 절의 `sauceflex…` 핸들러는 방식 A와 방식 C에서 등록합니다. 방식 B는 `sauceflex…` 이름을 등록하지 않고, 앱이 정한 이름의 핸들러 하나(예: `shopApp`)만 등록해 고객사 웹페이지가 넘기는 이벤트를 받습니다. 방식 B의 코드는 [🔗 앱 웹뷰 브릿지](https://docs.sauce.im/docs/saucelive-player-web-bridge-webview)를 참고하세요.
 
 ## 5.1 브릿지 객체 생성
 
@@ -173,8 +177,10 @@ final class SauceLiveBridge: NSObject, WKScriptMessageHandler {
             }
 
         case "sauceflexCouponIosScheme":
-            if let urlString = message.body as? String,
-               let url = URL(string: urlString) {
+            // body는 JSON 문자열이며 schemeUrl에 앱스킴이 들어 있습니다.
+            if let data = (message.body as? String)?.data(using: .utf8),
+               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let url = URL(string: json["schemeUrl"] as? String ?? "") {
                 UIApplication.shared.open(url)
             }
 
@@ -185,7 +191,7 @@ final class SauceLiveBridge: NSObject, WKScriptMessageHandler {
 }
 ```
 
-👉 전체 Payload 규격과 메서드는  [🔗 SauceLive Payload 스펙 가이드 문서](https://docs.sauce.im/docs/saucelive-player-web-bridge-payload)를 참고해 주세요.
+👉 전체 Payload 규격과 메서드는  [🔗 브릿지 이벤트 레퍼런스 › 앱 웹뷰 이름](https://docs.sauce.im/docs/saucelive-player-web-bridge-payload#sl-webview-names)을 참고해 주세요.
 
 ## 5.2 WebView에 브릿지 연결
 
@@ -212,6 +218,19 @@ deinit {
     controller.removeScriptMessageHandler(forName: "sauceflexCouponIosScheme")
 }
 ```
+
+## 5.3 앱에서 플레이어로 전달
+
+방식 A에서는 앱이 웹뷰에서 `window.postMessage(JSON.stringify({ key, params }), '*')`를 실행해 플레이어로 전달합니다. 라이브 알림 신청(`sauceflexTurnOnNotification`)을 받았다면 결과(`sauceflexTurnOnNotificationCallback`)를 반드시 전달합니다. 전달하지 않으면 알림 버튼이 잠긴 채 남습니다. 시청자가 앱에서 로그인하면 `accessToken` 쿼리를 붙인 플레이어 URL을 다시 로드합니다.
+
+```swift
+webView.evaluateJavaScript(
+    "window.postMessage(JSON.stringify({ key: 'sauceflexTurnOnNotificationCallback', " +
+    "params: { broadcastId: '\(broadcastId)', result: 'success' } }), '*')"
+)
+```
+
+👉 전달할 수 있는 key와 params는 [🔗 앱 웹뷰 브릿지](https://docs.sauce.im/docs/saucelive-player-web-bridge-webview)를 참고해 주세요.
 
 ***
 

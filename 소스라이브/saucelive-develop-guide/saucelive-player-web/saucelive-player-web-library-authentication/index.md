@@ -723,8 +723,8 @@ input[type="radio"] { display: none; }
         </button>
         <button class="wiz-btn" onclick="(function(){var d=document;d.getElementById('dot-4').classList.replace('active','done');d.getElementById('wiz-q4').style.display='none';d.getElementById('res-simple').style.display='block'})()">
           <span class="wiz-btn-emoji">🏗️</span>
-          <span class="wiz-btn-label">어렵다 / 웹빌더 사용 중</span>
-          <span class="wiz-btn-sub">서버 구현이 어렵거나 카페24 등 웹빌더를 사용한다</span>
+          <span class="wiz-btn-label">어렵다</span>
+          <span class="wiz-btn-sub">서버에서 JWT 토큰을 발급하기 어렵다</span>
         </button>
       </div>
     </div>
@@ -739,7 +739,7 @@ input[type="radio"] { display: none; }
             <div class="wiz-result-title">게스트 모드</div>
           </div>
         </div>
-        <p class="wiz-result-reason">회원 기능 없이 플레이어만 실행합니다. 별도 인증 코드 없이 <code>setInit()</code>과 <code>load()</code>만으로 동작합니다.</p>
+        <p class="wiz-result-reason">회원 기능 없이 플레이어만 실행합니다. 별도 인증 코드 없이 설치 코드만으로 동작합니다.</p>
         <div class="wiz-result-actions">
           <a class="wiz-goto-btn" href="#guest">구현 코드 보기 →</a>
           <button class="wiz-reset-btn" onclick="(function(){var d=document;['wiz-q2','wiz-q3','wiz-q4','res-guest','res-jwt','res-simple','res-inplayer'].forEach(function(id){d.getElementById(id).style.display='none'});d.getElementById('wiz-q1').style.display='block';['dot-1','dot-2','dot-3','dot-4'].forEach(function(id,i){d.getElementById(id).className='wiz-step-dot'+(i===0?' active':'')})})()">다시 선택</button>
@@ -809,7 +809,7 @@ input[type="radio"] { display: none; }
 <!-- ② 인증 방식 비교 -->
 <div class="section">
   <div class="section-title">인증 방식 비교</div>
-  <p class="section-sub">네 가지 방식의 기능과 제약입니다. 방식 이름을 누르면 구현 가이드로 이동합니다.</p>
+  <p class="section-sub">방식 이름을 누르면 구현 가이드로 이동합니다.</p>
 
   <div class="table-scroll">
   <table class="compare-table">
@@ -866,11 +866,14 @@ input[type="radio"] { display: none; }
     </tbody>
   </table>
   </div>
+  <div class="note-info">
+    📘 <span><strong>카페24 · 메이크샵 몰</strong>은 인증 방식을 적용하지 않습니다. <a class="sl-link" href="https://docs.sauce.im/docs/saucelive-webbuilder-guide">웹빌더 연동 가이드</a>를 따르세요.</span>
+  </div>
 </div>
 
 <div class="section">
   <div class="section-title">로그인 모달 화면</div>
-  <p class="section-sub">사용하는 인증 방식에 따라 플레이어에 표시되는 모달이 다릅니다.</p>
+  <p class="section-sub">인증 방식마다 플레이어에 표시되는 모달이 다릅니다.</p>
   <div class="sl-shot" style="display:flex;gap:18px;align-items:stretch;flex-wrap:wrap;margin:14px 0;">
     <div style="flex:1 1 240px;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;background:var(--bg);padding:16px;">
       <div style="font-size:.8rem;font-weight:700;margin-bottom:12px;color:var(--dev);">자사몰 로그인 연동 방식</div>
@@ -902,13 +905,17 @@ input[type="radio"] { display: none; }
             <span class="code-lang">HTML — 게스트 모드</span>
             <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
           </div>
-          <pre><span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">'sauce_live'</span><span class="t">&gt;&lt;/div&gt;</span>
-<span class="t">&lt;script</span> <span class="k">type</span><span class="p">=</span><span class="s">"text/javascript"</span>
-        <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/js/SauceLiveLib.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+          <pre><span class="c">&lt;!-- &lt;head&gt; 안: 설치 코드 --&gt;</span>
+<span class="t">&lt;script&gt;</span>(function(w,n){var s=w[n]=w[n]||{};s.Player=s.Player||function(){(s.Player.q=s.Player.q||[]).push(arguments)}})(window,<span class="s">'SauceLive'</span>);<span class="t">&lt;/script&gt;</span>
+<span class="t">&lt;script</span> <span class="k">async</span> <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/web-sdk/saucelive-player.min.js"</span><span class="t">&gt;&lt;/script&gt;</span>
 <span class="t">&lt;script&gt;</span>
-  window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-  window.SauceLiveLib.<span class="fn">load</span>(); <span class="c">// 기본 컨테이너 ID: 'sauce_live'</span>
-<span class="t">&lt;/script&gt;</span></pre>
+  SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+    <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>  <span class="c">// auth 를 넘기지 않으면 게스트 모드입니다</span>
+  });
+<span class="t">&lt;/script&gt;</span>
+
+<span class="c">&lt;!-- 플레이어 컨테이너 --&gt;</span>
+<span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">"saucelive-player"</span><span class="t">&gt;&lt;/div&gt;</span></pre>
         </div>
       </div>
 

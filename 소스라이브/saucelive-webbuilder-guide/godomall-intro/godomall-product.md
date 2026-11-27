@@ -151,9 +151,7 @@ next:
 <Callout icon="➕" theme="default">
   ### 아래 타이틀을 클릭하고 더 많은 🔗연동 정보🔗를 확인해보세요.
 
-  * [플레이어 연동](https://docs.sauce.im/docs/godomall-saucelive)
   * [주문 연동](https://docs.sauce.im/docs/godomall-order)
-  * [연동 시 상세 기능](https://docs.sauce.im/docs/godomall-easy-integration-guide)
   * [소스클립 연동](https://docs.sauce.im/docs/godomall-sauceclip)
   * [쇼룸 연동](https://docs.sauce.im/docs/godomall-showroom)
 </Callout>

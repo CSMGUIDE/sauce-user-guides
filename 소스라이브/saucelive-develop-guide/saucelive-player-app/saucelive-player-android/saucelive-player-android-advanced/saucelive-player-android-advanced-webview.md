@@ -409,7 +409,7 @@ body {
   </div>
 
   <div class="note-info">
-    📘 <span><strong>웹뷰 가이드는 3가지 방식을 다룹니다.</strong> 소스라이브 도메인 URL 을 그대로 로드하는 방법, 자사 도메인에 <a class="sl-link" href="/docs/saucelive-player-web-library">웹 라이브러리</a>를 설치해 로드하는 방법, 라이브러리 없이 직접 임베드하는 방법입니다.</span>
+    📘 <span><strong>웹뷰 가이드는 3가지 방식을 다룹니다.</strong> 소스라이브 URL 을 로드하는 방법, 자사 도메인에 <a class="sl-link" href="/docs/saucelive-player-web-library">소스라이브 플레이어 웹 SDK</a>를 설치해 로드하는 방법, 웹 SDK 없이 임베드하는 방법입니다.</span>
   </div>
 
   <div class="note-info">

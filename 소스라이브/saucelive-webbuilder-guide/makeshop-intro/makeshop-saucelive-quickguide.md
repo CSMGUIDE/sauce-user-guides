@@ -141,17 +141,17 @@ metadata:
   </div>
 
   <div class="card-container">
-    <a href="https://docs.sauce.im/docs/makeshop-saucelive" target="_blank" class="guide-card">
+    <a href="https://docs.sauce.im/docs/makeshop-saucelive-web-sdk" target="_blank" class="guide-card">
       <div class="card-header">
         <div class="icon-bg">
-          <svg viewBox="0 0 448 512"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"></path></svg>
+          <svg viewBox="0 0 512 512"><path d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"></path></svg>
         </div>
         <div class="title-area">
           <div class="step-label">STEP 1</div>
-          <span class="title-text">플레이어와 회원 연동</span>
+          <span class="title-text">메이크샵과 소스라이브 연동</span>
         </div>
       </div>
-      <span class="desc-text">메이크샵 회원 정보를 소스라이브 플레이어와 안전하게 연동하여 원활한 시청 환경을 제공합니다.</span>
+      <span class="desc-text">기본 상단에 코드를 붙여 몰 전체에 플레이어를 띄우고 쇼룸을 만듭니다.</span>
       <div class="link-arrow">가이드 보기 →</div>
     </a>
 

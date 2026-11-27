@@ -8,7 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
+  pages:
+    - slug: staff-live
+      title: 라이브 운영하기
+      type: basic
 ---
 **파일 관리**란, 라이브를 편성이나 상품을 등록하는 등 방송 운영에 필요한 이미지, 영상 파일등을 웹의 공간에 업로드 해두고 권한이 있는 사람은 누구나 접근해 해당 자료를 다운로드 받아 사용할 수 있도록 하는 기능입니다.
 

@@ -11,8 +11,8 @@ metadata:
   robots: index
 next:
   pages:
-    - slug: faq
-      title: FAQ
+    - slug: usage-overview
+      title: 사용량 조회
       type: basic
 ---
 **채널(Channel)**&#xC740; 파트너사가 설정한 특정 유입 경로(예: 마케팅 랜딩 페이지, 캠페인 링크 등)를 통해 플레이어로 유입된 트래픽을 구분·분석하는 기능입니다.

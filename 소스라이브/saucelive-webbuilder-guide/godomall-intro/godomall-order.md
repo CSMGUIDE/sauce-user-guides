@@ -12,9 +12,9 @@ next:
 ---
 소스라이브에서 라이브를 진행했다면, **고도몰 주문 연동** 버튼 클릭 만으로 라이브 중 주문 내용을 연동해 확인할 수 있습니다.
 
-> 📘
->
-> 고도몰 로그인과 [소스라이브와의 연동](https://docs.sauce.im/docs/cafe24-saucelive)이 성공적으로 진행되었다면, **주문 연동**도 가능합니다.
+<Callout icon="📌" theme="warning">
+  주문 연동은 플레이어와 회원 연동을 마친 뒤에 쓸 수 있습니다. 고도몰의 플레이어와 회원 연동은 쇼핑몰 주소와 파트너 ID를 적어 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 메일로 요청하세요.
+</Callout>
 
 # 주문 연동 확인
 
@@ -59,9 +59,7 @@ next:
 <Callout icon="➕" theme="default">
   ### 아래 타이틀을 클릭하고 더 많은 🔗연동 정보🔗를 확인해보세요.
 
-  * [플레이어 연동](https://docs.sauce.im/docs/godomall-saucelive)
   * [앱 설치와 상품 연동](https://docs.sauce.im/docs/godomall-product)
-  * [연동 시 상세 기능](https://docs.sauce.im/docs/godomall-easy-integration-guide)
   * [소스클립 연동](https://docs.sauce.im/docs/godomall-sauceclip)
   * [쇼룸 연동](https://docs.sauce.im/docs/godomall-showroom)
 </Callout>

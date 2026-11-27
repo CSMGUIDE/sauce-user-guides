@@ -634,7 +634,7 @@ body {
 
 <!-- ② 전체 비교는 진입점(WEB 개발 가이드)으로 안내 — 중복 제거, 단일 출처화 -->
 <div class="note-info" style="margin-top:8px;">
-  📘 <span><strong>URL 방식과 라이브러리 방식의 전체 비교표</strong>는 <a class="sl-link" href="/docs/saucelive-player-web">WEB 개발 가이드</a>에서 확인할 수 있습니다. 이 페이지는 URL 방식 연동에 집중합니다.</span>
+  📘 <span><strong>URL 방식과 라이브러리 방식의 전체 비교표</strong>는 <a class="sl-link" href="/docs/saucelive-player-web">WEB 개발 가이드</a>에서 확인할 수 있습니다.</span>
 </div>
 
 <div class="divider"></div>
@@ -850,7 +850,7 @@ body {
               리다이렉트 이후 채팅이 활성화되고, 닉네임이 설정한 값으로 표시되면 <strong>회원 인증 연동이 완료</strong>된 것입니다.
             </div>
             <div class="note-green" style="margin-top:10px;">
-              ✅ <span>채팅창에 설정한 닉네임이 표시되는지 확인하세요. 표시되지 않는다면 JWT 페이로드의 <code>nickname</code> 필드를 확인하세요.</span>
+              ✅ <span>채팅창에 설정한 닉네임이 표시되는지 확인하세요. 표시되지 않는다면 JWT 페이로드의 <code>nickName</code> 필드를 확인하세요.</span>
             </div>
           </div>
         </div>
@@ -964,7 +964,7 @@ https://player.sauceflex.com/broadcast/<span class="v">lkxxxx-xxxxxx</span>?acce
 <!-- ⑤ 라이브러리 방식으로 전환할 때 -->
 <div class="section">
   <div class="section-title">라이브러리 방식으로 전환할 때</div>
-  <p class="section-sub">URL 방식으로 시작했더라도, 아래 상황에서는 라이브러리 방식으로 전환이 필요합니다. URL 방식에서 구현한 JWT 인증은 그대로 재사용합니다.</p>
+  <p class="section-sub">URL 방식으로 시작했더라도, 아래 상황에서는 라이브러리 방식으로 전환이 필요합니다.</p>
 
   <div class="upgrade-triggers">
     <div class="upgrade-trigger">
@@ -973,11 +973,11 @@ https://player.sauceflex.com/broadcast/<span class="v">lkxxxx-xxxxxx</span>?acce
     </div>
     <div class="upgrade-trigger">
       <div class="ut-icon">🎟</div>
-      <div class="ut-text"><strong>쿠폰 발급·다운로드를 자사몰 쿠폰 시스템과 연결하고 싶을 때</strong> — 브릿지 이벤트(<code>sauceflexMoveCoupon</code>)를 처리하려면 라이브러리 방식이 필요합니다.</div>
+      <div class="ut-text"><strong>쿠폰 발급·다운로드를 자사몰 쿠폰 시스템과 연결하고 싶을 때</strong> — 쿠폰 클릭 이벤트(<code>couponClick</code>)를 처리하려면 라이브러리 방식이 필요합니다.</div>
     </div>
     <div class="upgrade-trigger">
       <div class="ut-icon">🪟</div>
-      <div class="ut-text"><strong>자사몰 페이지 안에 플레이어를 인라인으로 삽입하고 싶을 때</strong> — URL 방식은 전체 페이지 이동 방식입니다. 기존 자사몰 레이아웃을 유지하면서 플레이어를 넣으려면 라이브러리가 필요합니다.</div>
+      <div class="ut-text"><strong>자사몰 페이지 안에 플레이어를 인라인으로 삽입하고 싶을 때</strong> — URL 방식은 전체 페이지 이동 방식입니다. 기존 자사몰 레이아웃을 유지하면서 플레이어를 넣으려면 라이브러리 방식이 필요합니다.</div>
     </div>
     <div class="upgrade-trigger">
       <div class="ut-icon">📱</div>
@@ -986,7 +986,7 @@ https://player.sauceflex.com/broadcast/<span class="v">lkxxxx-xxxxxx</span>?acce
   </div>
 
   <div class="note-info">
-    📘 <span><strong>두 방식 사이 전환.</strong> URL 방식에서 구현한 JWT 생성 로직은 라이브러리 방식의 <code>setMemberToken()</code>에서 그대로 재사용합니다. <a class="sl-link" href="/docs/saucelive-player-web-library">라이브러리 연동 가이드</a></span>
+    📘 <span><strong>두 방식 사이 전환.</strong> URL 방식에서 구현한 JWT 생성 로직은 라이브러리 방식의 시작 옵션 <code>auth: { token }</code>이나 <code>logIn</code> 명령에서 그대로 재사용합니다. <a class="sl-link" href="/docs/saucelive-player-web-library">라이브러리 연동 가이드</a></span>
   </div>
 </div>
 

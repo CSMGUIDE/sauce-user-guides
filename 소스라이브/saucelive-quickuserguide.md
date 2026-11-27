@@ -630,7 +630,7 @@ metadata:
     </span>
   </div>
   <div class="sup-grid">
-    <a href="mailto:csm_sol@mobidoo.co.kr" class="sup-card">
+    <a href="mailto:csm@mobidoo.co.kr" class="sup-card">
       <div class="sup-icon">✉️</div>
       <span class="sup-text">메일로 문의</span>
     </a>

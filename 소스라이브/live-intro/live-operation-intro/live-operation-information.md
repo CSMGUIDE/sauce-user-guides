@@ -8,7 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
+  pages:
+    - slug: webhard
+      title: 파일 관리 사용하기
+      type: basic
 ---
 파트너사 담당자인 **관리자, 매니저, 운영자**는 라이브를 편성해 저장한 후, **예정된 라이브** 목록에서 해당 라이브를 클릭해 방송운영 정보를 입력할 수 있습니다.
 

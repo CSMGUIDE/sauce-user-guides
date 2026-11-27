@@ -8,7 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
+  pages:
+    - slug: live-operation-information
+      title: 방송 운영 정보 설정하기
+      type: basic
 ---
 방송 운영 정보를 활용하기 위해서는 스탭의 역할과 권한에 대한 이해가 필요합니다.
 

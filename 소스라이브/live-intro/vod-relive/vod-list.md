@@ -8,11 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: vod-관리하기-copy-1
-      title: 업로드 VOD
+    - slug: vod-upload
+      title: VOD 업로드
+      type: basic
 ---
 # VOD 목록 관리
 

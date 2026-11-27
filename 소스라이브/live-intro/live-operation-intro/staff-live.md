@@ -10,7 +10,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
+  pages:
+    - slug: staff-guide
+      title: '[스탭] 전용 가이드'
+      type: basic
 ---
 라이브 송출이 시작되면 스탭은 라이브콘솔에서 채팅에 대응하고 상품을 운영할 수 있습니다.&#x20;
 

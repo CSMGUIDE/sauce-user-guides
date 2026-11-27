@@ -8,11 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: live-showroom
-      title: 쇼룸과 모아보기 설정
+    - slug: live-showroom
+      title: 쇼룸 설정
+      type: basic
 ---
 # 이벤트
 

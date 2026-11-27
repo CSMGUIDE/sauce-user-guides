@@ -60,7 +60,7 @@ next:
   13) API 레퍼런스 링크 8개를 현재 정식 주소(영문 슬러그)로 교체
   14) 웹빌더 안내 배너: 카페24 한 곳만 연결 → 5개 웹빌더를 각각 해당 가이드로 연결
   15) 노트 표기 "Library" → "라이브러리"로 통일
-  16) 웹빌더 배너에 담당자 문의 안내(csm_sol@mobidoo.co.kr) 추가
+  16) 웹빌더 배너에 담당자 문의 안내(csm@mobidoo.co.kr) 추가
   17) 2번 섹션을 문서의 인증 방식 4가지(게스트 모드·간편·JWT·플레이어 내 로그인) 카드로 재구성, 2열 배치
   18) PIP 카드 설명을 웹·앱 공통 표현으로 수정
   19) 쿠폰 카드 설명을 가이드의 쿠폰 타입(링크 이동·쿠폰 발급) 기준으로 수정, 상품 정보 노트 괄호 위치·태그명 정리
@@ -336,7 +336,7 @@ next:
 
   <div class="info-banner">
 
-    📘 <a href="https://docs.sauce.im/docs/cafe24-intro" target="_blank" rel="noopener">카페24</a>, <a href="https://docs.sauce.im/docs/godomall-intro" target="_blank" rel="noopener">고도몰</a>, <a href="https://docs.sauce.im/docs/imweb-intro" target="_blank" rel="noopener">아임웹</a>, <a href="https://docs.sauce.im/docs/makeshop-intro" target="_blank" rel="noopener">메이크샵</a>, <a href="https://docs.sauce.im/docs/shopby-intro" target="_blank" rel="noopener">샵바이</a>를 이용 중이라면 별도 개발 없이 웹빌더 간편 연동을 이용할 수 있습니다. 자세한 내용은 <a href="mailto:csm_sol@mobidoo.co.kr">모비두 담당자</a>에게 문의해 주세요.
+    📘 <a href="https://docs.sauce.im/docs/cafe24-intro" target="_blank" rel="noopener">카페24</a>, <a href="https://docs.sauce.im/docs/godomall-intro" target="_blank" rel="noopener">고도몰</a>, <a href="https://docs.sauce.im/docs/imweb-intro" target="_blank" rel="noopener">아임웹</a>, <a href="https://docs.sauce.im/docs/makeshop-intro" target="_blank" rel="noopener">메이크샵</a>, <a href="https://docs.sauce.im/docs/shopby-intro" target="_blank" rel="noopener">샵바이</a>를 이용 중이라면 별도 개발 없이 웹빌더 간편 연동을 이용할 수 있습니다. 자세한 내용은 <a href="mailto:csm@mobidoo.co.kr">모비두 담당자</a>에게 문의해 주세요.
   </div>
 
   <!-- ───── 1. 플레이어 설치 (필수) ───── -->

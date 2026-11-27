@@ -24,9 +24,9 @@ next:
 <Callout icon="📌" theme="warning">
   ### 연동을 시작하기 전에
 
-  1. **소스라이브** 파트너 계약을 완료하고 [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)에게 파트너 계정을 발급받아야 합니다.
+  1. **소스라이브** 파트너 계약을 완료하고 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 파트너 계정을 발급받아야 합니다.
   2. **파트너 ID**는 **소스 어드민** 로그인 화면의 **파트너** 칸에 입력하는 값입니다.
-  3. 예전 소스라이브 코드(`SauceLiveLib.js`)를 쓰던 몰은 아래 **예전 코드 지우기**를 먼저 진행합니다.
+  3. 구형 라이브러리(`SauceLiveLib.js`)를 쓰던 몰은 아래 **구형 코드 지우기**를 먼저 진행합니다.
 </Callout>
 
 <br />
@@ -73,8 +73,8 @@ next:
 ```
 
 <Callout icon="❗" theme="error">
-  ### 예전 코드 지우기
-  예전 소스라이브 코드가 남아 있으면 새 플레이어가 뜨지 않습니다. 공통 레이아웃에서 아래 두 가지를 지운 뒤 새 코드를 붙여 넣습니다.
+  ### 구형 코드 지우기
+  구형 라이브러리 코드가 남아 있으면 새 플레이어가 뜨지 않습니다. 공통 레이아웃에서 아래 두 가지를 지운 뒤 새 코드를 붙여 넣습니다.
   * `SauceLiveLib.js`가 들어간 `<script>` 줄과 `SauceLiveLib.`으로 시작하는 코드
   * `<body` 바로 아래의 `<div id='sauce_live'></div>`
 </Callout>
@@ -85,17 +85,54 @@ next:
 
 **STEP 1.** 스마트디자인 편집창 왼쪽 아래 **폴더추가**를 클릭하고, 폴더명에 **saucelive**를 입력한 뒤 **저장**을 클릭합니다.
 
-**STEP 2.** **화면추가**를 클릭하고 **saucelive** 폴더를 선택합니다. 파일명에 **saucelive.html**을 입력한 뒤 **저장**을 클릭합니다. 예전 소스라이브 코드로 만든 같은 이름의 페이지가 이미 있으면 새로 만들지 않고 그 페이지를 엽니다.
+**STEP 2.** **화면추가**를 클릭하고 **saucelive** 폴더를 선택합니다. 파일명에 **saucelive.html**을 입력한 뒤 **저장**을 클릭합니다. 구형 라이브러리로 만든 같은 이름의 페이지가 이미 있으면 새로 만들지 않고 그 페이지를 엽니다.
 
 **STEP 3.** **saucelive.html**의 내용을 모두 지우고 아래 코드를 고치지 않고 붙여 넣은 뒤 **저장**을 클릭합니다.
 
 ```html
 <!--@layout(/layout/basic/layout.html)-->
-<!-- 소스라이브 플레이어 자리 -->
-<div id="saucelive-player"></div>
+<!-- 소스라이브 플레이어 자리 시작 -->
+<style>
+  .slp-wrap { container-type: inline-size; }
+  #saucelive-player:empty { display: none; }
+  @media (min-width: 768px) {
+    #saucelive-player { aspect-ratio: 10000 / 5825; margin: 0 auto; width: min(100%, calc(max(572px, 100vh - var(--slp-space, 200px)) / 0.5825)); }
+    @container (max-width: 980.98px) {
+      #saucelive-player { aspect-ratio: 9 / 16; width: min(100%, calc(max(420px, 100vh - var(--slp-space, 200px)) * 9 / 16)); }
+    }
+  }
+</style>
+<div class="slp-wrap"><div id="saucelive-player"></div></div>
+<script>
+  (function () {
+    var wrap = document.querySelector('.slp-wrap');
+    function fit() {
+      var space = wrap.getBoundingClientRect().top + window.pageYOffset;
+      var el = document.elementFromPoint(window.innerWidth / 2, window.innerHeight - 2);
+      while (el && el !== document.body && el !== wrap && !wrap.contains(el)) {
+        if (getComputedStyle(el).position === 'fixed') {
+          var h = el.getBoundingClientRect().height;
+          if (h < window.innerHeight / 3) space += h;
+          break;
+        }
+        el = el.parentElement;
+      }
+      wrap.style.setProperty('--slp-space', Math.round(space) + 'px');
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
+  })();
+</script>
+<!-- 소스라이브 플레이어 자리 끝 -->
 ```
 
-첫 줄은 공통 레이아웃을 불러옵니다. 이 줄이 있어야 1에서 붙인 설치 코드가 이 페이지에도 들어갑니다. 방송은 셋째 줄의 자리에 본문 너비만큼 크게 뜹니다.
+첫 줄은 공통 레이아웃을 불러옵니다. 이 줄이 있어야 1에서 붙인 설치 코드가 이 페이지에도 들어갑니다. 방송은 플레이어 자리(`saucelive-player`)에 크게 뜹니다. PC에서는 화면 높이에 맞춰 자리 크기를 정하므로, 본문이 넓고 화면이 낮은 노트북에서도 플레이어 위아래가 잘리지 않습니다. 라이브 중인 방송이 없으면 자리는 보이지 않습니다. 세 줄 코드로 이미 만든 플레이어 페이지도 내용을 이 코드로 바꿉니다.
+
+<Callout icon="⚠️" theme="warning">
+  몰 디자인의 CSS가 플레이어 자리를 감싼 요소를 숨기면(`display: none`) 숨긴 동안 플레이어가 보이지 않습니다. 감싼 요소의 너비가 내용에 맞춰 정해져도(`inline-block` · `float` 등) 플레이어가 보이지 않습니다. 디자인을 직접 만들었거나 제작사가 만든 디자인을 쓰면, 개발 담당자나 제작사에게 이 가이드의 링크와 플레이어 페이지 주소를 보내 확인합니다.
+</Callout>
 
 <Callout icon="📘" theme="info">
   주소에 라이브 ID 없이 이 페이지를 열면 라이브 중인 방송이 뜹니다. 정해 둔 방송을 보여 주려면 아래 **방송 링크 만들기**의 링크를 씁니다.
@@ -157,7 +194,7 @@ next:
 <!-- 소스 쇼룸 끝 -->
 ```
 
-쇼룸에서 방송 카드나 라이브 배너를 누르면 2에서 만든 플레이어 페이지로 이동해 그 방송이 재생됩니다. 플레이어 페이지를 2번 과정의  /saucelive(Step1.), /saucelive.html(Step2.)이 아닌 다른 이름으로 만들었으면 `playerPage` 값을 그 주소로 바꿉니다.
+쇼룸에서 방송 카드나 라이브 배너를 누르면 2에서 만든 플레이어 페이지로 이동해 그 방송이 재생됩니다. 플레이어 페이지를 2의 STEP 1 · STEP 2에서 만든 /saucelive/saucelive.html이 아닌 다른 이름으로 만들었으면 `playerPage` 값을 그 주소로 바꿉니다.
 
 <Callout icon="📘" theme="info">
   쇼룸에 보일 콘텐츠(진행 중인 방송 · 예정 방송 · 다시보기)와 순서는 [**소스 어드민**의 쇼룸 설정](https://docs.sauce.im/docs/showroom)에서 정합니다.
@@ -177,6 +214,10 @@ next:
 
 <Callout icon="📘" theme="info">
   작은 창 왼쪽 위의 확대 버튼을 누르면 방송이 큰 창(모달)으로 열립니다. 휴대폰에서는 큰 창이 화면 전체를 덮습니다. 작은 창을 눌러도 방송은 멈추지 않고, 작은 창의 자리도 그대로입니다.
+</Callout>
+
+<Callout icon="📘" theme="info">
+  작은 창으로 방송을 보던 고객이 플레이어 페이지에 들어오면 방송이 본문 자리로 옮겨 뜹니다. 이때 영상이 1~3초 멈추고, 방문 수 집계 도구에 플레이어 페이지가 두 번 잡힐 수 있습니다.
 </Callout>
 
 **STEP 2.** 확인을 마쳤으면 복사한 디자인을 선택하고 **대표 디자인 설정**을 클릭합니다. 이때부터 고객 화면에 적용됩니다.
@@ -220,6 +261,7 @@ https://몰주소/saucelive/saucelive.html?slpBid=라이브 ID
 | 특정 페이지에서 작은 창을 띄우지 않기 | `noFloatingPathList: ['/event/*']` | 적은 페이지에서는 작은 창이 뜨지 않습니다. 플레이어 페이지처럼 방송 자리가 있는 페이지에서는 방송이 자리에 뜹니다 |
 | 작은 창을 누르면 방송 멈추기 | `floating: { isPauseOnClickEnabled: true }` | 작은 창을 누를 때마다 방송이 멈추고 다시 재생됩니다 |
 | 공유한 링크를 정한 페이지로 열기 | `share: { path: '/saucelive/saucelive.html', target: 'player' }` | 공유한 링크를 받은 사람은 플레이어 페이지에서 그 방송을 바로 봅니다 |
+| 플레이어 페이지에서 닫은 방송을 다시 띄우기 | `reopenClosedPathList: ['/saucelive/saucelive.html']` | 적은 페이지에서는 고객이 닫은 방송도 다시 뜹니다. 플레이어 페이지에서 방송을 닫고 나간 뒤 뒤로 가기로 돌아오면 닫은 방송이 자리에 다시 뜹니다. 브라우저에 따라 뒤로 가기로 돌아와도 다시 뜨지 않을 수 있습니다. 이 페이지에서는 작은 창이나 큰 창을 닫고 새로고침해도 라이브 중인 방송이 다시 뜹니다. 방송이 본문인 플레이어 페이지에만 적습니다 |
 
 옵션 두 개를 더한 셋째 줄은 아래와 같습니다.
 

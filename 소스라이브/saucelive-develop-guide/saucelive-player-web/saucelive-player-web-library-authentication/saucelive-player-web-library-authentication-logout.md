@@ -1,6 +1,6 @@
 ---
 title: 로그아웃 처리
-excerpt: '자사몰에서 로그아웃했을 때 플레이어에 남은 회원 토큰을 폐기하고 게스트로 진입시키는 방법입니다. 예약값 `guest` 를 연동 방식에 맞게 전달합니다.'
+excerpt: '자사몰에서 로그아웃했을 때 플레이어에 남은 회원 토큰을 폐기하고 게스트로 진입시키는 방법입니다. 연동 방식에 맞게 `logOut` 명령이나 예약값 `guest` 를 전달합니다.'
 icon: 🚪
 deprecated: false
 hidden: false
@@ -471,7 +471,7 @@ body {
 <!-- 왜 필요한가 -->
 <div class="section" id="sl-why">
   <div class="section-title">로그아웃 처리가 필요한 이유</div>
-  <p class="section-sub">플레이어는 인증에 성공한 회원 토큰을 <strong>플레이어 도메인의 쿠키</strong>에 저장합니다.<br>
+  <p class="section-sub">URL · 브릿지 방식으로 띄운 플레이어는 인증에 성공한 회원 토큰을 <strong>플레이어 도메인의 쿠키</strong>에 저장합니다.<br>
   자사몰과 도메인이 다르므로, 자사몰에서 로그아웃해도 이 쿠키는 남아 있습니다.</p>
 
   <div class="flow-visual">
@@ -482,10 +482,10 @@ body {
     <div class="fv-step trigger">이전 회원으로 진입</div>
   </div>
 
-  <p class="section-sub">로그아웃 시 예약값 <code>guest</code> 를 전달하면 저장된 회원 토큰을 폐기하고 게스트로 진입합니다.</p>
+  <p class="section-sub">라이브러리 방식은 쿠키에 남기지 않지만, 실행 중인 플레이어는 <code>logOut</code> 을 호출해야 게스트가 됩니다.</p>
 
   <div class="note-warn">
-    ⚠️ <span><strong>공백 문자열은 로그아웃이 아닙니다.</strong> <code>setMemberToken(' ')</code> 처럼 빈 값을 전달하면 플레이어가 이를 토큰으로 해석하지 못해 <strong>저장된 쿠키를 그대로 사용</strong>합니다. 로그아웃에는 예약값 <code>'guest'</code> 를 사용합니다.</span>
+    ⚠️ <span><strong>빈 값은 로그아웃이 아닙니다.</strong> URL의 <code>accessToken</code> 을 비워 두면 플레이어가 이를 토큰으로 해석하지 못해 <strong>저장된 쿠키를 그대로 사용</strong>합니다. 로그아웃에는 예약값 <code>guest</code> 를 사용합니다.</span>
   </div>
 </div>
 
@@ -494,16 +494,21 @@ body {
 <!-- 연동 방식별 호출 -->
 <div class="section" id="sl-how">
   <div class="section-title">연동 방식별 호출</div>
-  <p class="section-sub">세 방식의 동작은 같습니다. 사용 중인 연동 방식의 것 하나만 적용합니다.</p>
+  <p class="section-sub">사용 중인 연동 방식의 것 하나만 적용하세요.</p>
 
   <div class="table-scroll">
     <table class="info-table">
       <thead><tr><th>연동 방식</th><th>호출</th><th>적용 시점</th></tr></thead>
       <tbody>
         <tr>
-          <td>라이브러리</td>
-          <td><code>setMemberToken('guest')</code></td>
-          <td><code>load()</code> 전</td>
+          <td>라이브러리<br>(실행 중인 플레이어)</td>
+          <td><code>logOut</code> 명령</td>
+          <td>몰 로그아웃 직후</td>
+        </tr>
+        <tr>
+          <td>라이브러리<br>(새로 연 페이지)</td>
+          <td><code>auth</code> 생략</td>
+          <td><code>init</code> 시</td>
         </tr>
         <tr>
           <td>URL</td>
@@ -523,15 +528,20 @@ body {
     <div class="code-header"><span class="code-lang">JavaScript — 라이브러리 방식</span>
       <button class="copy-btn" onclick="(function(b){var c=b.parentElement.parentElement.querySelector('pre');if(!c)return;var t=c.innerText;var d=function(){b.textContent='복사됨 ✓';setTimeout(function(){b.textContent='복사'},2000)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(d,function(){})}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);d()}})(this)">복사</button>
     </div>
-<pre><span class="k">const</span> memberToken = <span class="fn">getMemberTokenFromMyServer</span>();  <span class="c">// 로그아웃 상태면 null</span>
+<pre><span class="c">// 로그아웃 뒤 연 페이지: 회원 토큰이 없으면 init 에 auth 를 넣지 않습니다</span>
+<span class="k">const</span> memberToken = window.MALL_MEMBER_TOKEN ?? <span class="k">null</span>;  <span class="c">// 몰 서버가 페이지에 넣은 회원 JWT. 로그아웃 상태면 null</span>
 
-window.SauceLiveLib.<span class="fn">setInit</span>({ broadcastId });
-window.SauceLiveLib.<span class="fn">setMemberToken</span>(memberToken ?? <span class="s">'guest'</span>);
-window.SauceLiveLib.<span class="fn">load</span>();</pre>
+SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+  <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+  ...(memberToken ? { <span class="k">auth</span>: { <span class="k">token</span>: memberToken } } : {}),
+});
+
+<span class="c">// 플레이어를 이미 띄운 페이지: 몰의 로그아웃 처리를 마친 뒤 호출합니다</span>
+SauceLive.<span class="fn">Player</span>(<span class="s">'logOut'</span>);</pre>
   </div>
 
   <div class="note-info">
-    📘 <span><strong>간편 인증</strong>(<code>setMemberObject</code>)을 사용하는 경우에도 로그아웃 상태에서는 <code>setMemberObject</code> 대신 <code>setMemberToken('guest')</code> 를 호출합니다.</span>
+    📘 <span><strong>간편 인증</strong>(<code>auth.member</code>)도 같은 방법으로 로그아웃합니다.</span>
   </div>
 
   <div class="code-block">
@@ -555,7 +565,7 @@ https://player.sauceflex.com/broadcast/<span class="v">{라이브 ID}</span>?acc
   <code>sauceflexEnterAsGuest</code> 는 자사몰·앱이 <strong>플레이어로 보내는</strong> 이벤트입니다.</p>
 
   <div class="note-warn">
-    ⚠️ <span><strong>전송 시점은 <code>sauceflexEnter</code> 수신 직후</strong>입니다. 플레이어는 브릿지 수신을 준비한 직후 <code>sauceflexEnter</code> 를 보내고, 그 뒤 세션 처리를 시작합니다. 이 사이에 전송해야 반영됩니다.</span>
+    ⚠️ <span><strong>전송 시점은 <code>sauceflexEnter</code> 수신 직후</strong>입니다. 플레이어는 <code>sauceflexEnter</code> 를 보낸 뒤 세션 처리를 시작하므로, 그 사이에 전송해야 반영됩니다.</span>
   </div>
 
   <div class="env-tab-nav" style="margin-top:16px;">
@@ -620,7 +630,7 @@ window.<span class="fn">addEventListener</span>(<span class="s">'message'</span>
   </div>
 
   <div class="note-info">
-    📘 <span><code>sauceflexEnter</code> 수신 처리는 <a class="sl-link" href="/docs/saucelive-player-web-bridge">브릿지 이벤트 연동</a>에 있습니다. 이벤트 규격은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에서 확인하세요.</span>
+    📘 <span>이벤트 이름과 값은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload#sl-webview-names">브릿지 이벤트 레퍼런스 — 앱 웹뷰 이름</a>에서 확인하세요.</span>
   </div>
 </div>
 
@@ -644,14 +654,15 @@ window.<span class="fn">addEventListener</span>(<span class="s">'message'</span>
         </tr>
         <tr>
           <td>적용 범위</td>
-          <td>플레이어 <strong>진입 시점에 한 번</strong> 적용됩니다.</td>
+          <td>URL · 브릿지는 플레이어 <strong>진입 시점에 한 번</strong> 적용됩니다.<br>
+          라이브러리의 <code>logOut</code> 은 실행 중인 플레이어에 바로 적용됩니다.</td>
         </tr>
       </tbody>
     </table>
   </div>
 
   <div class="note-limit">
-    ❗ <span><strong>이미 실행 중인 플레이어는 바뀌지 않습니다.</strong> 세션 처리가 끝난 뒤 도착한 요청은 무시됩니다. 시청 중 로그아웃을 반영하려면 플레이어를 다시 띄웁니다.</span>
+    ❗ <span>세션 처리가 끝난 뒤 도착한 <code>sauceflexEnterAsGuest</code> 는 무시됩니다. URL · 브릿지에서 시청 중 로그아웃을 반영하려면 <strong>플레이어를 다시 띄우세요.</strong></span>
   </div>
 </div>
 

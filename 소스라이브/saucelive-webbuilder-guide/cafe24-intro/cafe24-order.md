@@ -12,10 +12,8 @@ next:
 ---
 소스라이브에서 라이브를 진행했다면, **카페24 주문 연동** 버튼 클릭 만으로 라이브 중 주문 내용을 연동해 확인할 수 있습니다.
 
-<Callout icon="📘" theme="info">
-  ###
-
-  카페24 로그인과 [소스라이브 앱 연동](https://docs.sauce.im/docs/cafe24-saucelive)이 성공적으로 진행되었다면, **주문 연동**도 정상 연동 됩니다.
+<Callout icon="📌" theme="warning">
+  주문 연동은 카페24 로그인 연동과 플레이어 설치를 마친 뒤에 쓸 수 있습니다. 두 가지 모두 [플레이어와 쇼룸 설치](https://docs.sauce.im/docs/cafe24-saucelive-web-sdk)에서 진행합니다.
 </Callout>
 
 # 주문 연동 확인
@@ -57,12 +55,10 @@ next:
 <Callout icon="➕" theme="default">
   ### 아래 타이틀을 클릭하고 더 많은 🔗연동 정보🔗를 확인해보세요.
 
-  - [플레이어와 회원 연동](https://docs.sauce.im/docs/cafe24-saucelive)
-  - [플레이어 플로팅 구현](https://docs.sauce.im/docs/cafe24-saucelive-custom-floating)
+  - [플레이어와 쇼룸 설치](https://docs.sauce.im/docs/cafe24-saucelive-web-sdk)
   - [앱 설치와 상품 연동](https://docs.sauce.im/docs/cafe24-product)
   - [주문 연동](https://docs.sauce.im/docs/cafe24-order)
   - [쿠폰 설정](https://docs.sauce.im/docs/cafe24-coupon)
-  - [연동 시 상세 기능](https://docs.sauce.im/docs/cafe24-easy-integration-guide)
   - [모아보기 연동](https://docs.sauce.im/docs/cafe24-collection)
   - [쇼룸 연동](https://docs.sauce.im/docs/cafe24-showroom)
 </Callout>

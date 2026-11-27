@@ -129,11 +129,3 @@ next:
 
 <br />
 
-# 더 많은 정보 보기
-
-<Callout icon="➕" theme="default">
-  ### 아래 타이틀을 클릭하고 더 많은 🔗연동 정보🔗를 확인해보세요.
-
-  * [플레이어와 회원 연동](https://docs.sauce.im/docs/shopby-saucelive)
-  * [모아보기 연동](https://docs.sauce.im/docs/shopby-collect-guide)
-</Callout>

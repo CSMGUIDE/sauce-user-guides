@@ -9,8 +9,8 @@ metadata:
   robots: index
 next:
   pages:
-    - slug: live-showroom
-      title: 쇼룸과 모아보기 설정
+    - slug: live-scheduling-event
+      title: 이벤트 설정
       type: basic
 ---
 라이브 중 노출, 발급할 쿠폰을 설정하는 항목입니다. **라이브 편성하기**에서는 미리 쿠폰을 추가하고, **라이브콘솔**에서  **쿠폰 노출**과 **발급 마감** 을 제어합니다.

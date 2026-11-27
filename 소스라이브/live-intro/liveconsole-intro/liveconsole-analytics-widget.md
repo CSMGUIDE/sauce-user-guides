@@ -8,7 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
+  pages:
+    - slug: liveconsole-prompter
+      title: 프롬프터
+      type: basic
 ---
 **라이브콘솔** > **사이드바** > **실시간 통계** 아이콘을 클릭하면, 1분 단위로 자동 갱신되는 데이터를 확인할 수 있습니다. 
 

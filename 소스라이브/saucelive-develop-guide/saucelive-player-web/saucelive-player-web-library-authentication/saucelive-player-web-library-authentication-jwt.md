@@ -647,16 +647,16 @@ input[type="radio"] { display: none; }
         </div>
 
         <div class="note" style="margin-bottom:16px;">
-          📌 <span><strong>사전 조건 — PEM 키(RS256 개인키) 발급 필요</strong><br>
+          📌 <span><strong>사전 조건 — PEM 키 발급</strong><br>
           JWT 인증은 소스라이브가 발급한 RS256 개인키(PEM)로 토큰에 서명해야 합니다.
-          아직 발급받지 않았다면 <strong>고객성공팀에 문의</strong>하여 PEM 키를 먼저 발급받으세요.
+          <strong>고객성공팀에 문의</strong>해 PEM 키를 먼저 발급받으세요.
           발급받은 키는 반드시 <strong>서버에서만</strong> 보관하고, 클라이언트 코드에 포함하지 마세요.</span>
         </div>
 
         <p style="font-size:.92rem;color:var(--text-mid);margin-bottom:16px;line-height:1.7;">
-          서버에서 발급한 JWT 토큰을 <code>setMemberToken()</code>으로 전달합니다.
+          서버에서 발급한 JWT 토큰을 설치 코드의 <code>init</code> 옵션 <code>auth.token</code>으로 전달합니다.
           토큰은 서버에서만 생성되므로 ID 위변조를 방지할 수 있습니다.
-          JWT 토큰 생성 방법은 <a class="sl-link" href="https://docs.sauce.im/reference/saucelive-auth-create-jwt">JWT 토큰 생성 가이드</a>에 있습니다.
+          토큰 생성은 <a class="sl-link" href="https://docs.sauce.im/reference/saucelive-auth-create-jwt">JWT 토큰 생성 가이드</a>를 따르세요.
         </p>
 
         <div class="code-block">
@@ -664,14 +664,18 @@ input[type="radio"] { display: none; }
             <span class="code-lang">HTML — JWT 인증</span>
             <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
           </div>
-          <pre><span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">'sauce_live'</span><span class="t">&gt;&lt;/div&gt;</span>
-<span class="t">&lt;script</span> <span class="k">type</span><span class="p">=</span><span class="s">"text/javascript"</span>
-        <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/js/SauceLiveLib.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+          <pre><span class="c">&lt;!-- &lt;head&gt; 안: 설치 코드 --&gt;</span>
+<span class="t">&lt;script&gt;</span>(function(w,n){var s=w[n]=w[n]||{};s.Player=s.Player||function(){(s.Player.q=s.Player.q||[]).push(arguments)}})(window,<span class="s">'SauceLive'</span>);<span class="t">&lt;/script&gt;</span>
+<span class="t">&lt;script</span> <span class="k">async</span> <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/web-sdk/saucelive-player.min.js"</span><span class="t">&gt;&lt;/script&gt;</span>
 <span class="t">&lt;script&gt;</span>
-  window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-  window.SauceLiveLib.<span class="fn">setMemberToken</span>(<span class="s">'서버에서 발급한 JWT 토큰'</span>);
-  window.SauceLiveLib.<span class="fn">load</span>();
-<span class="t">&lt;/script&gt;</span></pre>
+  SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+    <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+    <span class="k">auth</span>: { <span class="k">token</span>: <span class="s">'서버에서 발급한 JWT 토큰'</span> }
+  });
+<span class="t">&lt;/script&gt;</span>
+
+<span class="c">&lt;!-- 플레이어 컨테이너 --&gt;</span>
+<span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">"saucelive-player"</span><span class="t">&gt;&lt;/div&gt;</span></pre>
         </div>
 
         <div class="table-scroll">
@@ -680,7 +684,7 @@ input[type="radio"] { display: none; }
             <tr><th>파라미터</th><th>타입</th><th>필수</th><th>기본값</th><th>설명</th></tr>
           </thead>
           <tbody>
-            <tr><td>token</td><td>String</td><td><span class="req">필수</span></td><td>—</td><td>서버에서 RSA Private Key로 서명한 JWT 토큰 (Base64 인코딩)</td></tr>
+            <tr><td>auth.token</td><td>String</td><td><span class="req">필수</span></td><td>—</td><td>서버에서 RSA Private Key로 서명한 JWT 토큰 (Base64 인코딩)</td></tr>
           </tbody>
         </table>
         </div>
@@ -688,12 +692,24 @@ input[type="radio"] { display: none; }
         <div class="note-green">
           ✅ <span>
             <strong>JWT 토큰 생성 체크리스트</strong><br>
-            JWT 토큰 설정 후에도 로그인 하지 않은 상태로 처리되는 경우 아래 항목을 확인하세요.<br><br>
+            토큰을 넣었는데도 게스트로 진입하거나 <a class="sl-link" href="/docs/saucelive-player-web-library-payload#sl-err-member_token_failed"><code>MEMBER_TOKEN_FAILED</code></a> 오류가 전달되면 아래 항목을 확인하세요.<br><br>
             ① JWT Header에 <code>"typ": "JWT", "alg": "RS256"</code>을 추가했나요?<br>
             ② 발급받은 PEM 키로 토큰을 생성했나요?<br>
             ③ 생성된 토큰을 Base64로 인코딩했나요?<br>
-            ④ payload 필수값(<code>partnerId</code>, <code>memberId</code>, <code>nickName</code>, <code>memberType</code>)이 모두 포함되어 있나요?
+            ④ payload 필수값(<code>partnerId</code>, <code>memberId</code>, <code>nickName</code>, <code>memberType</code>)이 모두 있나요? 간편 인증의 <code>nickname</code>과 대소문자가 다릅니다.
           </span>
+        </div>
+
+        <div class="subsection-title">페이지를 옮기지 않고 로그인할 때</div>
+        <p style="font-size:.92rem;color:var(--text-mid);margin-bottom:16px;line-height:1.7;">
+          로그인을 마친 뒤 서버에서 발급한 JWT 토큰으로 <code>logIn</code> 명령을 호출하세요.
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
+          </div>
+          <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'logIn'</span>, <span class="s">'서버에서 발급한 JWT 토큰'</span>);</pre>
         </div>
       </div>
 

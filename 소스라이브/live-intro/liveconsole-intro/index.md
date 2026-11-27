@@ -10,11 +10,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: 3단-관리자-사용하기
-      title: 라이브콘솔 구성
+    - slug: liveconsole-layout
+      title: 구성과 사이드바 활용
+      type: basic
 ---
 <Image align="center" border={false} src="https://files.readme.io/294c3aa8c1e11762e9466ee8dd9b68cb91eeb4832d6894b9d8d69748d12b54cd-5._.png" />
 
@@ -30,7 +29,7 @@ next:
 * [상품](https://docs.sauce.im/docs/liveconsole-product)
 * [인서트](https://docs.sauce.im/docs/liveconsole-insert)
 * [쿠폰](https://docs.sauce.im/docs/liveconsole-coupon)
-* [이벤트 - 구매인증, 메시지, 퀴즈, 투표](https://docs.sauce.im/docs/liveconsole-events)
+* [이벤트 - 구매인증, 복권, 메시지, 퀴즈, 투표](https://docs.sauce.im/docs/liveconsole-events)
 * [이벤트 - 리워드](https://docs.sauce.im/docs/liveconsole-event-reward)
 * [실시간 통계와 위젯 설정](https://docs.sauce.im/docs/liveconsole-analytics-widget)
 * [프롬프터](https://docs.sauce.im/docs/liveconsole-prompter)

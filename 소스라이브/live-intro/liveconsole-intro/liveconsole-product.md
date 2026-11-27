@@ -8,11 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: 인서트-사용
+    - slug: liveconsole-insert
       title: 인서트
+      type: basic
 ---
 라이브콘솔의 상품 편집 영역에서는 라이브 전·중에 상품을 추가하거나 노출, 품절, Now 표시 등 운영 관리를 할 수 있고, 상품 그룹의 노출 여부를 설정하거나 그룹을 삭제할 수 있습니다.
 

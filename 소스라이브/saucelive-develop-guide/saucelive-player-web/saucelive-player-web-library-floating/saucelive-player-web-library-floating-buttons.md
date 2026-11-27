@@ -1,6 +1,6 @@
 ---
 title: 버튼 동작·이벤트 추적
-excerpt: '작은 창의 닫기·확대·재생 버튼이 눌렸을 때의 동작을 직접 정의하고, `data-action` 속성으로 인터랙션을 분석 도구에 태깅하는 방법입니다.'
+excerpt: '작은 창의 닫기·확대 버튼이 눌렸을 때의 동작을 `on` 이벤트로 직접 정의하고, 시청자 인터랙션을 분석 도구에 태깅하는 방법입니다.'
 icon: 🖲
 deprecated: false
 hidden: false
@@ -466,33 +466,33 @@ input[type="radio"] { display: none; }
     <div class="meta-chip"><span>🔧</span> <strong>선택 단계</strong> — 생략하면 버튼이 기본 동작을 합니다</div>
 </div>
 
-<!-- 버튼 동작 커스텀 (브릿지 이벤트) -->
+<!-- 버튼 동작 커스텀 (on 이벤트) -->
 <div class="section">
-  <div class="section-title">버튼 동작 커스텀 (브릿지 이벤트)</div>
-  <p class="section-sub">닫기·확대 버튼의 기본 동작을 취소하고 직접 정의한 함수로 대체할 수 있습니다. 아래 함수명을 전역으로 선언하면 기본 동작이 자동으로 비활성화됩니다.<br>
-  전부 선택 항목이며, 선언하지 않으면 버튼은 기본 동작을 그대로 수행합니다.</p>
+  <div class="section-title">버튼 동작 커스텀 (on 이벤트)</div>
+  <p class="section-sub">닫기·확대 버튼의 기본 동작을 직접 정의한 함수로 바꿀 수 있습니다. 아래 이벤트를 <code>on</code>으로 등록하면 그 버튼의 기본 동작 대신 등록한 함수가 실행됩니다.<br>
+  이벤트 값은 <code>{ broadcastId }</code>입니다.</p>
 
   <table class="simple-table">
     <thead>
-      <tr><th>함수명</th><th>설명</th></tr>
+      <tr><th>이벤트</th><th>설명</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td>sauceflexFloatingModeFullscreen</td>
-        <td>확대 버튼의 기본 동작(리다이렉트)이 취소되고 선언된 함수가 실행됩니다.</td>
+        <td>floatingFullscreenClick</td>
+        <td>확대 버튼(뱃지형은 작은 창). 기본 동작은 모달로 크게 보기</td>
       </tr>
       <tr>
-        <td>sauceflexFloatingModeExit</td>
-        <td>닫기 버튼의 기본 동작이 취소되고 선언된 함수가 실행됩니다. 컨트롤형·뱃지형 레이아웃 모두 적용됩니다.</td>
+        <td>floatingCloseClick</td>
+        <td>닫기 버튼. 컨트롤형·뱃지형 모두 적용</td>
       </tr>
       <tr>
-        <td>sauceflexFloatingTogglePlay</td>
-        <td>정지/재생 버튼의 기본 동작을 커스텀합니다.</td>
+        <td>floatingClick</td>
+        <td>컨트롤형의 작은 창. 재생 / 일시정지 전환은 <code>floating.isPauseOnClickEnabled: true</code>일 때만 동작</td>
       </tr>
     </tbody>
   </table>
   <div class="note-info">
-    📘 <span><strong>닫기 버튼의 기본 동작</strong>(<code>sauceflexFloatingModeExit</code>를 선언하지 않았을 때)은 플로팅 모드에 따라 다릅니다. <strong>기본 플로팅</strong>은 플레이어가 화면에서 완전히 제거되어 페이지를 다시 열어야 노출되고, <strong>스크롤 플로팅</strong>은 숨겨질 뿐이라 원래 플레이어 위치로 스크롤하면 다시 나타납니다.</span>
+    📘 <span><strong>닫기 버튼의 기본 동작</strong>은 모드에 따라 다릅니다. <strong>기본 플로팅</strong>은 플레이어를 닫고, <strong>스크롤 플로팅</strong>은 닫지 않고 플레이어 컨테이너로 돌려보냅니다.</span>
   </div>
 
   <div class="code-block">
@@ -500,60 +500,58 @@ input[type="radio"] { display: none; }
       <span class="code-lang">JavaScript — 버튼 동작 커스텀 예시</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
-    <pre><span class="c">// ⚠️ 함수 내부에서 직접 호출하지 마세요</span>
-function <span class="fn">sauceflexFloatingModeFullscreen</span>() {
-  <span class="c">// 확대 버튼 클릭 시 실행할 커스텀 동작을 정의합니다</span>
-  console.<span class="fn">log</span>(<span class="s">'확대 버튼 클릭'</span>);
-}
-function <span class="fn">sauceflexFloatingModeExit</span>() {
-  <span class="c">// 닫기 버튼 클릭 시 실행할 커스텀 동작을 정의합니다</span>
-  console.<span class="fn">log</span>(<span class="s">'닫기 버튼 클릭'</span>);
-}
+    <pre><span class="c">// 확대 버튼: 모달 대신 몰의 라이브 페이지로 이동합니다. /live 는 예시 주소입니다</span>
+SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'floatingFullscreenClick'</span>, (e) =&gt; {
+  location.href = <span class="s">'/live?slpBid='</span> + <span class="fn">encodeURIComponent</span>(e.broadcastId);
+});
 
-window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-window.SauceLiveLib.<span class="fn">setFloatingType</span>({ <span class="k">type</span>: <span class="s">'basic'</span> });
-window.SauceLiveLib.<span class="fn">load</span>();</pre>
+<span class="c">// 닫기 버튼: 등록하면 플레이어가 닫히지 않으므로, 기록을 남긴 뒤 직접 닫습니다</span>
+SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'floatingCloseClick'</span>, () =&gt; {
+  console.<span class="fn">log</span>(<span class="s">'닫기 버튼 클릭'</span>);
+  SauceLive.<span class="fn">Player</span>(<span class="s">'close'</span>);
+});</pre>
   </div>
 
   <div class="note-warn">
-    ⚠️ <span><strong>커스텀 함수는 전역으로 선언만 합니다.</strong> 함수 내부에서 직접 호출하면 의도하지 않은 동작이 발생할 수 있습니다.</span>
+    ⚠️ <span><strong>등록한 이벤트는 매번 기본 동작을 대신합니다.</strong> <code>floatingCloseClick</code>을 등록했다면 처리 함수 안에서 <code>close</code> 명령으로 직접 닫으세요. 스크롤 플로팅을 컨테이너로 돌려보내려면 <code>close</code> 대신 <a class="sl-link" href="/docs/saucelive-player-web-library-payload#sl-commands"><code>setPosition</code> 명령</a>에 <code>'inline'</code>을 넘기세요.</span>
   </div>
 </div>
 
 <!-- 이벤트 태깅 -->
 <div class="section">
   <div class="section-title">이벤트 태깅 및 인터랙션 추적</div>
-  <p class="section-sub">플로팅 플레이어 내 버튼과 컨트롤에는 고정된 <code>data-action</code> 속성이 부여되어 있습니다. 이를 활용해 Adobe Analytics 등의 분석 도구로 사용자 인터랙션을 추적할 수 있습니다.</p>
+  <p class="section-sub">버튼의 기본 동작은 그대로 두고 Adobe Analytics 등의 분석 도구로 사용자 인터랙션을 추적하려면, 아래 이벤트를 <code>on</code>으로 받으세요.<br>
+  클릭 이벤트가 아니라서 등록해도 기본 동작을 바꾸지 않습니다.</p>
 
   <table class="simple-table">
     <thead>
-      <tr><th>이벤트</th><th>data-action 값</th><th>설명</th></tr>
+      <tr><th>추적할 인터랙션</th><th>받을 이벤트</th><th>설명</th></tr>
     </thead>
     <tbody>
       <tr>
         <td>플로팅 닫기</td>
-        <td>floating-close</td>
-        <td>닫기 버튼 클릭 (컨트롤형·뱃지형 공통)</td>
+        <td>close</td>
+        <td>플레이어가 닫힘. 스크롤 플로팅은 닫히지 않아 <code>positionChange</code>로 받음</td>
       </tr>
       <tr>
-        <td>LIVE 뱃지 클릭</td>
-        <td>floating-live-badge</td>
-        <td>뱃지형 레이아웃의 LIVE 뱃지 클릭</td>
+        <td>확대 · LIVE 뱃지 클릭</td>
+        <td>positionChange</td>
+        <td><code>from: 'floating'</code> → <code>to: 'modal'</code>. 스크롤 플로팅은 <code>to: 'inline'</code>이라 닫기 · 스크롤 복귀와 구분되지 않음</td>
       </tr>
       <tr>
-        <td>플로팅 풀스크린</td>
-        <td>floating-fullscreen</td>
-        <td>확대 버튼 클릭 (원래 플레이어로 이동)</td>
+        <td>작은 창으로 전환</td>
+        <td>positionChange</td>
+        <td><code>to: 'floating'</code></td>
       </tr>
       <tr>
         <td>플로팅 음소거</td>
-        <td>floating-mute-on / floating-mute-off</td>
-        <td>음소거 상태에 따라 전환</td>
+        <td>muteChange</td>
+        <td><code>isMuted</code> 값에 따라 켬 · 끔</td>
       </tr>
       <tr>
-        <td>영상 정지 / 재생</td>
-        <td>floating-pause / floating-play</td>
-        <td>플레이어의 재생 상태 변화</td>
+        <td>첫 재생</td>
+        <td>firstPlay</td>
+        <td>플레이어가 처음 재생을 시작함</td>
       </tr>
     </tbody>
   </table>
@@ -563,22 +561,21 @@ window.SauceLiveLib.<span class="fn">load</span>();</pre>
       <span class="code-lang">JavaScript — Analytics 이벤트 태깅 예시</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
-    <pre>const sauceLiveEl = document.<span class="fn">getElementById</span>(<span class="s">'sauce_live'</span>);
-sauceLiveEl?.<span class="fn">addEventListener</span>(<span class="s">'click'</span>, function(event) {
-  const action = event.target.<span class="fn">getAttribute</span>(<span class="s">'data-action'</span>);
+    <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'positionChange'</span>, (e) =&gt; {
+  if (e.to === <span class="s">'floating'</span>) {
+    <span class="c">// 작은 창 전환 트래킹 코드 추가</span>
+  }
+  if (e.from === <span class="s">'floating'</span> &amp;&amp; e.to === <span class="s">'modal'</span>) {
+    <span class="c">// 확대 트래킹 코드 추가 (기본 플로팅)</span>
+  }
+});
 
-  if (action === <span class="s">'floating-close'</span>) {
-    <span class="c">// 닫기 이벤트 트래킹 코드 추가</span>
-  }
-  if (action === <span class="s">'floating-fullscreen'</span>) {
-    <span class="c">// 확대 이벤트 트래킹 코드 추가</span>
-  }
-  if (action === <span class="s">'floating-mute-on'</span>) {
-    <span class="c">// 음소거 이벤트 트래킹 코드 추가</span>
-  }
-  if (action === <span class="s">'floating-pause'</span>) {
-    <span class="c">// 일시정지 이벤트 트래킹 코드 추가</span>
-  }
+SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'muteChange'</span>, (e) =&gt; {
+  <span class="c">// 음소거 켬 · 끔 트래킹 코드 추가 (e.isMuted)</span>
+});
+
+SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'close'</span>, () =&gt; {
+  <span class="c">// 닫기 트래킹 코드 추가</span>
 });</pre>
   </div>
 </div>
@@ -587,7 +584,7 @@ sauceLiveEl?.<span class="fn">addEventListener</span>(<span class="s">'click'</s
 <a href="/docs/saucelive-player-web-library-payload" class="nav-next">
   <div>
     <div class="nav-next-label">다음 단계</div>
-    <div class="nav-next-title">📋 라이브러리 파라미터 레퍼런스 — 전체 함수와 파라미터</div>
+    <div class="nav-next-title">📋 라이브러리 파라미터 레퍼런스 — 전체 옵션과 파라미터</div>
   </div>
   <div class="nav-next-arrow">→</div>
 </a>

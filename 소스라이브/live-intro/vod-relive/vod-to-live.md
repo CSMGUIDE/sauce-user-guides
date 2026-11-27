@@ -8,11 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: analysis-intro
+    - slug: live-analysis-intro
       title: 분석하기
+      type: basic
 ---
 **ReLive**는 기존 라이브의 **다시보기 VOD** 또는 **업로드 VOD**를 실시간 라이브처럼 다시 송출하는 기능입니다. ReLive는 영상 선택 방식에 따라 아래 두 가지 방법으로 편성할 수 있습니다.
 

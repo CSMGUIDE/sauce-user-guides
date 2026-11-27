@@ -1,6 +1,6 @@
 ---
 title: 라이브 알림 버튼 연동
-excerpt: '라이브 알림 기능은 라이브가 시작될 때 사용자에게 알림을 보내 참여를 유도하는 기능입니다. **라이브 예고 플레이어**에 노출되는 알림 버튼을 사용자가 누르면 플레이어가 `sauceflexTurnOnNotification`·`sauceflexTurnOffNotification` 이벤트를 전송합니다. 고객사는 이 이벤트를 받아 알림 신청·해제를 처리하고, 처리 결과를 콜백 이벤트로 다시 플레이어에 전달합니다.'
+excerpt: '라이브 알림 기능은 라이브가 시작될 때 사용자에게 알림을 보내 참여를 유도하는 기능입니다. **라이브 예고 플레이어**에 노출되는 알림 버튼을 사용자가 누르면 소스라이브 플레이어 웹 SDK가 `notificationRequest` 이벤트를 전송합니다. 자사몰은 이 이벤트를 받아 알림 신청·해제를 처리하고, 처리 결과를 `respondToNotification` 명령으로 다시 플레이어에 전달합니다.'
 icon: 🔔
 deprecated: false
 hidden: false
@@ -468,10 +468,10 @@ body {
 <body>
 <div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 <div class="page-meta">
-    <div class="meta-chip"><span>📋</span> 선행 조건: <a class="sl-link" href="/docs/saucelive-player-web-bridge">브릿지 이벤트 연동</a> 완료</div>
+    <div class="meta-chip"><span>📋</span> 사전 조건: <a class="sl-link" href="/docs/saucelive-player-web-bridge">브릿지 이벤트 연동</a> 완료</div>
 
     <div class="meta-chip"><span>⚙️</span> 어드민 '라이브 알림' 사용 설정 필요</div>
-    <div class="meta-chip"><span>📨</span> 알림 받기/해제는 고객사 측 구현 필요</div>
+    <div class="meta-chip"><span>📨</span> 알림 신청·해제는 자사몰 구현 필요</div>
 </div>
 
 <div class="sl-shot" style="display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 0 30px;padding:24px 20px;border:1px solid var(--border);border-radius:10px;background:var(--bg);">
@@ -499,15 +499,15 @@ body {
     <div class="rt-row">
       <div class="rt-num">1</div>
       <div class="rt-body">
-        <div class="rt-title">고객사 측 알림 기능 준비</div>
-        <div class="rt-desc">사용자에게 <strong>알림 받기/해제</strong>를 제공하는 기능(푸시 구독 등)을 고객사 측에서 준비합니다.</div>
+        <div class="rt-title">자사몰 알림 기능 준비</div>
+        <div class="rt-desc">사용자에게 <strong>알림 신청·해제</strong>를 제공하는 기능(푸시 구독 등)을 자사몰에서 준비합니다.</div>
       </div>
     </div>
     <div class="rt-row">
       <div class="rt-num">2</div>
       <div class="rt-body">
-        <div class="rt-title">알림 받기/해제 브릿지 이벤트 구현</div>
-        <div class="rt-desc"><code>sauceflexTurnOnNotification</code>·<code>sauceflexTurnOffNotification</code> 이벤트를 수신하는 리스너를 구현합니다. 이벤트 데이터 구조는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload#sauceflexTurnOnNotification">브릿지 이벤트 레퍼런스</a>에 있습니다.</div>
+        <div class="rt-title">알림 신청·해제 이벤트 등록</div>
+        <div class="rt-desc"><code>notificationRequest</code> 이벤트를 수신하는 처리 함수를 등록합니다. 이벤트 데이터 구조는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload#notificationRequest">브릿지 이벤트 레퍼런스</a>에 있습니다.</div>
       </div>
     </div>
     <div class="rt-row">
@@ -544,52 +544,52 @@ body {
       <div class="rt-num">1</div>
       <div class="rt-body">
         <div class="rt-title">알림 버튼 클릭 → 이벤트 전송 (또는 로그인 모달)</div>
-        <div class="rt-desc">로그인 상태이면 플레이어가 <code>sauceflexTurnOnNotification</code>(또는 해제 시 <code>sauceflexTurnOffNotification</code>) 이벤트를 전송합니다. 로그인 상태가 아니면 로그인 모달을 먼저 노출합니다.</div>
+        <div class="rt-desc">로그인 상태이면 웹 SDK가 <code>notificationRequest</code> 이벤트를 전송합니다. 신청은 <code>state: 'on'</code>, 해제는 <code>state: 'off'</code>입니다. 로그인 상태가 아니면 로그인 모달을 먼저 노출합니다.</div>
         <div class="rt-badge">🎯 브릿지 이벤트 발생</div>
       </div>
     </div>
     <div class="rt-row">
       <div class="rt-num">2</div>
       <div class="rt-body">
-        <div class="rt-title">고객사 측 알림 받기/해제 처리</div>
-        <div class="rt-desc">고객사는 이벤트를 받아 직접 구현한 알림 받기/해제 기능을 처리합니다.</div>
+        <div class="rt-title">자사몰 알림 신청·해제 처리</div>
+        <div class="rt-desc">이벤트를 받아 직접 구현한 알림 신청·해제 기능을 처리합니다.</div>
       </div>
     </div>
     <div class="rt-row active">
       <div class="rt-num">3</div>
       <div class="rt-body">
-        <div class="rt-title">처리 결과 → 콜백 이벤트 전송</div>
-        <div class="rt-desc">고객사는 처리 결과를 <code>result</code>(<code>success</code>·<code>fail</code>·<code>cancel</code>)에 담아 <code>sauceflexTurnOnNotificationCallback</code>(또는 <code>sauceflexTurnOffNotificationCallback</code>)으로 플레이어에 전송합니다.</div>
-        <div class="rt-badge">↩ 콜백 필수 · 실패·취소 포함</div>
+        <div class="rt-title">처리 결과 → 결과 명령 전송</div>
+        <div class="rt-desc">처리 결과를 <code>result</code>(<code>success</code>·<code>fail</code>·<code>cancel</code>)에 담아 <code>respondToNotification</code> 명령으로 플레이어에 전송합니다. 이벤트로 받은 <code>requestId</code>를 함께 넘깁니다.</div>
+        <div class="rt-badge">↩ 결과 전송 필수 · 실패·취소 포함</div>
       </div>
     </div>
     <div class="rt-row">
       <div class="rt-num">4</div>
       <div class="rt-body">
-        <div class="rt-title">플레이어가 콜백 대기</div>
-        <div class="rt-desc">플레이어는 콜백이 도착할 때까지 시간 제한 없이 대기하고, 그동안 알림 버튼을 잠급니다.</div>
+        <div class="rt-title">플레이어가 결과 대기</div>
+        <div class="rt-desc">플레이어는 결과가 도착할 때까지 시간 제한 없이 대기하고, 그동안 알림 버튼을 잠급니다.</div>
       </div>
     </div>
   </div>
 
   <div class="table-scroll" style="margin-top:16px;">
     <table class="info-table">
-      <thead><tr><th>콜백 결과값</th><th>플레이어 동작</th></tr></thead>
+      <thead><tr><th>result 값</th><th>플레이어 동작</th></tr></thead>
       <tbody>
         <tr><td><code>success</code></td><td>알림 신청자 목록에 등록(해제면 삭제)하고 버튼 상태를 바꿉니다. 신청이면 완료 토스트 표시</td></tr>
         <tr><td><code>fail</code></td><td>실패 토스트 · 버튼 유지</td></tr>
         <tr><td><code>cancel</code></td><td>버튼 유지(토스트 없음) · 사용자가 거절한 경우</td></tr>
-        <tr><td>생략 · 그 밖의 값</td><td><code>success</code> 로 처리</td></tr>
+        <tr><td>그 밖의 값</td><td><code>respondToNotification</code>이 <code>INVALID_OPTIONS</code>로 실패하고, 알림 버튼은 잠긴 채 남습니다</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="note-warn">
-    ⚠️ <span><strong>콜백을 보내지 않으면 알림 버튼이 잠긴 채 남습니다.</strong> 실패·취소도 콜백으로 전송합니다.</span>
+    ⚠️ <span><strong>결과를 보내지 않으면 알림 버튼이 잠긴 채 남습니다.</strong> 실패·취소도 <code>respondToNotification</code>으로 전송합니다.</span>
   </div>
 
   <div class="note-info">
-    📘 <span>이벤트를 받을 브릿지가 없는 환경에서는 대기 없이 바로 실패 토스트를 표시합니다.</span>
+    📘 <span><code>notificationRequest</code>를 등록하지 않으면 플레이어는 대기 없이 바로 실패 토스트를 표시합니다.</span>
   </div>
 </div>
 
@@ -598,183 +598,49 @@ body {
 <!-- 구현 예시 -->
 <div class="section">
   <div class="section-title">구현 예시</div>
-  <p class="section-sub">플레이어가 보낸 알림 받기/해제 이벤트를 고객사가 수신하고, 처리 결과를 콜백으로 플레이어에 전송하는 예시입니다. 웹·Android·iOS 모두 동일한 <code>key</code>와 <code>params</code>로 이벤트를 수신합니다.<br>
-  콜백은 웹이면 플레이어 <code>iframe</code> 의 <code>contentWindow.postMessage</code>, 앱 웹뷰면 <code>evaluateJavascript</code> 로 <code>window.postMessage</code> 를 호출해 전송합니다.</p>
+  <p class="section-sub">알림 신청·해제 이벤트를 받아 처리 결과를 <code>respondToNotification</code> 명령으로 플레이어에 전송하는 예시입니다.</p>
 
-  <p class="section-sub" style="margin-bottom:8px;"><strong style="color:var(--text-dark);">수신 이벤트 데이터(params)</strong> — 플레이어 → 고객사 · 받기/해제 공통</p>
+  <p class="section-sub" style="margin-bottom:8px;"><strong style="color:var(--text-dark);">수신 이벤트 데이터</strong> — 신청·해제 공통</p>
   <div class="table-scroll">
     <table class="param-table">
       <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
       <tbody>
-        <tr><td>accessToken</td><td>String</td><td>-</td><td>플레이어에 설정된 회원 토큰. 없으면 <code>null</code></td></tr>
         <tr><td>broadcastId</td><td>String</td><td><span class="badge-req">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>broadcastUrl</td><td>String</td><td><span class="badge-req">필수</span></td><td>라이브 플레이어 링크</td></tr>
-        <tr><td>memberId</td><td>String</td><td><span class="badge-req">필수</span></td><td>유저 식별 ID</td></tr>
-        <tr><td>partnerUniqueId</td><td>String</td><td><span class="badge-req">필수</span></td><td>파트너 ID</td></tr>
-        <tr><td>programmingStartDt</td><td>String</td><td><span class="badge-req">필수</span></td><td>라이브 시작 예정 시간 (UTC, YYYY-MM-DDThh:mm:ss.sssZ)</td></tr>
-        <tr><td>programmingEndDt</td><td>String</td><td><span class="badge-req">필수</span></td><td>라이브 종료 예정 시간 (UTC, YYYY-MM-DDThh:mm:ss.sssZ)</td></tr>
+        <tr><td>requestId</td><td>String</td><td><span class="badge-req">필수</span></td><td>이 요청의 ID. <code>respondToNotification</code>에 그대로 넘깁니다.</td></tr>
+        <tr><td>state</td><td>'on' | 'off'</td><td><span class="badge-req">필수</span></td><td><code>'on'</code> 알림 받기 · <code>'off'</code> 알림 해제</td></tr>
+        <tr><td>programmingStartDt</td><td>String | null</td><td><span class="badge-req">필수</span></td><td>라이브 시작 예정 시간 (UTC, YYYY-MM-DDThh:mm:ss.sssZ)</td></tr>
+        <tr><td>programmingEndDt</td><td>String | null</td><td><span class="badge-req">필수</span></td><td>라이브 종료 예정 시간 (UTC, YYYY-MM-DDThh:mm:ss.sssZ)</td></tr>
       </tbody>
     </table>
   </div>
   <div class="note-info" style="margin-top:10px;">
-    📘 <span>콜백(<code>sauceflexTurnOnNotificationCallback</code>·<code>sauceflexTurnOffNotificationCallback</code>)은 고객사 → 플레이어 방향이고, <code>params</code>는 <code>{ broadcastId, result }</code> 입니다. 전체 구조는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload#sauceflexTurnOnNotification">브릿지 이벤트 레퍼런스</a>에 있습니다.</span>
+    📘 <span>이벤트 값에는 회원 토큰·회원 ID·방송 링크가 없습니다. 누가 신청했는지는 자사몰의 로그인 상태로 확인하세요.<br>
+    알림에 넣을 방송 링크는 웹 SDK를 설치한 자사몰 페이지 주소에 <code>slpBid</code> 쿼리로 <code>broadcastId</code>를 붙여 만드세요(예: <code>https://자사몰 주소/live?slpBid=라이브ID</code>). <code>init</code>에 <code>broadcastId</code>를 넣은 페이지는 그 방송을 먼저 열므로, <code>broadcastId</code>를 넣지 않은 페이지 주소를 쓰세요.<br>
+    결과 명령 <code>respondToNotification</code>의 인자는 <code>{ requestId, result }</code>입니다. 전체 구조는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload#respondToNotification">브릿지 이벤트 레퍼런스</a>에 있습니다.</span>
   </div>
 
-  <input type="radio" id="renv-web" name="renv1" checked style="display:none">
-  <input type="radio" id="renv-aos" name="renv1" style="display:none">
-  <input type="radio" id="renv-ios" name="renv1" style="display:none">
-  <div class="env-tab-nav" style="margin-top:16px;">
-    <label class="env-tab-label is-active" for="renv-web" onclick="(function(b){var n=b.parentElement,ls=n.querySelectorAll('.env-tab-label'),idx=Array.prototype.indexOf.call(ls,b);ls.forEach(function(l,i){l.classList.toggle('is-active',i===idx)});var ps=n.parentElement.querySelectorAll('.env-panel');ps.forEach(function(p,i){p.style.display=i===idx?'block':'none'})})(this)">웹</label>
-    <label class="env-tab-label" for="renv-aos" onclick="(function(b){var n=b.parentElement,ls=n.querySelectorAll('.env-tab-label'),idx=Array.prototype.indexOf.call(ls,b);ls.forEach(function(l,i){l.classList.toggle('is-active',i===idx)});var ps=n.parentElement.querySelectorAll('.env-panel');ps.forEach(function(p,i){p.style.display=i===idx?'block':'none'})})(this)">Android</label>
-    <label class="env-tab-label" for="renv-ios" onclick="(function(b){var n=b.parentElement,ls=n.querySelectorAll('.env-tab-label'),idx=Array.prototype.indexOf.call(ls,b);ls.forEach(function(l,i){l.classList.toggle('is-active',i===idx)});var ps=n.parentElement.querySelectorAll('.env-panel');ps.forEach(function(p,i){p.style.display=i===idx?'block':'none'})})(this)">iOS</label>
-  </div>
-
-  <!-- 웹 패널 -->
-  <div class="env-panel" id="rpanel-web" style="display:block;">
-    <div class="code-block" style="margin-bottom:0;">
+  <div class="code-block" style="margin-top:16px; margin-bottom:0;">
       <div class="code-header">
-        <span class="code-lang">JavaScript — 이벤트 수신 · 콜백 전송</span>
+        <span class="code-lang">JavaScript — 이벤트 수신 · 결과 전송</span>
         <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
       </div>
-      <pre><span class="k">const</span> iframe = document.<span class="fn">getElementById</span>(<span class="s">'sauce-player'</span>)
+      <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'notificationRequest'</span>, <span class="k">async</span> (e) =&gt; {
+  <span class="c">// e.state: 'on' 신청 · 'off' 해제</span>
+  <span class="c">// 결과는 'success' · 'fail' · 'cancel' 중 하나</span>
+  <span class="k">const</span> result = e.state === <span class="s">'on'</span>
+    ? <span class="k">await</span> <span class="fn">subscribeLiveAlarm</span>(e)
+    : <span class="k">await</span> <span class="fn">unsubscribeLiveAlarm</span>(e)
 
-<span class="c">// 처리 결과를 플레이어로 전송 — result: success · fail · cancel</span>
-<span class="k">const</span> <span class="fn">sendCallback</span> = (key, broadcastId, result) =&gt; {
-  iframe.contentWindow.<span class="fn">postMessage</span>(
-    JSON.<span class="fn">stringify</span>({ key, params: { broadcastId, result } }),
-    <span class="s">'*'</span>
-  )
-}
-
-window.<span class="fn">addEventListener</span>(<span class="s">'message'</span>, <span class="k">async</span> (e) =&gt; {
-  <span class="k">if</span> (<span class="k">typeof</span> e.data !== <span class="s">'string'</span>) <span class="k">return</span>
-  <span class="k">const</span> { key, params } = JSON.<span class="fn">parse</span>(e.data)
-
-  <span class="k">switch</span> (key) {
-    <span class="k">case</span> <span class="s">'sauceflexTurnOnNotification'</span>: {
-      <span class="c">// 알림 신청 처리 후 결과('success'·'fail'·'cancel')를 돌려준다</span>
-      <span class="k">const</span> result = <span class="k">await</span> <span class="fn">subscribeLiveAlarm</span>(params)
-      <span class="fn">sendCallback</span>(<span class="s">'sauceflexTurnOnNotificationCallback'</span>, params.broadcastId, result)
-      <span class="k">break</span>
-    }
-    <span class="k">case</span> <span class="s">'sauceflexTurnOffNotification'</span>: {
-      <span class="k">const</span> result = <span class="k">await</span> <span class="fn">unsubscribeLiveAlarm</span>(params)
-      <span class="fn">sendCallback</span>(<span class="s">'sauceflexTurnOffNotificationCallback'</span>, params.broadcastId, result)
-      <span class="k">break</span>
-    }
-  }
+  <span class="c">// 받은 requestId를 그대로 돌려준다</span>
+  SauceLive.<span class="fn">Player</span>(<span class="s">'respondToNotification'</span>, { requestId: e.requestId, result })
 })</pre>
     </div>
-  </div>
-
-  <!-- Android 패널 -->
-  <div class="env-panel" id="rpanel-aos">
-    <div class="code-block" style="margin-bottom:12px;">
-      <div class="code-header">
-        <span class="code-lang">Kotlin — SauceflexBridge.kt</span>
-        <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
-      </div>
-      <pre>    <span class="p">@</span><span class="fn">JavascriptInterface</span>
-    <span class="k">fun</span> <span class="fn">sauceflexTurnOnNotification</span>(payload: String?) {
-        <span class="k">val</span> params      = JSONObject(payload ?: <span class="s">"{}"</span>)
-        <span class="k">val</span> broadcastId = params.<span class="fn">optString</span>(<span class="s">"broadcastId"</span>, <span class="s">""</span>)
-
-        <span class="c">// 알림 신청 처리 후 결과("success"·"fail"·"cancel")를 넘긴다</span>
-        <span class="fn">subscribeLiveAlarm</span>(params) { result -&gt;
-            <span class="fn">sendCallback</span>(<span class="s">"sauceflexTurnOnNotificationCallback"</span>, broadcastId, result)
-        }
-    }
-
-    <span class="p">@</span><span class="fn">JavascriptInterface</span>
-    <span class="k">fun</span> <span class="fn">sauceflexTurnOffNotification</span>(payload: String?) {
-        <span class="k">val</span> params      = JSONObject(payload ?: <span class="s">"{}"</span>)
-        <span class="k">val</span> broadcastId = params.<span class="fn">optString</span>(<span class="s">"broadcastId"</span>, <span class="s">""</span>)
-
-        <span class="fn">unsubscribeLiveAlarm</span>(params) { result -&gt;
-            <span class="fn">sendCallback</span>(<span class="s">"sauceflexTurnOffNotificationCallback"</span>, broadcastId, result)
-        }
-    }
-
-    <span class="c">// 처리 결과를 플레이어로 전송</span>
-    <span class="k">private fun</span> <span class="fn">sendCallback</span>(key: String, broadcastId: String, result: String) {
-        <span class="k">val</span> message = JSONObject()
-            .<span class="fn">put</span>(<span class="s">"key"</span>, key)
-            .<span class="fn">put</span>(<span class="s">"params"</span>, JSONObject()
-                .<span class="fn">put</span>(<span class="s">"broadcastId"</span>, broadcastId)
-                .<span class="fn">put</span>(<span class="s">"result"</span>, result))
-        activity?.<span class="fn">runOnUiThread</span> {
-            webView.<span class="fn">evaluateJavascript</span>(
-                <span class="s">"window.postMessage(JSON.stringify($message), '*')"</span>,
-                <span class="k">null</span>
-            )
-        }
-    }</pre>
-    </div>
-    <div class="code-block" style="margin-bottom:0;">
-      <div class="code-header">
-        <span class="code-lang">Kotlin — WebView 등록</span>
-        <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
-      </div>
-      <pre>webView.<span class="fn">addJavascriptInterface</span>(<span class="fn">SauceflexBridge</span>(context, activity), <span class="s">"sauceflex"</span>)</pre>
-    </div>
-  </div>
-
-  <!-- iOS 패널 -->
-  <div class="env-panel" id="rpanel-ios">
-    <div class="code-block" style="margin-bottom:12px;">
-      <div class="code-header">
-        <span class="code-lang">Swift — WKWebView 등록</span>
-        <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
-      </div>
-      <pre>contentController.<span class="fn">add</span>(<span class="k">self</span>, name: <span class="s">"sauceflexTurnOnNotification"</span>)
-contentController.<span class="fn">add</span>(<span class="k">self</span>, name: <span class="s">"sauceflexTurnOffNotification"</span>)</pre>
-    </div>
-    <div class="code-block" style="margin-bottom:0;">
-      <div class="code-header">
-        <span class="code-lang">Swift — ViewController.swift</span>
-        <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
-      </div>
-      <pre><span class="k">func</span> <span class="fn">userContentController</span>(
-    _ userContentController: WKUserContentController,
-    <span class="fn">didReceive</span> message: WKScriptMessage
-) {
-    <span class="k">guard let</span> body = message.body <span class="k">as</span>? String,
-          <span class="k">let</span> data = body.<span class="fn">data</span>(using: .utf8),
-          <span class="k">let</span> params = <span class="k">try</span>? JSONSerialization.<span class="fn">jsonObject</span>(with: data) <span class="k">as</span>? [String: Any]
-    <span class="k">else</span> { <span class="k">return</span> }
-    <span class="k">let</span> broadcastId = params[<span class="s">"broadcastId"</span>] <span class="k">as</span>? String ?? <span class="s">""</span>
-
-    <span class="k">switch</span> message.name {
-    <span class="k">case</span> <span class="s">"sauceflexTurnOnNotification"</span>:
-        <span class="c">// 알림 신청 처리 후 결과("success"·"fail"·"cancel")를 넘긴다</span>
-        <span class="fn">subscribeLiveAlarm</span>(params) { result <span class="k">in</span>
-            <span class="fn">sendCallback</span>(<span class="s">"sauceflexTurnOnNotificationCallback"</span>, broadcastId, result)
-        }
-    <span class="k">case</span> <span class="s">"sauceflexTurnOffNotification"</span>:
-        <span class="fn">unsubscribeLiveAlarm</span>(params) { result <span class="k">in</span>
-            <span class="fn">sendCallback</span>(<span class="s">"sauceflexTurnOffNotificationCallback"</span>, broadcastId, result)
-        }
-    <span class="k">default</span>: <span class="k">break</span>
-    }
-}
-
-<span class="c">// 처리 결과를 플레이어로 전송</span>
-<span class="k">func</span> <span class="fn">sendCallback</span>(_ key: String, _ broadcastId: String, _ result: String) {
-    <span class="k">let</span> message: [String: Any] = [
-        <span class="s">"key"</span>: key,
-        <span class="s">"params"</span>: [<span class="s">"broadcastId"</span>: broadcastId, <span class="s">"result"</span>: result]
-    ]
-    <span class="k">guard let</span> data = <span class="k">try</span>? JSONSerialization.<span class="fn">data</span>(withJSONObject: message),
-          <span class="k">let</span> json = String(data: data, encoding: .utf8)
-    <span class="k">else</span> { <span class="k">return</span> }
-
-    webView.<span class="fn">evaluateJavaScript</span>(<span class="s">"window.postMessage(JSON.stringify(\(json)), '*')"</span>)
-}</pre>
-    </div>
-  </div>
 
   <div class="note-info">
-    📘 <span><code>subscribeLiveAlarm</code>·<code>unsubscribeLiveAlarm</code>은 고객사가 구현하는 알림 처리 함수의 예시입니다.</span>
+    📘 <span><code>subscribeLiveAlarm</code>·<code>unsubscribeLiveAlarm</code>은 자사몰이 구현하는 알림 처리 함수의 예시입니다.</span>
+  </div>
+  <div class="note-info">
+    📘 <span>앱 웹뷰에서 플레이어를 열 때는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-webview">앱 웹뷰 브릿지</a>를 확인하세요.</span>
   </div>
 
 </div>

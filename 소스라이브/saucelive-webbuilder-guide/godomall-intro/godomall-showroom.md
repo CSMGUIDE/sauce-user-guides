@@ -14,7 +14,7 @@ next:
 
 **쇼룸**은 소스 어드민에서 각 항목을 모듈화 형태로 구성할 수 있으며, 각 모듈과 콘텐츠의 순서 변경, 콘텐츠 불러오기를 통한 배너 및 큐레이션 등의 조합, 다양한 Config 설정 옵션과 미리보기 기능을 제공합니다.
 
-**소스라이브** 를 사용시에는 [플레이어 연동 ](https://docs.sauce.im/docs/godomall-saucelive) 작업을 완료한 이후 코드 추가가 필요합니다.
+**소스라이브** 방송을 쇼룸에서 보여 주려면 플레이어와 회원 연동을 마친 뒤 이 페이지의 코드를 추가합니다. 고도몰의 플레이어와 회원 연동은 쇼핑몰 주소와 파트너 ID를 적어 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 메일로 요청하세요.
 
 이 가이드에서는 고도몰로 구축된 파트너사 홈페이지에 쇼룸을 연동하는 과정을 안내합니다.
 
@@ -245,9 +245,7 @@ next:
 <Callout icon="➕" theme="default">
   ### 아래 타이틀을 클릭하고 더 많은 🔗연동 정보🔗를 확인해보세요.
 
-  * [플레이어 연동](https://docs.sauce.im/docs/godomall-saucelive)
   * [앱 설치와 상품 연동](https://docs.sauce.im/docs/godomall-product)
   * [주문 연동](https://docs.sauce.im/docs/godomall-order)
-  * [연동 시 상세 기능](https://docs.sauce.im/docs/godomall-easy-integration-guide)
   * [소스클립 연동](https://docs.sauce.im/docs/godomall-sauceclip)
 </Callout>

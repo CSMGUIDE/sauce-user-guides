@@ -470,7 +470,8 @@ input[type="radio"] { display: none; }
 <!-- 자주 쓰는 조합 -->
 <div class="section">
   <div class="section-title">자주 쓰는 조합</div>
-  <p class="section-sub">자주 쓰이는 네 가지 구성입니다. 각 항목을 고르는 기준은 아래 「구성 단계」에서 이어집니다.</p>
+  <p class="section-sub">자주 쓰이는 네 가지 구성입니다. 옵션은 설치 코드의 <code>init</code>에 넣습니다.<br>
+  각 항목을 고르는 기준은 아래 「구성 단계」에서 이어집니다.</p>
 
   <div class="fl-cmp-scroll">
     <table class="fl-cmp">
@@ -478,19 +479,19 @@ input[type="radio"] { display: none; }
       <tbody>
         <tr>
           <td>상세페이지에서 스크롤로 지나쳐도 계속 보이게</td>
-          <td><code>type: 'scroll'</code> + 컨트롤형</td>
+          <td><code>floating.type: 'scroll'</code> + 컨트롤형 + 플레이어 컨테이너</td>
         </tr>
         <tr>
           <td>라이브 링크를 공유해 바로 시청하게</td>
-          <td><code>setInit</code> + <code>type: 'basic'</code> + 컨트롤형</td>
+          <td><code>broadcastId</code> + <code>floating.type: 'basic'</code> + 컨트롤형</td>
         </tr>
         <tr>
           <td>홈에서 "지금 하는 라이브"를 알리기</td>
-          <td><code>setOnAirInit</code> + <code>type: 'basic'</code> + <strong>뱃지형</strong></td>
+          <td><code>broadcastId</code> 생략 + <code>floating.type: 'basic'</code> + <strong>뱃지형</strong> + 플레이어 컨테이너</td>
         </tr>
         <tr>
           <td>특정 영역 안에서만 움직이게</td>
-          <td><code>type: 'basic'</code> + <code>restrictionArea</code></td>
+          <td><code>floating.restrictionArea</code></td>
         </tr>
       </tbody>
     </table>
@@ -501,32 +502,32 @@ input[type="radio"] { display: none; }
 <div class="section">
   <div class="section-title">구성 단계</div>
   <p class="section-sub">플로팅 플레이어는 아래 순서로 구성합니다.<br>
-  <strong>1~2단계가 필수</strong>이고, 3~5단계는 필요할 때만 추가합니다.</p>
+  <strong>1~2단계는 꼭 정하고</strong>, 3~5단계는 필요할 때만 추가합니다.</p>
 
   <div class="table-scroll">
     <table class="param-table">
-      <thead><tr><th>단계</th><th>정하는 것</th><th>필수</th><th>API</th></tr></thead>
+      <thead><tr><th>단계</th><th>정하는 것</th><th>필수</th><th>옵션 · 이벤트</th></tr></thead>
       <tbody>
         <tr><td><a class="sl-link" href="/docs/saucelive-player-web-library-floating-mode">1. 플로팅 모드</a></td>
             <td>언제 작은 창으로 전환할지</td>
             <td><span class="req">필수</span></td>
-            <td><code>setFloatingType({ type })</code></td></tr>
+            <td><code>floating.type</code> — <code>'basic'</code> · <code>'scroll'</code></td></tr>
         <tr><td><a class="sl-link" href="/docs/saucelive-player-web-library-floating-broadcast">2. 띄울 방송</a></td>
             <td>어떤 라이브를 띄울지</td>
-            <td><span class="req">필수</span></td>
-            <td><code>setInit</code> · <code>setOnAirInit</code> 중 하나</td></tr>
+            <td><span class="req">필수(정하기)</span></td>
+            <td><code>broadcastId</code> 넣음 · 생략(진행 중인 라이브)</td></tr>
         <tr><td><a class="sl-link" href="/docs/saucelive-player-web-library-floating-layout">3. 작은 창 UI</a></td>
             <td>작은 창 위에 무엇을 그릴지</td>
             <td><span class="opt-badge">선택</span></td>
-            <td><code>layout.type</code> — 기본값 <code>'control'</code></td></tr>
+            <td><code>floating.layout.type</code> — 기본값 <code>'control'</code></td></tr>
         <tr><td><a class="sl-link" href="/docs/saucelive-player-web-library-floating-options">4. 위치·크기</a></td>
             <td>어디에 얼마나 크게 띄울지</td>
             <td><span class="opt-badge">선택</span></td>
-            <td><code>size</code> · <code>position</code> · <code>restrictionArea</code></td></tr>
+            <td><code>floating</code>의 <code>size</code> · <code>position</code> · <code>restrictionArea</code></td></tr>
         <tr><td><a class="sl-link" href="/docs/saucelive-player-web-library-floating-buttons">5. 버튼 동작</a></td>
             <td>버튼을 눌렀을 때의 동작과 추적</td>
             <td><span class="opt-badge">선택</span></td>
-            <td>전역 함수 · <code>data-action</code></td></tr>
+            <td><code>on</code> 이벤트</td></tr>
       </tbody>
     </table>
   </div>
@@ -534,7 +535,7 @@ input[type="radio"] { display: none; }
 
 <div class="section">
   <div class="section-title">완성 예시 코드</div>
-  <p class="section-sub">가장 기본이 되는 구성입니다. <code>broadcastId</code>를 교체하면 실행됩니다.</p>
+  <p class="section-sub">가장 기본이 되는 구성입니다. <code>partnerId</code>와 <code>broadcastId</code>를 교체하면 실행됩니다.</p>
 
 
   <div class="code-block">
@@ -545,23 +546,29 @@ input[type="radio"] { display: none; }
     <pre><span class="t">&lt;html&gt;</span>
 <span class="t">&lt;head&gt;</span>
   <span class="t">&lt;meta</span> <span class="k">name</span><span class="p">=</span><span class="s">"viewport"</span> <span class="k">content</span><span class="p">=</span><span class="s">"width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"</span> <span class="t">/&gt;</span>
-  <span class="t">&lt;script</span> <span class="k">type</span><span class="p">=</span><span class="s">"text/javascript"</span>
-          <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/js/SauceLiveLib.js"</span><span class="t">&gt;&lt;/script&gt;</span>
   <span class="t">&lt;style&gt;</span>
     html, body { margin: <span class="v">0</span>; padding: <span class="v">0</span>; background-color: <span class="s">#333</span>; }
   <span class="t">&lt;/style&gt;</span>
+  <span class="c">&lt;!-- 설치 코드 --&gt;</span>
+  <span class="t">&lt;script&gt;</span>(function(w,n){var s=w[n]=w[n]||{};s.Player=s.Player||function(){(s.Player.q=s.Player.q||[]).push(arguments)}})(window,<span class="s">'SauceLive'</span>);<span class="t">&lt;/script&gt;</span>
+  <span class="t">&lt;script</span> <span class="k">async</span> <span class="k">src</span><span class="p">=</span><span class="s">"https://player.sauceflex.com/static/web-sdk/saucelive-player.min.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+  <span class="t">&lt;script&gt;</span>
+    SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, {
+      <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>,
+      <span class="k">broadcastId</span>: <span class="s">'라이브 ID'</span>,
+      <span class="k">floating</span>: { <span class="k">type</span>: <span class="s">'basic'</span> }
+    });
+  <span class="t">&lt;/script&gt;</span>
 <span class="t">&lt;/head&gt;</span>
 <span class="t">&lt;body&gt;</span>
-  <span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">'sauce_live'</span><span class="t">&gt;&lt;/div&gt;</span>
+  <span class="c">&lt;!-- 플레이어 컨테이너 --&gt;</span>
+  <span class="t">&lt;div</span> <span class="k">id</span><span class="p">=</span><span class="s">"saucelive-player"</span><span class="t">&gt;&lt;/div&gt;</span>
 <span class="t">&lt;/body&gt;</span>
-<span class="t">&lt;script&gt;</span>
-window.<span class="fn">addEventListener</span>(<span class="s">"DOMContentLoaded"</span>, () => {
-  window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: <span class="s">'라이브ID를 입력해주세요'</span> });
-  window.SauceLiveLib.<span class="fn">setFloatingType</span>({ <span class="k">type</span>: <span class="s">'basic'</span> });
-  window.SauceLiveLib.<span class="fn">load</span>();
-});
-<span class="t">&lt;/script&gt;</span>
 <span class="t">&lt;/html&gt;</span></pre>
+  </div>
+
+  <div class="note-info">
+    📘 <span>상품을 눌러 옮긴 같은 몰 페이지에서 작은 창으로 이어 보게 하려면, 그 페이지에도 설치 코드를 넣으세요. 조건은 <a class="sl-link" href="/docs/saucelive-player-web-library-payload#sl-default-actions">파라미터 레퍼런스 — 클릭 기본 동작</a>에 있습니다.</span>
   </div>
 </div>
 

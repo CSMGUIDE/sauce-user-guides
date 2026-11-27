@@ -1,6 +1,6 @@
 ---
 title: 에러 가이드
-excerpt: '소스라이브 플레이어 연동 중 자주 발생하는 이슈와 해결 방법입니다. 증상에 맞는 항목을 확인하세요.'
+excerpt: '소스라이브 플레이어 웹 SDK 연동 중 자주 발생하는 이슈와 해결 방법입니다. 증상에 맞는 항목을 확인하세요.'
 icon: 🚨
 deprecated: false
 hidden: false
@@ -443,12 +443,13 @@ body {
   <table class="diag-table">
     <thead><tr><th>증상</th><th>가장 흔한 원인</th><th>바로가기</th></tr></thead>
     <tbody>
-      <tr><td>채팅 입력 시 UI가 잘리거나 밀림 (iOS)</td><td>viewport 메타 태그 누락 또는 오설정</td><td><a class="sl-link" href="#ios-ui">iOS · UI 해결 →</a></td></tr>
-      <tr><td>JWT를 설정했는데 게스트로 표시됨</td><td>토큰 payload 필드 누락 또는 형식 오류</td><td><a class="sl-link" href="#jwt-guest">JWT · 인증 해결 →</a></td></tr>
-      <tr><td>로그아웃했는데 이전 회원으로 진입함</td><td>플레이어 쿠키에 남은 회원 토큰 — 로그아웃 시 예약값 미전달</td><td><a class="sl-link" href="/docs/saucelive-player-web-library-authentication-logout">로그아웃 처리 →</a></td></tr>
-      <tr><td>상품 클릭·쿠폰·로그인 버튼이 무반응</td><td>자사몰에 브릿지 이벤트 리스너 미구현</td><td><a class="sl-link" href="#bridge-missing">브릿지 이벤트 해결 →</a></td></tr>
-      <tr><td>브릿지 이벤트가 전혀 수신되지 않음</td><td>리스너 등록 위치 오류 또는 중첩 iframe 구조</td><td><a class="sl-link" href="/docs/saucelive-player-web-advanced-faq">FAQ에서 확인 →</a></td></tr>
-      <tr><td>플로팅에서 전체 화면 전환이 안 됨</td><td>전체화면·종료 전역 콜백 미정의</td><td><a class="sl-link" href="/docs/saucelive-player-web-advanced-faq">FAQ에서 확인 →</a></td></tr>
+      <tr><td>플레이어가 표시되지 않음</td><td>구형 코드가 남음 · 파트너 ID 오류 · CSP 차단</td><td><a class="sl-link" href="#sl-err-receive">오류 코드 확인 →</a></td></tr>
+      <tr><td>채팅 입력 시 UI가 잘리거나 밀림 (iOS)</td><td>viewport 메타 태그 누락</td><td><a class="sl-link" href="#ios-ui">iOS · UI 해결 →</a></td></tr>
+      <tr><td>JWT를 설정했는데 게스트로 표시됨</td><td>토큰 payload 필드 누락 또는 형식 오류(<code>MEMBER_TOKEN_FAILED</code>)</td><td><a class="sl-link" href="#jwt-guest">JWT · 인증 해결 →</a></td></tr>
+      <tr><td>로그아웃했는데 이전 회원으로 진입함</td><td>몰에서 로그아웃할 때 <code>logOut</code> 명령을 호출하지 않음</td><td><a class="sl-link" href="/docs/saucelive-player-web-library-authentication-logout">로그아웃 처리 →</a></td></tr>
+      <tr><td>상품 클릭·쿠폰·로그인 버튼이 무반응</td><td>로그인 · 쿠폰 이벤트 미등록 또는 허용하지 않는 이동 주소</td><td><a class="sl-link" href="#bridge-missing">브릿지 이벤트 해결 →</a></td></tr>
+      <tr><td>브릿지 이벤트가 전혀 수신되지 않음</td><td>웹 SDK가 시작하지 못함</td><td><a class="sl-link" href="#sl-err-receive">오류 코드 확인 →</a></td></tr>
+      <tr><td>플로팅에서 전체 화면 전환이 안 됨</td><td>확대 클릭 이벤트를 등록하고 처리하지 않음</td><td><a class="sl-link" href="/docs/saucelive-player-web-advanced-faq">FAQ에서 확인 →</a></td></tr>
     </tbody>
   </table>
 </div>
@@ -468,14 +469,14 @@ body {
     <div class="error-section">
       <div class="error-section-label">원인</div>
       <div class="cause-box">
-        <strong>viewport 메타 태그가 누락되거나 잘못 설정된 경우</strong> 발생합니다. iOS에서 키보드가 올라올 때 핀치 줌이 활성화되어 있으면 뷰포트가 의도치 않게 변형됩니다.
+        <strong>viewport 메타 태그가 없는 경우</strong> 발생합니다. 웹 SDK는 플레이어를 크게 표시하는 동안 이 태그의 <code>maximum-scale</code>을 1.0으로 두어 입력칸 확대를 막고, 태그가 없으면 새로 만들지 않습니다.
       </div>
     </div>
 
     <div class="error-section">
       <div class="error-section-label">해결 방법</div>
       <div class="fix-box">
-        <strong>핀치 줌을 비활성화</strong>하고 뷰포트 너비를 디바이스 화면 너비와 동일하게 설정합니다. 플레이어를 삽입하는 페이지의 <code>&lt;head&gt;</code>에 아래 메타 태그를 추가하세요.
+        플레이어를 넣는 페이지의 <code>&lt;head&gt;</code>에 아래 메타 태그를 추가하세요.
       </div>
 
       <div class="code-block">
@@ -484,11 +485,7 @@ body {
           <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
         </div>
         <pre><span class="t">&lt;meta</span> <span class="k">name</span><span class="p">=</span><span class="s">"viewport"</span>
-      <span class="k">content</span><span class="p">=</span><span class="s">"width=device-width, initial-scale=1.0, minimum-scale=1.0, user-scalable=no"</span><span class="t">&gt;</span></pre>
-      </div>
-
-      <div class="note-warn">
-        ⚠️ <span><strong>user-scalable=no</strong> 설정은 핀치 줌을 전면 비활성화합니다. 접근성 요구사항이 있으면 플레이어 영역에만 제한적으로 적용합니다.</span>
+      <span class="k">content</span><span class="p">=</span><span class="s">"width=device-width, initial-scale=1.0"</span><span class="t">&gt;</span></pre>
       </div>
     </div>
 
@@ -502,7 +499,7 @@ body {
     <div class="error-meta">
       <span class="error-tag jwt">JWT · 인증</span>
       <div class="error-title">JWT 토큰을 설정했는데 게스트로 로그인됨</div>
-      <div class="error-desc-bar">setMemberToken() 적용 후에도 로그인 하지 않은 상태로 표시되는 경우</div>
+      <div class="error-desc-bar"><code>auth: { token }</code> · <code>logIn</code> 적용 후에도 로그인 하지 않은 상태로 표시되는 경우</div>
     </div>
   </div>
   <div class="error-body">
@@ -510,7 +507,7 @@ body {
     <div class="error-section">
       <div class="error-section-label">원인</div>
       <div class="cause-box">
-        JWT 토큰 생성 과정에서 <strong>Header 설정 오류, 잘못된 서명 키, 필수 payload 누락</strong> 등이 있으면 서버에서 토큰 검증에 실패하여 게스트로 처리됩니다.
+        JWT 토큰 생성 과정에서 <strong>Header 설정 오류, 잘못된 서명 키, 필수 payload 누락</strong> 등이 있으면 서버에서 토큰 검증에 실패해 게스트로 처리됩니다.
       </div>
     </div>
 
@@ -518,12 +515,14 @@ body {
       <div class="error-section-label">적용 코드 확인</div>
       <div class="code-block">
         <div class="code-header">
-          <span class="code-lang">JavaScript — 올바른 적용 순서</span>
+          <span class="code-lang">JavaScript — 올바른 적용 방법</span>
           <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
         </div>
-        <pre>window.SauceLiveLib.<span class="fn">setInit</span>({ <span class="k">broadcastId</span>: liveId })
-window.SauceLiveLib.<span class="fn">setMemberToken</span>(jwt)   <span class="c">// setInit 이후 호출</span>
-window.SauceLiveLib.<span class="fn">load</span>(<span class="s">'sauce_live'</span>)    <span class="c">// 마지막에 load()</span></pre>
+        <pre><span class="c">// 페이지를 열 때 로그인 상태면 시작 옵션으로</span>
+SauceLive.<span class="fn">Player</span>(<span class="s">'init'</span>, { <span class="k">partnerId</span>: <span class="s">'파트너 ID'</span>, <span class="k">auth</span>: { <span class="k">token</span>: jwt } });
+
+<span class="c">// 페이지를 연 뒤 로그인했으면 명령으로</span>
+SauceLive.<span class="fn">Player</span>(<span class="s">'logIn'</span>, jwt);</pre>
       </div>
     </div>
 
@@ -549,81 +548,25 @@ window.SauceLiveLib.<span class="fn">load</span>(<span class="s">'sauce_live'</s
         <div class="jwt-check-item">
           <div class="jci-num">2</div>
           <div class="jci-text">
-            <strong>모비두에서 전달받은 PEM 키로 서명했나요?</strong><br>
-            직접 생성한 키가 아닌, 소스라이브 어드민에서 발급받은 RS256 개인키(PEM)를 사용해야 합니다.
+            <strong>모비두에서 받은 PEM 키로 서명했나요?</strong><br>
+            직접 만든 키가 아니라 모비두에서 받은 RS256 개인키(PEM)여야 합니다.
           </div>
         </div>
         <div class="jwt-check-item">
           <div class="jci-num">3</div>
           <div class="jci-text">
             <strong>토큰을 Base64로 인코딩했나요?</strong><br>
-            JWT는 Header · Payload · Signature 각각을 Base64URL로 인코딩한 후 <code>.</code>으로 이어 붙여야 합니다.
+            JWT는 Header · Payload · Signature 각각을 Base64URL로 인코딩해 <code>.</code>으로 이어 붙여야 합니다.
           </div>
         </div>
         <div class="jwt-check-item">
           <div class="jci-num">4</div>
           <div class="jci-text">
             <strong>필수 payload 필드가 모두 포함되어 있나요?</strong><br>
-            아래 표에서 <code>Required: Y</code> 항목이 누락되면 인증에 실패합니다.
+            <code>partnerId</code> · <code>memberId</code> · <code>nickName</code> · <code>memberType</code>이 모두 있어야 합니다. 닉네임 필드는 <code>nickName</code>(N 대문자)이고, 실명이면 마스킹 처리를 권장합니다. 필드 규격은 API 문서의 <a class="sl-link" href="https://docs.sauce.im/reference/saucelive-auth-create-jwt">JWT Token 생성</a>에 있습니다.
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="error-section">
-      <div class="error-section-label">JWT Payload 필드</div>
-      <div class="table-scroll">
-        <table class="param-table">
-          <thead>
-            <tr><th>파라미터</th><th>타입</th><th>필수</th><th>기본값</th><th>설명</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>partnerId</td>
-              <td>string</td>
-              <td><span class="badge-req">필수</span></td>
-              <td>—</td>
-              <td>발급받은 파트너사 ID</td>
-            </tr>
-            <tr>
-              <td>memberId</td>
-              <td>string</td>
-              <td><span class="badge-req">필수</span></td>
-              <td>—</td>
-              <td>파트너사 회원의 고유 ID</td>
-            </tr>
-            <tr>
-              <td>nickName</td>
-              <td>string</td>
-              <td><span class="badge-req">필수</span></td>
-              <td>—</td>
-              <td>채팅 시 표시되는 닉네임. 실명 사용 시 마스킹 처리 권장</td>
-            </tr>
-            <tr>
-              <td>memberType</td>
-              <td>string</td>
-              <td><span class="badge-req">필수</span></td>
-              <td>—</td>
-              <td>시청자 타입 — 회원: <code>"1"</code>, 비회원: <code>"0"</code></td>
-            </tr>
-            <tr>
-              <td>age</td>
-              <td>string</td>
-              <td><span class="badge-opt">선택</span></td>
-              <td>etc</td>
-              <td>통계용 연령대 — <code>"10"</code> / <code>"20"</code> / <code>"30"</code> / <code>"40"</code> / <code>"50"</code> / <code>"60"</code> / <code>"etc"</code></td>
-            </tr>
-            <tr>
-              <td>gender</td>
-              <td>string</td>
-              <td><span class="badge-opt">선택</span></td>
-              <td>e</td>
-              <td>통계용 성별 — 남성: <code>"m"</code>, 여성: <code>"w"</code>, 기타: <code>"e"</code></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
       <div class="note-info" style="margin-top:12px;">
         📘 <span>JWT 토큰 생성 전체 과정은 <a class="sl-link" href="/docs/saucelive-player-web-library-authentication">사용자 인증 가이드</a>에 있습니다.</span>
       </div>
@@ -647,14 +590,14 @@ window.SauceLiveLib.<span class="fn">load</span>(<span class="s">'sauce_live'</s
     <div class="error-section">
       <div class="error-section-label">원인</div>
       <div class="cause-box">
-        상품 클릭, 쿠폰, 로그인 등 일부 기능은 자사몰에서 <strong>브릿지 이벤트 리스너를 직접 구현</strong>해야 동작합니다. 리스너가 없으면 플레이어가 이벤트를 전송해도 아무런 처리가 이루어지지 않습니다.
+        로그인 · 쿠폰 다운로드는 자사몰에서 <strong>브릿지 이벤트를 직접 등록</strong>해야 동작합니다. 상품 · 배너는 허용하지 않는 주소면 이동하지 않고 <code>BLOCKED_URL</code> 오류로 알립니다.
       </div>
     </div>
 
     <div class="error-section">
       <div class="error-section-label">해결 방법</div>
       <div class="fix-box">
-        <a class="sl-link" href="/docs/saucelive-player-web-bridge">브릿지 이벤트 가이드</a>를 참고하여 <code>window.addEventListener('message', ...)</code>를 구현하세요.
+        <a class="sl-link" href="/docs/saucelive-player-web-bridge">브릿지 이벤트 연동</a>을 참고해 <code>SauceLive.Player('on', …)</code>으로 이벤트를 등록하세요.
       </div>
 
       <div class="code-block">
@@ -662,27 +605,60 @@ window.SauceLiveLib.<span class="fn">load</span>(<span class="s">'sauce_live'</s
           <span class="code-lang">JavaScript — 최소 브릿지 이벤트 구현 예시</span>
           <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
         </div>
-        <pre>window.<span class="fn">addEventListener</span>(<span class="s">'message'</span>, (e) => {
-  <span class="k">if</span> (<span class="k">typeof</span> e.data !== <span class="s">'string'</span>) <span class="k">return</span>
-  <span class="k">const</span> { key, params } = JSON.<span class="fn">parse</span>(e.data)
-
-  <span class="k">switch</span> (key) {
-    <span class="k">case</span> <span class="s">'sauceflexMoveProduct'</span>:
-      <span class="k">if</span> (params.linkUrl) window.location.href = params.linkUrl
-      <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexMoveLogin'</span>:
-      window.location.href = <span class="s">\`/login?returnUrl=<span class="v">${window.location.href}</span>\`</span>
-      <span class="k">break</span>
-    <span class="c">// 필요한 이벤트를 추가하세요</span>
-  }
-})</pre>
+        <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'loginClick'</span>, () => {
+  location.href = <span class="s">'/login?returnUrl='</span> + <span class="fn">encodeURIComponent</span>(location.href);
+});
+SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'couponClick'</span>, (e) => {
+  <span class="c">// e.couponId · e.couponCode 로 몰 쿠폰을 발급합니다</span>
+});
+<span class="c">// 필요한 이벤트를 추가하세요</span></pre>
       </div>
 
       <div class="note-info">
-        📘 <span>이벤트 목록과 데이터 구조는 <a class="sl-link" href="/docs/saucelive-player-web-bridge">브릿지 이벤트 연동</a> 및 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에 있습니다.</span>
+        📘 <span>이벤트 값은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-payload">브릿지 이벤트 레퍼런스</a>에 있습니다.</span>
       </div>
     </div>
 
+  </div>
+</div>
+
+<!-- 에러 4: 오류 코드 -->
+<div class="error-card" id="sl-err-receive">
+  <div class="error-card-header">
+    <div class="error-icon bridge">📡</div>
+    <div class="error-meta">
+      <span class="error-tag bridge">오류 코드</span>
+      <div class="error-title">플레이어가 표시되지 않거나 명령이 실패함</div>
+      <div class="error-desc-bar">구형 코드가 남음 · 파트너 ID 오류 · CSP 차단</div>
+    </div>
+  </div>
+  <div class="error-body">
+    <div class="error-section">
+      <div class="error-section-label">원인 확인</div>
+      <div class="fix-box">
+        <code>error</code> 이벤트와 명령의 Promise 거절에서 <code>err.code</code>를 받고, 레퍼런스의 <a class="sl-link" href="/docs/saucelive-player-web-library-payload#sl-errors">오류 코드</a> 표에서 할 일을 확인하세요.
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-lang">JavaScript — 두 곳에서 받기</span>
+          <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
+        </div>
+        <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'error'</span>, (err) => {
+  console.<span class="fn">warn</span>(<span class="s">'SauceLive'</span>, err.code);
+});
+
+document.<span class="fn">getElementById</span>(<span class="s">'live-open'</span>).<span class="fn">addEventListener</span>(<span class="s">'click'</span>, <span class="k">async</span> () => {
+  <span class="k">try</span> {
+    <span class="k">await</span> SauceLive.<span class="fn">Player</span>(<span class="s">'open'</span>, { <span class="k">broadcastId</span>: <span class="s">'라이브 ID'</span> });
+  } <span class="k">catch</span> (err) {
+    console.<span class="fn">warn</span>(<span class="s">'SauceLive'</span>, err.code);
+  }
+});</pre>
+      </div>
+      <div class="note-warn">
+        ⚠️ <span><code>saucelive-player.min.js</code>가 실행되기 전에 호출한 명령은 Promise를 돌려주지 않아 실패를 못 받습니다. 결과를 받을 명령은 페이지 <code>load</code> 뒤(예: 버튼 클릭)에 호출하세요.</span>
+      </div>
+    </div>
   </div>
 </div>
 

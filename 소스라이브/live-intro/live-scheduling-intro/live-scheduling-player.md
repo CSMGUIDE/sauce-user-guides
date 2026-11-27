@@ -7,6 +7,11 @@ link:
   new_tab: false
 metadata:
   robots: index
+next:
+  pages:
+    - slug: live-scheduling-operations
+      title: 운영 정보 설정
+      type: basic
 ---
 플레이어 미리보기 영역에서 템플릿 설정하기 기능을 통해 라이브마다 플레이어 템플릿을 다르게 적용할 수 있습니다.&#x20;
 

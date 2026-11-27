@@ -121,7 +121,7 @@ next:
 
 #### 이벤트
 
-등록한 [이벤트(구매인증, 메시지, 퀴즈, 투표)](https://docs.sauce.im/docs/liveconsole-events#/) 와 [리워드](https://docs.sauce.im/docs/liveconsole-event-reward#/)를 운영합니다. 상세 내용은 [이벤트(구매인증, 메시지, 퀴즈, 투표)](https://docs.sauce.im/docs/liveconsole-events#/) 와 [리워드](https://docs.sauce.im/docs/liveconsole-event-reward#/) 챕터에서 확인할 수 있습니다.
+등록한 [이벤트(구매인증, 복권, 메시지, 퀴즈, 투표)](https://docs.sauce.im/docs/liveconsole-events#/) 와 [리워드](https://docs.sauce.im/docs/liveconsole-event-reward#/)를 운영합니다.
 
 ### 기타 기능
 

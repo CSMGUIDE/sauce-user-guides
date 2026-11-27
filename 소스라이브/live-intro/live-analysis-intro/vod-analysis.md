@@ -8,7 +8,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
+  pages:
+    - slug: fc
+      title: 채널(FC)
+      type: basic
 ---
 - **분석** > **VOD** 에서는 진행했던 라이브가 VOD로 전환된 **다시보기**나 **업로드 VOD**의 상세 데이터를 확인할 수 있습니다.
 - **데이터 다운로드** 버튼을 클릭해 엑셀 파일로 원하는 콘텐츠의 데이터를 추출합니다.

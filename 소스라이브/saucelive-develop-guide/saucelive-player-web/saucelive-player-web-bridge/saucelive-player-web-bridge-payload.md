@@ -1,6 +1,6 @@
 ---
 title: 브릿지 이벤트 레퍼런스
-excerpt: '자사몰에서 처리할 수 있는 브릿지 이벤트의 `key`와 `params` 구조입니다. 웹 환경에서는 `window.postMessage` 리스너의 `jsonData.key`로, Android에서는 `@JavascriptInterface`로, iOS에서는 `WKScriptMessageHandler`로 동일한 이벤트를 수신합니다.'
+excerpt: '자사몰에서 처리할 수 있는 브릿지 이벤트의 이름과 이벤트 값 구조입니다. 자사몰 페이지에서는 소스라이브 플레이어 웹 SDK의 `SauceLive.Player(''on'', …)`로 이벤트를 수신하고, 앱이 플레이어 주소를 웹뷰로 바로 열면 Android `@JavascriptInterface`, iOS `WKScriptMessageHandler`로 수신합니다.'
 icon: 📋
 deprecated: false
 hidden: false
@@ -234,6 +234,14 @@ body {
 }
 .void-row td { color: var(--text-light); font-style: italic; text-align: center; padding: 14px; }
 
+/* 문장 칸이 있는 표(앱 웹뷰 이름) — 소스라이브 APP 「2. 플레이어 실행하기」와 같은 diag-table · var()로 다크 자동 대응 */
+.sl-wrap .diag-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 34px; }
+.sl-wrap .diag-table{ width:100%; border-collapse:collapse; font-size:.9rem; min-width:560px; }
+.sl-wrap .diag-table th, .sl-wrap .diag-table td{ border:1px solid var(--border); padding:11px 13px; text-align:left; vertical-align:top; line-height:1.5; }
+.sl-wrap .diag-table thead th{ background:var(--bg); font-weight:700; color:var(--text-dark); }
+.sl-wrap .diag-table td:first-child{ font-weight:600; color:var(--text-dark); min-width:150px; }
+.sl-wrap .diag-table code{ white-space:nowrap; }
+
 /* ── 코드 블록 ── */
 .code-block {
   background: var(--code-bg); border-radius: 10px;
@@ -423,6 +431,7 @@ body {
    내용이 긴 표는 우연히 넓어 보여 눈에 안 띄지만, 셀이 짧은 표에서 바로 드러난다.
    ReadMe 자신도 .rdmd-table table { display:table } 로 되돌린다. */
 .sl-wrap.sl-wrap .payload-table{ display: table !important; width: 100% !important; }
+.sl-wrap.sl-wrap .diag-table{ display: table !important; width: 100% !important; }
 /* ── 본문 텍스트 링크 확정 스타일 ── */
 .sl-wrap.sl-wrap a.sl-link{
   color: var(--brand) !important;
@@ -446,7 +455,12 @@ body {
 <div class="sl-wrap" onclick="(function(e){if(e.button!==0)return;if(e.metaKey)return;if(e.ctrlKey)return;if(e.shiftKey)return;if(e.altKey)return;if(e.defaultPrevented)return;var t=e.target;if(!t)return;if(!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(h.indexOf('/docs/')!==0)return;if(h.indexOf('#')!==-1)return;if(a.target){if(a.target!=='_self')return}var ls=document.querySelectorAll('a.rm-Sidebar-link');for(var i=0;i!==ls.length;i++){if(ls[i].getAttribute('href')===h){var p=location.pathname;e.preventDefault();ls[i].click();setTimeout(function(){if(location.pathname===p){location.href=h}},400);return}}})(event)">
 <div class="page-meta">
     <div class="meta-chip"><span>📖</span> 참조 문서</div>
-    <div class="meta-chip"><span>📋</span> 사전조건: <a class="sl-link" href="/docs/saucelive-player-web-bridge">브릿지 이벤트 연동</a> 완료</div>
+    <div class="meta-chip"><span>📋</span> 사전 조건: <a class="sl-link" href="/docs/saucelive-player-web-bridge">브릿지 이벤트 연동</a> 완료</div>
+</div>
+
+<div class="note-info" style="margin:0 0 30px;">
+  📘 <span>이벤트는 <code>SauceLive.Player('on', 이벤트 이름, 처리 함수)</code>로 수신하고, 명령은 <code>SauceLive.Player('명령', 인자)</code>로 호출합니다. 위치 · 열림 · 오류 같은 나머지 이벤트와 시작 옵션은 <a class="sl-link" href="/docs/saucelive-player-web-library-payload">라이브러리 파라미터 레퍼런스</a>에 있습니다. 값 표의 「필수」는 항상 들어 있는 필드이고, 타입에 <code>null</code>이 있으면 값이 <code>null</code>일 수 있습니다.<br>
+  앱이 플레이어 주소를 웹뷰로 바로 열 때 주고받는 <code>sauceflex…</code> 이름은 맨 아래 <a class="sl-link" href="#sl-webview-names">앱 웹뷰 이름</a> 절에 있습니다.</span>
 </div>
 
 <!-- TOC -->
@@ -455,766 +469,598 @@ body {
   <div class="toc-group">
     <div class="toc-group-label">🔵 라이프사이클</div>
     <div class="toc-chips">
-      <a href="#sauceflexEnter" class="toc-chip auto"><span class="toc-chip-key">sauceflexEnter</span><span class="toc-chip-ko">방송 진입</span></a>
-      <a href="#sauceflexBroadcastStatus" class="toc-chip auto"><span class="toc-chip-key">sauceflexBroadcastStatus</span><span class="toc-chip-ko">방송 상태 변경</span></a>
-      <a href="#sauceflexSendPlayTime" class="toc-chip auto"><span class="toc-chip-key">sauceflexSendPlayTime</span><span class="toc-chip-ko">시청 시간 전송</span></a>
-      <a href="#sauceflexFirstPlay" class="toc-chip auto"><span class="toc-chip-key">sauceflexFirstPlay</span><span class="toc-chip-ko">첫 재생</span></a>
-      <a href="#sauceflexUpdatePvCount" class="toc-chip auto"><span class="toc-chip-key">sauceflexUpdatePvCount</span><span class="toc-chip-ko">PV 수 변경</span></a>
-      <a href="#sauceflexPlayerMuteStatus" class="toc-chip auto"><span class="toc-chip-key">sauceflexPlayerMuteStatus</span><span class="toc-chip-ko">음소거 상태 변경</span></a>
+      <a href="#ready" class="toc-chip auto"><span class="toc-chip-key">ready</span><span class="toc-chip-ko">연결 완료</span></a>
+      <a href="#broadcastStatusChange" class="toc-chip auto"><span class="toc-chip-key">broadcastStatusChange</span><span class="toc-chip-ko">방송 상태 변경</span></a>
+      <a href="#firstPlay" class="toc-chip auto"><span class="toc-chip-key">firstPlay</span><span class="toc-chip-ko">첫 재생</span></a>
+      <a href="#pvCountChange" class="toc-chip auto"><span class="toc-chip-key">pvCountChange</span><span class="toc-chip-ko">조회 수 변경</span></a>
+      <a href="#timeUpdate" class="toc-chip auto"><span class="toc-chip-key">timeUpdate</span><span class="toc-chip-ko">재생 위치 변경</span></a>
+      <a href="#muteChange" class="toc-chip auto"><span class="toc-chip-key">muteChange</span><span class="toc-chip-ko">소리 상태 변경</span></a>
+      <a href="#rewardCouponIssue" class="toc-chip auto"><span class="toc-chip-key">rewardCouponIssue</span><span class="toc-chip-ko">리워드 쿠폰 달성</span></a>
     </div>
   </div>
   <div class="toc-group">
     <div class="toc-group-label">🟠 사용자 액션</div>
     <div class="toc-chips">
-      <a href="#sauceflexMoveExit" class="toc-chip action"><span class="toc-chip-key">sauceflexMoveExit</span><span class="toc-chip-ko">나가기</span></a>
-      <a href="#sauceflexMoveLogin" class="toc-chip action"><span class="toc-chip-key">sauceflexMoveLogin</span><span class="toc-chip-ko">로그인 요청</span></a>
-      <a href="#sauceflexMoveProduct" class="toc-chip action"><span class="toc-chip-key">sauceflexMoveProduct</span><span class="toc-chip-ko">상품 클릭</span></a>
-      <a href="#sauceflexMoveCart" class="toc-chip action"><span class="toc-chip-key">sauceflexMoveCart</span><span class="toc-chip-ko">장바구니 클릭</span></a>
-      <a href="#sauceflexMoveBanner" class="toc-chip action"><span class="toc-chip-key">sauceflexMoveBanner</span><span class="toc-chip-ko">배너 클릭</span></a>
-      <a href="#sauceflexMoveSlotBanner" class="toc-chip action"><span class="toc-chip-key">sauceflexMoveSlotBanner</span><span class="toc-chip-ko">슬롯 배너 클릭</span></a>
-      <a href="#sauceflexOnShare" class="toc-chip action"><span class="toc-chip-key">sauceflexOnShare</span><span class="toc-chip-ko">공유하기</span></a>
-      <a href="#sauceflexPictureInPicture" class="toc-chip action"><span class="toc-chip-key">sauceflexPictureInPicture</span><span class="toc-chip-ko">PIP 전환</span></a>
-      <a href="#sauceflexMoveCoupon" class="toc-chip action"><span class="toc-chip-key">sauceflexMoveCoupon</span><span class="toc-chip-ko">쿠폰 클릭</span></a>
-      <a href="#sauceflexMoveReward" class="toc-chip action"><span class="toc-chip-key">sauceflexMoveReward</span><span class="toc-chip-ko">리워드 클릭</span></a>
+      <a href="#productClick" class="toc-chip action"><span class="toc-chip-key">productClick</span><span class="toc-chip-ko">상품 클릭</span></a>
+      <a href="#productLayerClick" class="toc-chip action"><span class="toc-chip-key">productLayerClick</span><span class="toc-chip-ko">상품 레이어 클릭</span></a>
+      <a href="#cartClick" class="toc-chip action"><span class="toc-chip-key">cartClick</span><span class="toc-chip-ko">장바구니 클릭</span></a>
+      <a href="#bannerClick" class="toc-chip action"><span class="toc-chip-key">bannerClick</span><span class="toc-chip-ko">배너 클릭</span></a>
+      <a href="#slotBannerClick" class="toc-chip action"><span class="toc-chip-key">slotBannerClick</span><span class="toc-chip-ko">슬롯 배너 클릭</span></a>
+      <a href="#couponClick" class="toc-chip action"><span class="toc-chip-key">couponClick</span><span class="toc-chip-ko">쿠폰 클릭</span></a>
+      <a href="#rewardClick" class="toc-chip action"><span class="toc-chip-key">rewardClick</span><span class="toc-chip-ko">리워드 클릭</span></a>
+      <a href="#shareClick" class="toc-chip action"><span class="toc-chip-key">shareClick</span><span class="toc-chip-ko">공유 클릭</span></a>
+      <a href="#loginClick" class="toc-chip action"><span class="toc-chip-key">loginClick</span><span class="toc-chip-ko">로그인 버튼 클릭</span></a>
+      <a href="#closeClick" class="toc-chip action"><span class="toc-chip-key">closeClick</span><span class="toc-chip-ko">닫기 클릭</span></a>
+      <a href="#pipClick" class="toc-chip action"><span class="toc-chip-key">pipClick</span><span class="toc-chip-ko">PIP 버튼 (앱 웹뷰)</span></a>
+      <a href="#floatingClick" class="toc-chip action"><span class="toc-chip-key">floatingClick 외 2</span><span class="toc-chip-ko">플로팅 버튼</span></a>
+      <a href="#notificationRequest" class="toc-chip action"><span class="toc-chip-key">notificationRequest</span><span class="toc-chip-ko">알림 신청 · 해제</span></a>
     </div>
   </div>
   <div class="toc-group">
-    <div class="toc-group-label">🟣 앱스킴 (WebView 전용)</div>
+    <div class="toc-group-label">🟢 명령 (자사몰 → 플레이어)</div>
     <div class="toc-chips">
-      <a href="#sauceflexBannerAndroidScheme" class="toc-chip scheme"><span class="toc-chip-key">sauceflexBannerAndroidScheme</span><span class="toc-chip-ko">배너 · Android</span></a>
-      <a href="#sauceflexBannerIosScheme" class="toc-chip scheme"><span class="toc-chip-key">sauceflexBannerIosScheme</span><span class="toc-chip-ko">배너 · iOS</span></a>
-      <a href="#sauceflexProductAndroidScheme" class="toc-chip scheme"><span class="toc-chip-key">sauceflexProductAndroidScheme</span><span class="toc-chip-ko">상품 · Android</span></a>
-      <a href="#sauceflexProductIosScheme" class="toc-chip scheme"><span class="toc-chip-key">sauceflexProductIosScheme</span><span class="toc-chip-ko">상품 · iOS</span></a>
-      <a href="#sauceflexSlotBannerAndroidScheme" class="toc-chip scheme"><span class="toc-chip-key">sauceflexSlotBannerAndroidScheme</span><span class="toc-chip-ko">슬롯 배너 · Android</span></a>
-      <a href="#sauceflexSlotBannerIosScheme" class="toc-chip scheme"><span class="toc-chip-key">sauceflexSlotBannerIosScheme</span><span class="toc-chip-ko">슬롯 배너 · iOS</span></a>
-      <a href="#sauceflexCouponAndroidScheme" class="toc-chip scheme"><span class="toc-chip-key">sauceflexCouponAndroidScheme</span><span class="toc-chip-ko">쿠폰 · Android</span></a>
-      <a href="#sauceflexCouponIosScheme" class="toc-chip scheme"><span class="toc-chip-key">sauceflexCouponIosScheme</span><span class="toc-chip-ko">쿠폰 · iOS</span></a>
-    </div>
-  </div>
-  <div class="toc-group">
-    <div class="toc-group-label">🟢 알림 · 포커스 제어</div>
-    <div class="toc-chips">
-      <a href="#sauceflexFocusBack" class="toc-chip action"><span class="toc-chip-key">sauceflexFocusBack</span><span class="toc-chip-ko">포커스 복구</span></a>
-      <a href="#sauceflexTurnOnNotification" class="toc-chip action"><span class="toc-chip-key">sauceflexTurnOnNotification</span><span class="toc-chip-ko">알림 받기</span></a>
-      <a href="#sauceflexTurnOffNotification" class="toc-chip action"><span class="toc-chip-key">sauceflexTurnOffNotification</span><span class="toc-chip-ko">알림 해제</span></a>
-      <a href="#sauceflexTurnOnNotificationCallback" class="toc-chip action"><span class="toc-chip-key">sauceflexTurnOnNotificationCallback</span><span class="toc-chip-ko">알림 받기 콜백</span></a>
-      <a href="#sauceflexTurnOffNotificationCallback" class="toc-chip action"><span class="toc-chip-key">sauceflexTurnOffNotificationCallback</span><span class="toc-chip-ko">알림 해제 콜백</span></a>
+      <a href="#respondToNotification" class="toc-chip action"><span class="toc-chip-key">respondToNotification</span><span class="toc-chip-ko">알림 결과 돌려주기</span></a>
+      <a href="#enterAsGuest" class="toc-chip action"><span class="toc-chip-key">enterAsGuest</span><span class="toc-chip-ko">게스트로 들어가기</span></a>
+      <a href="#play" class="toc-chip action"><span class="toc-chip-key">play · pause · playLive</span><span class="toc-chip-ko">재생 · 정지 · 라이브 지점</span></a>
+      <a href="#mute" class="toc-chip action"><span class="toc-chip-key">mute · unmute</span><span class="toc-chip-ko">소리 끄기 · 켜기</span></a>
+      <a href="#restoreFocus" class="toc-chip action"><span class="toc-chip-key">restoreFocus</span><span class="toc-chip-ko">포커스 돌려놓기</span></a>
+      <a href="#showToast" class="toc-chip action"><span class="toc-chip-key">showToast</span><span class="toc-chip-ko">알림 문구 띄우기</span></a>
     </div>
   </div>
   <div class="toc-group" style="margin-bottom:0;">
-    <div class="toc-group-label">🚪 세션 제어</div>
+    <div class="toc-group-label">🟣 앱 웹뷰 이름 (플레이어 주소를 웹뷰로 바로 열 때)</div>
     <div class="toc-chips">
-      <a href="#sauceflexEnterAsGuest" class="toc-chip action"><span class="toc-chip-key">sauceflexEnterAsGuest</span><span class="toc-chip-ko">게스트 진입</span></a>
+      <a href="#sl-webview-names" class="toc-chip scheme"><span class="toc-chip-key">sauceflex…</span><span class="toc-chip-ko">플레이어 ↔ 앱 네이티브 브릿지</span></a>
     </div>
   </div>
 </div>
 
-<!-- ════════════════════════ 라이프사이클 ═══════════════════════ -->
+<!-- ════════════════════════ 상태 이벤트 ═══════════════════════ -->
 <div class="event-group">
   <div class="event-group-title auto">🔵 라이프사이클 이벤트 — 사용자 액션 없이 플레이어가 자동 전송</div>
 
-  <!-- sauceflexEnter -->
-  <div class="event-card" id="sauceflexEnter">
+  <div class="event-card" id="ready">
     <div class="event-card-header">
-      <span class="event-name auto">sauceflexEnter</span>
-      <span class="event-trigger auto">페이지 진입 시 자동</span>
+      <span class="event-name auto">ready</span>
+      <span class="event-trigger auto">연결 완료</span>
     </div>
-    <div class="event-desc">방송 페이지에 진입하면 자동으로 호출됩니다. 시청자의 방송 입장 시점을 감지하는 데 활용합니다.</div>
+    <div class="event-desc">플레이어와 연결이 완료되면 자동으로 전송됩니다. 시청자의 방송 입장 시점을 감지하는 데 활용합니다. <code>saucelive-player.min.js</code> 스크립트가 실행되기 전에 호출한 명령은 Promise를 돌려주지 않으므로, 결과를 받을 명령은 페이지가 로드된 뒤에 호출하세요.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody><tr class="void-row"><td colspan="4">params 없음 (Void)</td></tr></tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>protocol</td><td>1 | 2</td><td><span class="priority-tag must">필수</span></td><td>플레이어 통신 규약 버전</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexBroadcastStatus -->
-  <div class="event-card" id="sauceflexBroadcastStatus">
+  <div class="event-card" id="broadcastStatusChange">
     <div class="event-card-header">
-      <span class="event-name auto">sauceflexBroadcastStatus</span>
-      <span class="event-trigger auto">방송 상태 변경 시 자동</span>
+      <span class="event-name auto">broadcastStatusChange</span>
+      <span class="event-trigger auto">방송 상태 변경</span>
     </div>
-    <div class="event-desc">방송 상태가 변경될 때마다 자동으로 호출됩니다. <code>broadcastStateCode</code>를 통해 현재 방송 상태를 파악할 수 있습니다.</div>
+    <div class="event-desc">방송 상태가 변경될 때마다 자동으로 전송됩니다. <code>broadcastStateCode</code>를 통해 현재 방송 상태를 파악할 수 있습니다.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr>
-          <td>broadcastStateCode</td><td>BroadcastStateCode</td><td><span class="priority-tag must">필수</span></td><td>현재 방송 상태 코드. 가능한 값은 어드민 문서에 있습니다.</td>
-        </tr>
-      </tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        <tr><td>broadcastStateCode</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>방송 상태 코드. 예: <code>'onair'</code> · <code>'ready'</code> · <code>'vod'</code></td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexSendPlayTime -->
-  <div class="event-card" id="sauceflexSendPlayTime">
+  <div class="event-card" id="firstPlay">
     <div class="event-card-header">
-      <span class="event-name auto">sauceflexSendPlayTime</span>
-      <span class="event-trigger auto">재생 위치 변경 시 자동</span>
+      <span class="event-name auto">firstPlay</span>
+      <span class="event-trigger auto">첫 재생</span>
+    </div>
+    <div class="event-desc">시청자가 방송에 입장한 후 영상이 최초로 재생될 때 한 번 전송됩니다. 플레이어의 로딩 화면이 사라진 뒤입니다. 첫 재생 시점 기록이나 온보딩 UI 표시 등에 활용합니다.</div>
+    <div class="table-scroll">
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr class="void-row"><td colspan="4">값 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="event-card" id="pvCountChange">
+    <div class="event-card-header">
+      <span class="event-name auto">pvCountChange</span>
+      <span class="event-trigger auto">조회 수 변경</span>
+    </div>
+    <div class="event-desc">방송의 누적 조회 수가 바뀔 때마다 전송됩니다. 누적 조회 수를 자사몰 UI에 표시하는 데 활용합니다.</div>
+    <div class="table-scroll">
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>pvCount</td><td>Number | null</td><td><span class="priority-tag must">필수</span></td><td>누적 조회 수. 집계 전이면 <code>null</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="event-card" id="timeUpdate">
+    <div class="event-card-header">
+      <span class="event-name auto">timeUpdate</span>
+      <span class="event-trigger auto">재생 위치 변경</span>
     </div>
     <div class="event-desc">라이브 또는 VOD의 재생 위치가 변경될 때마다 지속적으로 전송됩니다. 시청 시간 추적 등에 활용합니다.</div>
     <div class="table-scroll">
       <table class="payload-table">
         <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
         <tbody>
-          <tr>
-            <td>position</td><td>Number</td><td><span class="priority-tag must">필수</span></td><td>현재 영상 재생 위치 (초 단위)</td>
-          </tr>
+        <tr><td>currentTime</td><td>Number</td><td><span class="priority-tag must">필수</span></td><td>영상 처음부터 센 재생 위치(초)</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-
-  <!-- sauceflexFirstPlay -->
-  <div class="event-card" id="sauceflexFirstPlay">
+  <div class="event-card" id="muteChange">
     <div class="event-card-header">
-      <span class="event-name auto">sauceflexFirstPlay</span>
-      <span class="event-trigger auto">첫 재생 시 자동</span>
-    </div>
-    <div class="event-desc">시청자가 방송에 입장한 후 영상이 최초로 재생될 때 한 번 전송됩니다. 첫 재생 시점 기록이나 온보딩 UI 표시 등에 활용합니다.</div>
-    <div class="table-scroll">
-      <table class="payload-table">
-        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-        <tbody><tr class="void-row"><td colspan="4">params 없음 (Void)</td></tr></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- sauceflexUpdatePvCount -->
-  <div class="event-card" id="sauceflexUpdatePvCount">
-    <div class="event-card-header">
-      <span class="event-name auto">sauceflexUpdatePvCount</span>
-      <span class="event-trigger auto">PV 수 변경 시 자동</span>
-    </div>
-    <div class="event-desc">방송의 PV(Page View) 수가 업데이트될 때마다 전송됩니다. 현재 시청자 수를 자사몰 UI에 표시하는 데 활용합니다.</div>
-    <div class="table-scroll">
-      <table class="payload-table">
-        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-        <tbody>
-          <tr><td>pvCount</td><td>Number | null</td><td><span class="priority-tag optional">선택</span></td><td>현재 PV 수. 집계 중이거나 비공개인 경우 <code>null</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- sauceflexPlayerMuteStatus -->
-  <div class="event-card" id="sauceflexPlayerMuteStatus">
-    <div class="event-card-header">
-      <span class="event-name auto">sauceflexPlayerMuteStatus</span>
-      <span class="event-trigger auto">음소거 상태 변경 시 자동</span>
+      <span class="event-name auto">muteChange</span>
+      <span class="event-trigger auto">소리 상태 변경</span>
     </div>
     <div class="event-desc">플레이어의 음소거 상태가 변경될 때마다 전송됩니다. 자사몰에서 음소거 상태에 따라 별도 UI를 제어할 때 활용합니다.</div>
     <div class="table-scroll">
       <table class="payload-table">
         <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
         <tbody>
-          <tr><td>isMute</td><td>Boolean</td><td><span class="priority-tag must">필수</span></td><td>음소거 여부. <code>true</code>: 음소거 / <code>false</code>: 소리 켜짐</td></tr>
+        <tr><td>isMuted</td><td>Boolean</td><td><span class="priority-tag must">필수</span></td><td><code>true</code>: 소리 꺼짐 / <code>false</code>: 소리 켜짐</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- ════════════════════════ 사용자 액션 ════════════════════════ -->
-<div class="event-group">
-  <div class="event-group-title action">🟠 사용자 액션 이벤트 — 시청자가 특정 UI를 클릭할 때 전송</div>
-
-  <!-- sauceflexMoveExit -->
-  <div class="event-card" id="sauceflexMoveExit">
+  <div class="event-card" id="rewardCouponIssue">
     <div class="event-card-header">
-      <span class="event-name action">sauceflexMoveExit</span>
-      <span class="event-trigger action">나가기 버튼 클릭</span>
+      <span class="event-name auto">rewardCouponIssue</span>
+      <span class="event-trigger auto">리워드 쿠폰 달성</span>
     </div>
-    <div class="event-desc">방송 나가기 버튼을 클릭할 때 호출됩니다. 이전 페이지로 이동하거나 플레이어를 닫는 처리에 활용합니다.</div>
-    <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody><tr class="void-row"><td colspan="4">params 없음 (Void)</td></tr></tbody>
-    </table>
-    </div>
-  </div>
-
-  <!-- sauceflexMoveLogin -->
-  <div class="event-card" id="sauceflexMoveLogin">
-    <div class="event-card-header">
-      <span class="event-name action">sauceflexMoveLogin</span>
-      <span class="event-trigger action">로그인 버튼 클릭</span>
-    </div>
-    <div class="event-desc">게스트가 채팅·쿠폰 등 로그인이 필요한 기능에 접근할 때 로그인 버튼을 클릭하면 호출됩니다. 로그인이 요청된 라이브·상점 정보가 함께 전달됩니다. 자세한 구현은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-login">로그인 연동 가이드</a>에 있습니다.</div>
-    <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>로그인이 요청된 라이브 ID</td></tr>
-        <tr><td>shopId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브를 진행 중인 상점 ID</td></tr>
-        <tr><td>shopName</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브를 진행 중인 상점 이름</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-
-  <!-- sauceflexMoveProduct -->
-  <div class="event-card" id="sauceflexMoveProduct">
-    <div class="event-card-header">
-      <span class="event-name action">sauceflexMoveProduct</span>
-      <span class="event-trigger action">상품 클릭</span>
-    </div>
-    <div class="event-desc">플레이어 내 상품을 클릭할 때 전송됩니다. 자세한 구현은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-product-click">상품 클릭 연동 가이드</a>에 있습니다.</div>
-    <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>linkUrl</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>상품 페이지 링크 URL</td></tr>
-        <tr><td>broadcastIdx</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>price</td><td>String | Number</td><td><span class="priority-tag must">필수</span></td><td>상품 가격</td></tr>
-        <tr><td>externalProductId</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>자사몰에서 등록한 상품 코드</td></tr>
-        <tr><td>isSoldout</td><td>Boolean</td><td><span class="priority-tag must">필수</span></td><td>품절 여부</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-
-  <!-- sauceflexMoveCart -->
-  <div class="event-card" id="sauceflexMoveCart">
-    <div class="event-card-header">
-      <span class="event-name action">sauceflexMoveCart</span>
-      <span class="event-trigger action">장바구니 버튼 클릭</span>
-    </div>
-    <div class="event-desc">플레이어 내 상품의 장바구니 버튼을 클릭할 때 전송됩니다. <code>externalProductId</code>로 자사몰 상품을 식별하고 장바구니 담기 처리를 수행합니다.</div>
+    <div class="event-desc">리워드 조건 시간을 채웠을 때 달성한 쿠폰 목록과 함께 전송됩니다. 커스텀 쿠폰을 쓰도록 따로 설정한 파트너에만 전송되므로, 쓰려면 고객성공팀에 문의하세요. 달성한 쿠폰을 자사몰에서 발급할 때 활용합니다. 리워드 흐름은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-reward">리워드 연동</a>에 있습니다.</div>
     <div class="table-scroll">
       <table class="payload-table">
         <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
         <tbody>
-          <tr><td>externalProductId</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>자사몰에서 등록한 상품 코드. 등록되지 않은 경우 <code>null</code></td></tr>
+        <tr><td>couponList</td><td>Array</td><td><span class="priority-tag must">필수</span></td><td>달성한 쿠폰 목록</td></tr>
         </tbody>
       </table>
     </div>
   </div>
+</div>
 
-  <!-- sauceflexMoveBanner -->
-  <div class="event-card" id="sauceflexMoveBanner">
+<div class="divider"></div>
+
+<!-- ════════════════════════ 클릭 이벤트 ════════════════════════ -->
+<div class="event-group">
+  <div class="event-group-title action">🟠 사용자 액션 이벤트 — 시청자가 특정 UI를 클릭할 때 전송</div>
+
+  <div class="note-warn" style="margin:0 0 16px;">
+    ⚠️ <span><strong>등록한 클릭은 자사몰 코드가 모두 처리합니다.</strong> 등록하면 아래 「등록하지 않으면」 동작은 실행되지 않습니다. 이벤트 값의 <code>broadcastId</code>로 방송마다 처리를 구분할 수 있습니다.</span>
+  </div>
+
+  <div class="event-card" id="productClick">
     <div class="event-card-header">
-      <span class="event-name action">sauceflexMoveBanner</span>
+      <span class="event-name action">productClick</span>
+      <span class="event-trigger action">상품 클릭</span>
+    </div>
+    <div class="event-desc">플레이어 내 상품을 클릭할 때 전송됩니다. 등록하지 않으면 웹 SDK가 <code>linkUrl</code>로 이동합니다. 자세한 구현은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-product-click">상품 클릭 연동 가이드</a>에 있습니다.</div>
+    <div class="table-scroll">
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        <tr><td>linkUrl</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>상품 페이지 주소</td></tr>
+        <tr><td>price</td><td>Number | String | null</td><td><span class="priority-tag must">필수</span></td><td>상품 가격</td></tr>
+        <tr><td>externalProductId</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>어드민에 등록한 외부 상품 코드. 등록하지 않은 상품은 <code>null</code></td></tr>
+        <tr><td>isSoldout</td><td>Boolean</td><td><span class="priority-tag must">필수</span></td><td>품절 여부</td></tr>
+        <tr><td>scheme</td><td>{ url, webUrl }</td><td><span class="priority-tag optional">선택</span></td><td>앱 웹뷰로 연 자사몰 페이지에서, 어드민에 앱스킴을 넣은 항목을 클릭할 때만 들어 있습니다. <code>url</code> 앱스킴 · <code>webUrl</code> 웹 주소</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="event-card" id="productLayerClick">
+    <div class="event-card-header">
+      <span class="event-name action">productLayerClick</span>
+      <span class="event-trigger action">상품 레이어 클릭</span>
+    </div>
+    <div class="event-desc">플레이어 내 상품 레이어를 클릭할 때 전송됩니다. 등록하지 않으면 플레이어가 처리합니다.</div>
+    <div class="table-scroll">
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        <tr><td>externalProductId</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>외부 상품 코드</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="event-card" id="cartClick">
+    <div class="event-card-header">
+      <span class="event-name action">cartClick</span>
+      <span class="event-trigger action">장바구니 클릭</span>
+    </div>
+    <div class="event-desc">플레이어 내 상품의 장바구니 버튼을 클릭할 때 전송됩니다. <code>externalProductId</code>로 자사몰 상품을 식별하고 장바구니 담기 처리를 수행합니다. 등록하지 않으면 플레이어가 상품 시트를 닫습니다.</div>
+    <div class="table-scroll">
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        <tr><td>externalProductId</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>외부 상품 코드</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="event-card" id="bannerClick">
+    <div class="event-card-header">
+      <span class="event-name action">bannerClick</span>
       <span class="event-trigger action">배너 클릭</span>
     </div>
-    <div class="event-desc">플레이어 내 배너를 클릭할 때 전송됩니다. 배너 링크로 이동하거나 커스텀 동작을 정의하세요.</div>
+    <div class="event-desc">플레이어 내 배너를 클릭할 때 전송됩니다. 등록하지 않으면 웹 SDK가 <code>linkUrl</code>로 이동하고, <code>tel:</code> 배너는 휴대폰에서 전화를 겁니다. 다른 동작이 필요하면 등록해 커스텀 동작을 정의하세요.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>linkUrl</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>배너에 설정된 링크 URL</td></tr>
-        <tr><td>broadcastIdx</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>bannerId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>배너 ID</td></tr>
-      </tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        <tr><td>bannerId</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>배너 ID</td></tr>
+        <tr><td>linkUrl</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>배너 링크 주소</td></tr>
+        <tr><td>scheme</td><td>{ url, webUrl }</td><td><span class="priority-tag optional">선택</span></td><td>앱 웹뷰로 연 자사몰 페이지에서, 어드민에 앱스킴을 넣은 항목을 클릭할 때만 들어 있습니다. <code>url</code> 앱스킴 · <code>webUrl</code> 웹 주소</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexMoveSlotBanner -->
-  <div class="event-card" id="sauceflexMoveSlotBanner">
+  <div class="event-card" id="slotBannerClick">
     <div class="event-card-header">
-      <span class="event-name action">sauceflexMoveSlotBanner</span>
+      <span class="event-name action">slotBannerClick</span>
       <span class="event-trigger action">슬롯 배너 클릭</span>
     </div>
-    <div class="event-desc">슬롯 배너를 클릭할 때 전송됩니다. <code>webUrlTargetTypeCode</code>로 현재 창 또는 새 창 여부를 구분하세요.</div>
+    <div class="event-desc">슬롯 배너를 클릭할 때 전송됩니다. 등록하지 않으면 웹 SDK가 <code>target</code>에 따라 같은 창 또는 새 창으로 엽니다. 등록했다면 <code>target</code>으로 현재 창 또는 새 창 여부를 구분하세요.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>slotBannerId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>슬롯 배너 ID</td></tr>
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
         <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>url</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>이동할 Web URL 링크</td></tr>
-        <tr><td>webUrlTargetTypeCode</td><td>"BLANK" | "SELF"</td><td><span class="priority-tag must">필수</span></td><td><code>"BLANK"</code>: 새 창 / <code>"SELF"</code>: 현재 창</td></tr>
-      </tbody>
-    </table>
+        <tr><td>slotBannerId</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>슬롯 배너 ID</td></tr>
+        <tr><td>url</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>이동할 주소. 앱스킴 클릭이면 앱스킴 주소</td></tr>
+        <tr><td>target</td><td>'BLANK' | 'SELF'</td><td><span class="priority-tag must">필수</span></td><td><code>'BLANK'</code>: 새 창 / <code>'SELF'</code>: 같은 창</td></tr>
+        <tr><td>scheme</td><td>{ url, webUrl }</td><td><span class="priority-tag optional">선택</span></td><td>앱 웹뷰로 연 자사몰 페이지에서, 어드민에 앱스킴을 넣은 항목을 클릭할 때만 들어 있습니다. <code>url</code> 앱스킴 · <code>webUrl</code> 웹 주소</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexOnShare -->
-  <div class="event-card" id="sauceflexOnShare">
+  <div class="event-card" id="couponClick">
     <div class="event-card-header">
-      <span class="event-name action">sauceflexOnShare</span>
-      <span class="event-trigger action">공유하기 버튼 클릭</span>
+      <span class="event-name action">couponClick</span>
+      <span class="event-trigger action">쿠폰 클릭</span>
     </div>
-    <div class="event-desc">공유하기 버튼 클릭 시 전송됩니다. 공유 URL과 방송 정보로 자사몰의 공유 기능을 구성합니다.</div>
+    <div class="event-desc">쿠폰 버튼 클릭 시 전송됩니다. <code>couponType</code>으로 처리 방식을 구분합니다. <code>apiDownload</code> 쿠폰은 전송되지 않습니다. 자세한 구현은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-coupon">쿠폰 연동 가이드</a>에 있습니다.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>linkUrl</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>방송 공유 링크 URL</td></tr>
-        <tr><td>shortUrl</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>방송 단축 링크</td></tr>
-        <tr><td>broadcastIdx</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>broadcastThumbnailUrl</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>방송 썸네일 이미지 URL</td></tr>
-        <tr><td>broadcastName</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>방송명</td></tr>
-      </tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        <tr><td>couponType</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td><code>'link'</code> · <code>'newWindow'</code> · <code>'download'</code> · <code>'custom'</code></td></tr>
+        <tr><td>couponCode</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>쿠폰 코드</td></tr>
+        <tr><td>couponId</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>쿠폰 ID</td></tr>
+        <tr><td>couponName</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>쿠폰 이름</td></tr>
+        <tr><td>linkUrl</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>이동할 주소</td></tr>
+        <tr><td>metaData</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>사용자 정의 데이터(JSON 문자열)</td></tr>
+        <tr><td>scheme</td><td>{ url, webUrl }</td><td><span class="priority-tag optional">선택</span></td><td>앱 웹뷰로 연 자사몰 페이지에서, 어드민에 앱스킴을 넣은 항목을 클릭할 때만 들어 있습니다. <code>url</code> 앱스킴 · <code>webUrl</code> 웹 주소</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexPictureInPicture -->
-  <div class="event-card" id="sauceflexPictureInPicture">
+  <div class="event-card" id="rewardClick">
     <div class="event-card-header">
-      <span class="event-name action">sauceflexPictureInPicture</span>
-      <span class="event-trigger action">PIP 버튼 클릭 (WebView 전용)</span>
+      <span class="event-name action">rewardClick</span>
+      <span class="event-trigger action">리워드 클릭</span>
     </div>
-    <div class="event-desc">PIP(Picture-in-Picture) 버튼 클릭 시 전송됩니다. 클릭 시 플레이어 내 버튼 UI가 자동으로 숨겨집니다. PIP 기능 자체는 자사몰에서 별도 개발이 필요합니다.</div>
+    <div class="event-desc">리워드 달성 후 CLICK 버튼을 클릭할 때 전송됩니다. 등록하지 않으면 웹 SDK가 <code>linkUrl</code>로 이동합니다. 자세한 구현은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-reward">리워드 연동 가이드</a>에 있습니다.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody><tr class="void-row"><td colspan="4">params 없음 (Void)</td></tr></tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        <tr><td>linkUrl</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>리워드 연결 URL</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexMoveCoupon -->
-  <div class="event-card" id="sauceflexMoveCoupon">
+  <div class="event-card" id="shareClick">
     <div class="event-card-header">
-      <span class="event-name action">sauceflexMoveCoupon</span>
-      <span class="event-trigger action">쿠폰 버튼 클릭</span>
+      <span class="event-name action">shareClick</span>
+      <span class="event-trigger action">공유 클릭</span>
     </div>
-    <div class="event-desc">쿠폰 버튼 클릭 시 전송됩니다. <code>couponType</code>으로 처리 방식을 구분합니다. 자세한 구현은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-coupon">쿠폰 연동 가이드</a>에 있습니다.</div>
+    <div class="event-desc">공유하기 버튼 클릭 시 전송됩니다. 공유 URL과 방송 정보로 자사몰의 공유 기능을 구성할 때 등록하세요. 등록하지 않으면 웹 SDK가 플레이어를 연 자사몰 페이지 주소를 복사하거나 기기 공유 창을 띄웁니다.</div>
     <div class="table-scroll">
-        <table class="payload-table" style="min-width:640px;">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>broadcastIdx</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>couponType</td><td>'link' | 'newWindow' | 'download' | 'custom' | 'apiDownload'</td><td><span class="priority-tag must">필수</span></td><td>어드민에서 설정한 쿠폰 클릭 이벤트 유형</td></tr>
-        <tr><td>couponCode</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>쿠폰 코드</td></tr>
-        <tr><td>couponId</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>등록된 쿠폰 ID</td></tr>
-        <tr><td>couponName</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>등록된 쿠폰명</td></tr>
-        <tr><td>linkUrl</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>링크 이동 URL</td></tr>
-        <tr><td>metaData</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>사용자 정의 데이터 (JSON 문자열)</td></tr>
-      </tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        <tr><td>broadcastName</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>방송 이름</td></tr>
+        <tr><td>broadcastThumbnailUrl</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>방송 썸네일 이미지 주소</td></tr>
+        <tr><td>linkUrl</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>방송 공유 주소</td></tr>
+        <tr><td>shortUrl</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>방송 단축 주소</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexMoveReward -->
-  <div class="event-card" id="sauceflexMoveReward">
+  <div class="event-card" id="loginClick">
     <div class="event-card-header">
-      <span class="event-name action">sauceflexMoveReward</span>
-      <span class="event-trigger action">리워드 CLICK 버튼 클릭</span>
+      <span class="event-name action">loginClick</span>
+      <span class="event-trigger action">로그인 버튼 클릭</span>
     </div>
-    <div class="event-desc">리워드 달성 후 CLICK 버튼을 클릭할 때 전송됩니다. 자세한 구현은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-reward">리워드 연동 가이드</a>에 있습니다.</div>
+    <div class="event-desc">게스트가 채팅·쿠폰 등 로그인이 필요한 기능에 접근할 때 로그인 버튼을 클릭하면 전송됩니다. 로그인이 요청된 라이브·상점 정보가 함께 전달됩니다. 등록하지 않으면 로그인 버튼을 눌러도 이동하지 않으므로, 자사몰은 반드시 등록하세요. 자세한 구현은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-login">로그인 연동 가이드</a>에 있습니다.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>broadcastIdx</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>linkUrl</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브콘솔에서 설정한 리워드 연결 URL</td></tr>
-      </tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        <tr><td>shopId</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>상점 ID</td></tr>
+        <tr><td>shopName</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>상점 이름</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="event-card" id="closeClick">
+    <div class="event-card-header">
+      <span class="event-name action">closeClick</span>
+      <span class="event-trigger action">닫기 클릭</span>
+    </div>
+    <div class="event-desc">플레이어의 닫기 버튼을 클릭할 때 전송됩니다. 등록하지 않으면 웹 SDK가 플레이어를 닫습니다. 이전 페이지로 이동하는 등 다른 처리가 필요할 때 등록하세요.</div>
+    <div class="table-scroll">
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="event-card" id="pipClick">
+    <div class="event-card-header">
+      <span class="event-name action">pipClick</span>
+      <span class="event-trigger action">PIP 버튼 (앱 웹뷰)</span>
+    </div>
+    <div class="event-desc">앱 웹뷰에서 PIP(Picture-in-Picture) 버튼 클릭 시 전송됩니다. 버튼은 어드민 PIP 설정을 켠 방송에서 보이고, 클릭 시 플레이어가 PIP 화면 배치로 바뀝니다. PIP 기능 자체는 앱에서 별도 개발이 필요합니다.</div>
+    <div class="table-scroll">
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="event-card" id="floatingClick">
+    <div class="event-card-header">
+      <span class="event-name action">floatingClick · floatingCloseClick · floatingFullscreenClick</span>
+      <span class="event-trigger action">플로팅 버튼</span>
+    </div>
+    <div class="event-desc">플로팅 플레이어의 버튼을 클릭할 때 전송됩니다. 등록하지 않았을 때의 동작은 <a class="sl-link" href="/docs/saucelive-player-web-library-floating-buttons">버튼 동작 · 이벤트 추적</a>에 있습니다.</div>
+    <div class="table-scroll">
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="event-card" id="notificationRequest">
+    <div class="event-card-header">
+      <span class="event-name action">notificationRequest</span>
+      <span class="event-trigger action">알림 신청 · 해제</span>
+    </div>
+    <div class="event-desc">라이브 예고 플레이어에서 사용자가 알림 신청·해제를 클릭할 때 전송됩니다. 자사몰은 처리 결과를 <code>respondToNotification</code> 명령으로 플레이어에 다시 전송합니다. 전체 흐름은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-notification">라이브 알림 버튼 연동 가이드</a>에 있습니다.</div>
+    <div class="table-scroll">
+      <table class="payload-table">
+        <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
+        <tr><td>requestId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td><code>respondToNotification</code>에 넘길 요청 ID</td></tr>
+        <tr><td>state</td><td>'on' | 'off'</td><td><span class="priority-tag must">필수</span></td><td>신청 · 해제</td></tr>
+        <tr><td>programmingStartDt</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>라이브 시작 예정 시간(UTC)</td></tr>
+        <tr><td>programmingEndDt</td><td>String | null</td><td><span class="priority-tag must">필수</span></td><td>라이브 종료 예정 시간(UTC)</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </div>
 
 <div class="divider"></div>
 
-<!-- ════════════════════════ 앱스킴 ════════════════════════ -->
+<!-- ════════════════════════ 명령 ════════════════════════ -->
 <div class="event-group">
-  <div class="event-group-title scheme">🟣 앱스킴 이벤트 — WebView 환경에서 앱 전용 링크(앱스킴) 사용 시</div>
+  <div class="event-group-title action">🟢 명령 — 자사몰이 플레이어로 전송하고 Promise를 돌려받음</div>
 
-  <div class="note-limit">
-    ❗ <span>앱스킴 이벤트는 <strong>네이티브 앱의 WebView 환경에서만</strong> 발생합니다. 어드민에서 해당 배너·상품·쿠폰에 앱스킴 URL이 설정된 경우에 전송되며, 앱 전용 링크 처리에 실패할 경우 <code>webUrl</code>로 폴백합니다.</span>
-  </div>
-
-  <!-- sauceflexBannerAndroidScheme -->
-  <div class="event-card" id="sauceflexBannerAndroidScheme">
+  <div class="event-card" id="respondToNotification">
     <div class="event-card-header">
-      <span class="event-name scheme">sauceflexBannerAndroidScheme</span>
-      <span class="event-trigger scheme">배너 클릭 · Android</span>
+      <span class="event-name action">respondToNotification</span>
+      <span class="event-trigger action">알림 결과 돌려주기</span>
     </div>
-    <div class="event-desc">배너 클릭 시 Android 앱 전용 링크(앱스킴)가 설정된 경우 전송됩니다.</div>
+    <div class="event-desc">자사몰의 알림 신청·해제 처리가 끝나면 결과와 함께 전송합니다. 실패·취소도 전송하세요. 플레이어는 결과를 받을 때까지 시간 제한 없이 알림 버튼을 잠급니다.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>url</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>Android 앱 전용 링크 (앱스킴 URL)</td></tr>
-        <tr><td>broadcastIdx</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>bannerId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>배너 ID</td></tr>
-        <tr><td>webUrl</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>앱스킴 실패 시 Fallback Web URL</td></tr>
-      </tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>인자</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>requestId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td><code>notificationRequest</code>로 받은 요청 ID</td></tr>
+        <tr><td>result</td><td>'success' | 'fail' | 'cancel'</td><td><span class="priority-tag must">필수</span></td><td>처리 결과. 그 밖의 값이면 <code>INVALID_OPTIONS</code>로 실패합니다</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexBannerIosScheme -->
-  <div class="event-card" id="sauceflexBannerIosScheme">
+  <div class="event-card" id="enterAsGuest">
     <div class="event-card-header">
-      <span class="event-name scheme">sauceflexBannerIosScheme</span>
-      <span class="event-trigger scheme">배너 클릭 · iOS</span>
+      <span class="event-name action">enterAsGuest</span>
+      <span class="event-trigger action">게스트로 들어가기</span>
     </div>
-    <div class="event-desc">배너 클릭 시 iOS 앱 전용 링크(앱스킴)가 설정된 경우 전송됩니다.</div>
+    <div class="event-desc">시청자를 게스트로 전환합니다. 자사몰 로그아웃을 플레이어에 반영할 때 사용합니다. <code>logOut</code>과 동작이 같습니다. <a class="sl-link" href="/docs/saucelive-player-web-library-authentication-logout">로그아웃 처리</a></div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>url</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>iOS 앱 전용 링크 (앱스킴 URL)</td></tr>
-        <tr><td>broadcastIdx</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>bannerId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>배너 ID</td></tr>
-        <tr><td>webUrl</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>앱스킴 실패 시 Fallback Web URL</td></tr>
-      </tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>인자</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr class="void-row"><td colspan="4">인자 없음</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexProductAndroidScheme -->
-  <div class="event-card" id="sauceflexProductAndroidScheme">
+  <div class="event-card" id="play">
     <div class="event-card-header">
-      <span class="event-name scheme">sauceflexProductAndroidScheme</span>
-      <span class="event-trigger scheme">상품 클릭 · Android</span>
+      <span class="event-name action">play · pause · playLive</span>
+      <span class="event-trigger action">재생 · 정지 · 라이브 지점</span>
     </div>
-    <div class="event-desc">상품 클릭 시 Android 앱 전용 링크(앱스킴)가 설정된 경우 전송됩니다.</div>
+    <div class="event-desc">재생 · 정지 · 라이브 지점으로 이동합니다. 플레이어가 닫힌 동안 호출하면 <code>NOT_OPEN</code>으로 실패합니다.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>url</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>Android 앱 전용 링크</td></tr>
-        <tr><td>broadcastIdx</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>price</td><td>String | Number</td><td><span class="priority-tag must">필수</span></td><td>상품 가격</td></tr>
-        <tr><td>externalProductId</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>상품 코드</td></tr>
-        <tr><td>isSoldout</td><td>Boolean</td><td><span class="priority-tag must">필수</span></td><td>품절 여부</td></tr>
-        <tr><td>webUrl</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>앱스킴 실패 시 Fallback Web URL</td></tr>
-      </tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>인자</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr class="void-row"><td colspan="4">인자 없음</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexProductIosScheme -->
-  <div class="event-card" id="sauceflexProductIosScheme">
+  <div class="event-card" id="mute">
     <div class="event-card-header">
-      <span class="event-name scheme">sauceflexProductIosScheme</span>
-      <span class="event-trigger scheme">상품 클릭 · iOS</span>
+      <span class="event-name action">mute · unmute</span>
+      <span class="event-trigger action">소리 끄기 · 켜기</span>
     </div>
-    <div class="event-desc">상품 클릭 시 iOS 앱 전용 링크(앱스킴)가 설정된 경우 전송됩니다.</div>
+    <div class="event-desc">플레이어 소리를 끄거나 켭니다.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>url</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>iOS 앱 전용 링크</td></tr>
-        <tr><td>broadcastIdx</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>price</td><td>String | Number</td><td><span class="priority-tag must">필수</span></td><td>상품 가격</td></tr>
-        <tr><td>externalProductId</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>상품 코드</td></tr>
-        <tr><td>isSoldout</td><td>Boolean</td><td><span class="priority-tag must">필수</span></td><td>품절 여부</td></tr>
-        <tr><td>webUrl</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>앱스킴 실패 시 Fallback Web URL</td></tr>
-      </tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>인자</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr class="void-row"><td colspan="4">인자 없음</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexSlotBannerAndroidScheme -->
-  <div class="event-card" id="sauceflexSlotBannerAndroidScheme">
+  <div class="event-card" id="restoreFocus">
     <div class="event-card-header">
-      <span class="event-name scheme">sauceflexSlotBannerAndroidScheme</span>
-      <span class="event-trigger scheme">슬롯 배너 클릭 · Android</span>
+      <span class="event-name action">restoreFocus</span>
+      <span class="event-trigger action">포커스 돌려놓기</span>
     </div>
-    <div class="event-desc">슬롯 배너 클릭 시 Android 앱 전용 링크(앱스킴)가 설정된 경우 전송됩니다.</div>
+    <div class="event-desc">플레이어 안 요소로 포커스를 돌려놓습니다.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>slotBannerId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>슬롯 배너 ID</td></tr>
-        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>url</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>앱스킴 URL</td></tr>
-        <tr><td>webUrlTargetTypeCode</td><td>"BLANK" | "SELF"</td><td><span class="priority-tag must">필수</span></td><td>새 창 / 현재 창</td></tr>
-        <tr><td>webUrl</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>Fallback Web URL</td></tr>
-      </tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>인자</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>elementId</td><td>String</td><td><span class="priority-tag optional">선택</span></td><td>닫힌 플레이어 창 이름. 그 창을 연 버튼으로 포커스가 돌아갑니다. 생략하면 포커스를 이동하지 않습니다.<br>예: <code>'share-bottom-sheet'</code>(공유 버튼)</td></tr>
+        <tr><td>delayMs</td><td>Number</td><td><span class="priority-tag optional">선택</span></td><td>돌려놓기까지 기다릴 시간(ms)</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-
-  <!-- sauceflexSlotBannerIosScheme -->
-  <div class="event-card" id="sauceflexSlotBannerIosScheme">
+  <div class="event-card" id="showToast">
     <div class="event-card-header">
-      <span class="event-name scheme">sauceflexSlotBannerIosScheme</span>
-      <span class="event-trigger scheme">슬롯 배너 클릭 · iOS</span>
+      <span class="event-name action">showToast</span>
+      <span class="event-trigger action">알림 문구 띄우기</span>
     </div>
-    <div class="event-desc">슬롯 배너 클릭 시 iOS 앱 전용 링크(앱스킴)가 설정된 경우 전송됩니다.</div>
+    <div class="event-desc">플레이어 안에 알림 문구를 띄웁니다.</div>
     <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>slotBannerId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>슬롯 배너 ID</td></tr>
-        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>url</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>앱스킴 URL</td></tr>
-        <tr><td>webUrlTargetTypeCode</td><td>"BLANK" | "SELF"</td><td><span class="priority-tag must">필수</span></td><td>새 창 / 현재 창</td></tr>
-        <tr><td>webUrl</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>Fallback Web URL</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-
-  <!-- sauceflexCouponAndroidScheme -->
-  <div class="event-card" id="sauceflexCouponAndroidScheme">
-    <div class="event-card-header">
-      <span class="event-name scheme">sauceflexCouponAndroidScheme</span>
-      <span class="event-trigger scheme">쿠폰 버튼 클릭 · Android</span>
-    </div>
-    <div class="event-desc">쿠폰 버튼 클릭 시 Android 앱 전용 링크(앱스킴)가 설정된 경우 전송됩니다.</div>
-    <div class="table-scroll">
-        <table class="payload-table" style="min-width:640px;">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>broadcastIdx</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>couponType</td><td>'link' | 'newWindow' | 'download' | 'custom' | 'apiDownload'</td><td><span class="priority-tag must">필수</span></td><td>쿠폰 클릭 이벤트 유형</td></tr>
-        <tr><td>couponCode</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>쿠폰 코드</td></tr>
-        <tr><td>couponId</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>등록된 쿠폰 ID</td></tr>
-        <tr><td>couponName</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>등록된 쿠폰명</td></tr>
-        <tr><td>linkUrl</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>링크 이동 URL</td></tr>
-        <tr><td>metaData</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>사용자 정의 데이터 (JSON 문자열)</td></tr>
-        <tr><td>schemeUrl</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>앱스킴 URL</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-
-  <!-- sauceflexCouponIosScheme -->
-  <div class="event-card" id="sauceflexCouponIosScheme">
-    <div class="event-card-header">
-      <span class="event-name scheme">sauceflexCouponIosScheme</span>
-      <span class="event-trigger scheme">쿠폰 버튼 클릭 · iOS</span>
-    </div>
-    <div class="event-desc">쿠폰 버튼 클릭 시 iOS 앱 전용 링크(앱스킴)가 설정된 경우 전송됩니다.</div>
-    <div class="table-scroll">
-        <table class="payload-table" style="min-width:640px;">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>broadcastIdx</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>couponType</td><td>'link' | 'newWindow' | 'download' | 'custom' | 'apiDownload'</td><td><span class="priority-tag must">필수</span></td><td>쿠폰 클릭 이벤트 유형</td></tr>
-        <tr><td>couponCode</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>쿠폰 코드</td></tr>
-        <tr><td>couponId</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>등록된 쿠폰 ID</td></tr>
-        <tr><td>couponName</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>등록된 쿠폰명</td></tr>
-        <tr><td>linkUrl</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>링크 이동 URL</td></tr>
-        <tr><td>metaData</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>사용자 정의 데이터 (JSON 문자열)</td></tr>
-        <tr><td>schemeUrl</td><td>String | null</td><td><span class="priority-tag optional">선택</span></td><td>앱스킴 URL</td></tr>
-      </tbody>
-    </table>
-        </div>
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- ════════════════════════ 알림 · 포커스 제어 ════════════════════════ -->
-<div class="event-group">
-  <div class="event-group-title action">🟢 알림 · 포커스 제어 이벤트 — 라이브 알림 버튼과 포커스 복구</div>
-
-  <div class="note-info">
-    📘 <span><strong>알림 받기/해제</strong>(<code>sauceflexTurnOnNotification</code> · <code>sauceflexTurnOffNotification</code>)는 사용자가 라이브 예고 플레이어의 알림 버튼을 누를 때 플레이어가 전송합니다. 고객사는 처리 결과(<code>success</code>·<code>fail</code>·<code>cancel</code>)를 <strong>콜백</strong>(<code>...NotificationCallback</code>)으로 플레이어에 다시 전송합니다. 콜백이 오기 전까지 알림 버튼은 로딩 상태로 잠깁니다. 전체 흐름은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-notification">라이브 알림 버튼 연동 가이드</a>에 있습니다.</span>
-  </div>
-
-  <!-- sauceflexFocusBack -->
-  <div class="event-card" id="sauceflexFocusBack">
-    <div class="event-card-header">
-      <span class="event-name action">sauceflexFocusBack</span>
-      <span class="event-trigger action">포커스 복구 (고객사 → 플레이어)</span>
-    </div>
-    <div class="event-desc">고객사 페이지에서 특정 UI 동작(예: 공유하기 시트) 이후 라이브 플레이어 내부로 포커스를 복구할 때 <strong>고객사가 플레이어로 전송</strong>하는 이벤트입니다.</div>
-    <div class="table-scroll">
-        <table class="payload-table" style="min-width:640px;">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>elementId</td><td>'share-bottom-sheet'</td><td><span class="priority-tag must">필수</span></td><td>포커스를 복구할 대상의 매핑 ID. <code>'share-bottom-sheet'</code>: 공유하기 버튼으로 복구</td></tr>
-        <tr><td>delayMsec</td><td>Number | null</td><td><span class="priority-tag optional">선택</span></td><td>포커스 복구까지 지연 시간(ms). <code>null</code>이면 즉시 복구</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-
-  <!-- sauceflexTurnOnNotification -->
-  <div class="event-card" id="sauceflexTurnOnNotification">
-    <div class="event-card-header">
-      <span class="event-name action">sauceflexTurnOnNotification</span>
-      <span class="event-trigger action">알림 받기 클릭</span>
-    </div>
-    <div class="event-desc">라이브 예고 플레이어에서 사용자가 알림 받기를 클릭할 때 전송됩니다.</div>
-    <div class="table-scroll">
-        <table class="payload-table" style="min-width:640px;">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>accessToken</td><td>String</td><td><span class="priority-tag optional">선택</span></td><td>플레이어에 설정된 회원 토큰. 없으면 <code>null</code></td></tr>
-        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>broadcastUrl</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 플레이어 링크</td></tr>
-        <tr><td>memberId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>유저 식별 ID</td></tr>
-        <tr><td>partnerUniqueId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>파트너 ID</td></tr>
-        <tr><td>programmingStartDt</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 시작 예정 시간 (YYYY-MM-DDThh:mm:ss.sssZ · UTC)</td></tr>
-        <tr><td>programmingEndDt</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 종료 예정 시간 (YYYY-MM-DDThh:mm:ss.sssZ · UTC)</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-
-  <!-- sauceflexTurnOffNotification -->
-  <div class="event-card" id="sauceflexTurnOffNotification">
-    <div class="event-card-header">
-      <span class="event-name action">sauceflexTurnOffNotification</span>
-      <span class="event-trigger action">알림 해제 클릭</span>
-    </div>
-    <div class="event-desc">라이브 예고 플레이어에서 사용자가 알림 해제를 클릭할 때 전송됩니다.</div>
-    <div class="table-scroll">
-        <table class="payload-table" style="min-width:640px;">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>accessToken</td><td>String</td><td><span class="priority-tag optional">선택</span></td><td>플레이어에 설정된 회원 토큰. 없으면 <code>null</code></td></tr>
-        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 ID</td></tr>
-        <tr><td>broadcastUrl</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 플레이어 링크</td></tr>
-        <tr><td>memberId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>유저 식별 ID</td></tr>
-        <tr><td>partnerUniqueId</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>파트너 ID</td></tr>
-        <tr><td>programmingStartDt</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 시작 예정 시간 (YYYY-MM-DDThh:mm:ss.sssZ · UTC)</td></tr>
-        <tr><td>programmingEndDt</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>라이브 종료 예정 시간 (YYYY-MM-DDThh:mm:ss.sssZ · UTC)</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-
-  <!-- sauceflexTurnOnNotificationCallback -->
-  <div class="event-card" id="sauceflexTurnOnNotificationCallback">
-    <div class="event-card-header">
-      <span class="event-name action">sauceflexTurnOnNotificationCallback</span>
-      <span class="event-trigger action">알림 받기 결과 콜백 (고객사 → 플레이어)</span>
-    </div>
-    <div class="event-desc">고객사 측 알림 받기 처리가 끝나면 결과와 함께 <strong>고객사가 플레이어로 전송</strong>합니다. 실패·취소도 전송합니다.<br>플레이어는 이 콜백이 올 때까지 시간 제한 없이 알림 버튼을 로딩 상태로 잠급니다.</div>
-    <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag optional">선택</span></td><td>라이브 ID. 플레이어는 이 값을 판정에 쓰지 않습니다</td></tr>
-        <tr><td>result</td><td>String</td><td><span class="priority-tag optional">선택</span></td><td>처리 결과<br><code>'success'</code> — 버튼 상태 변경<br><code>'fail'</code> — 실패 토스트, 버튼 유지<br><code>'cancel'</code> — 토스트 없이 버튼 유지<br>생략하거나 그 밖의 값이면 <code>'success'</code> 로 처리합니다</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-
-  <!-- sauceflexTurnOffNotificationCallback -->
-  <div class="event-card" id="sauceflexTurnOffNotificationCallback">
-    <div class="event-card-header">
-      <span class="event-name action">sauceflexTurnOffNotificationCallback</span>
-      <span class="event-trigger action">알림 해제 결과 콜백 (고객사 → 플레이어)</span>
-    </div>
-    <div class="event-desc">고객사 측 알림 해제 처리가 끝나면 결과와 함께 <strong>고객사가 플레이어로 전송</strong>합니다. 실패·취소도 전송합니다.<br>플레이어는 이 콜백이 올 때까지 시간 제한 없이 알림 버튼을 로딩 상태로 잠급니다.</div>
-    <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody>
-        <tr><td>broadcastId</td><td>String</td><td><span class="priority-tag optional">선택</span></td><td>라이브 ID. 플레이어는 이 값을 판정에 쓰지 않습니다</td></tr>
-        <tr><td>result</td><td>String</td><td><span class="priority-tag optional">선택</span></td><td>처리 결과<br><code>'success'</code> — 버튼 상태 변경<br><code>'fail'</code> — 실패 토스트, 버튼 유지<br><code>'cancel'</code> — 토스트 없이 버튼 유지<br>생략하거나 그 밖의 값이면 <code>'success'</code> 로 처리합니다</td></tr>
-      </tbody>
-    </table>
+      <table class="payload-table">
+        <thead><tr><th>인자</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
+        <tbody>
+        <tr><td>문구</td><td>String</td><td><span class="priority-tag must">필수</span></td><td>띄울 문구</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </div>
 
-<div class="divider"></div>
-
-<!-- ════════════════════════ 세션 제어 ════════════════════════ -->
-<div class="event-group">
-  <div class="event-group-title action">🚪 세션 제어 이벤트 — 고객사가 플레이어로 전송</div>
-
-  <!-- sauceflexEnterAsGuest -->
-  <div class="event-card" id="sauceflexEnterAsGuest">
-    <div class="event-card-header">
-      <span class="event-name action">sauceflexEnterAsGuest</span>
-      <span class="event-trigger action">게스트 진입 요청 (고객사 → 플레이어)</span>
-    </div>
-    <div class="event-desc">플레이어에 저장된 회원 토큰을 폐기하고 게스트로 진입시킵니다. 자사몰 로그아웃을 플레이어에 반영할 때 <strong>고객사가 플레이어로 전송</strong>합니다.<br>
-    <code>sauceflexEnter</code> 수신 직후에 전송해야 하며, 세션 처리가 끝난 뒤 도착한 요청은 무시됩니다. 전송 코드는 <a class="sl-link" href="/docs/saucelive-player-web-library-authentication-logout">로그아웃 처리</a>에 있습니다.</div>
-    <div class="table-scroll">
-        <table class="payload-table">
-      <thead><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr></thead>
-      <tbody><tr class="void-row"><td colspan="4">params 없음 (Void)</td></tr></tbody>
-    </table>
-    </div>
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- 전체 리스너 예시 -->
+<!-- 상태 이벤트 로그 예시 -->
 <div style="margin-bottom:48px;">
   <div style="font-size:1.1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px;display:flex;align-items:center;gap:8px;">
     <span style="display:inline-block;width:3px;height:18px;background:var(--brand);border-radius:2px;flex-shrink:0;"></span>
     전체 이벤트 리스너 예시
   </div>
-  <p style="font-size:.92rem;color:var(--text-mid);margin-bottom:16px;line-height:1.7;padding-left:11px;">모든 이벤트를 <code>console.log</code>로 확인하는 디버깅용 전체 리스너입니다. 개발 초기 단계용입니다.</p>
+  <p style="font-size:.92rem;color:var(--text-mid);margin-bottom:16px;line-height:1.7;padding-left:11px;">라이프사이클 이벤트를 <code>console.log</code>로 확인하는 디버깅용 리스너입니다. 개발 초기 단계용입니다. 클릭 이벤트는 실제 처리 함수를 만든 뒤 하나씩 등록하세요.</p>
 
   <div class="code-block">
     <div class="code-header">
-      <span class="code-lang">JavaScript — 전체 이벤트 디버깅 리스너</span>
+      <span class="code-lang">JavaScript — 이벤트 디버깅 리스너</span>
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
-    <pre>window.<span class="fn">addEventListener</span>(<span class="s">'message'</span>, (e) => {
-  <span class="k">if</span> (<span class="k">typeof</span> e.data !== <span class="s">'string'</span>) <span class="k">return</span>
-  <span class="k">const</span> { key, params } = JSON.<span class="fn">parse</span>(e.data)
+    <pre><span class="c">// 라이프사이클 이벤트만 로그로 확인한다. 클릭 이벤트를 등록하면 그 클릭의 기본 동작이 실행되지 않는다</span>
+[<span class="s">'ready'</span>, <span class="s">'broadcastStatusChange'</span>, <span class="s">'firstPlay'</span>, <span class="s">'pvCountChange'</span>, <span class="s">'timeUpdate'</span>, <span class="s">'muteChange'</span>, <span class="s">'rewardCouponIssue'</span>]
+  .<span class="fn">forEach</span>((name) =&gt; {
+    SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, name, (e) =&gt; console.<span class="fn">log</span>(name, e))
+  })</pre>
+  </div>
+</div>
 
-  <span class="k">switch</span> (key) {
-    <span class="c">// ── 라이프사이클 ───────────────────</span>
-    <span class="k">case</span> <span class="s">'sauceflexEnter'</span>:
-      console.<span class="fn">log</span>(<span class="s">'방송 입장'</span>); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexBroadcastStatus'</span>:
-      console.<span class="fn">log</span>(<span class="s">'방송 상태'</span>, params.broadcastStateCode); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexSendPlayTime'</span>:
-      console.<span class="fn">log</span>(<span class="s">'재생 위치'</span>, params.position); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexFirstPlay'</span>:
-      console.<span class="fn">log</span>(<span class="s">'첫 재생'</span>); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexUpdatePvCount'</span>:
-      console.<span class="fn">log</span>(<span class="s">'PV 수'</span>, params.pvCount); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexPlayerMuteStatus'</span>:
-      console.<span class="fn">log</span>(<span class="s">'음소거'</span>, params.isMute); <span class="k">break</span>
+<div class="divider"></div>
 
-    <span class="c">// ── 사용자 액션 ────────────────────</span>
-    <span class="k">case</span> <span class="s">'sauceflexMoveExit'</span>:
-      console.<span class="fn">log</span>(<span class="s">'나가기'</span>); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexMoveLogin'</span>:
-      console.<span class="fn">log</span>(<span class="s">'로그인 클릭'</span>, params.broadcastId, params.shopId); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexMoveProduct'</span>:
-      console.<span class="fn">log</span>(<span class="s">'상품 클릭'</span>, params.linkUrl, params.externalProductId); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexMoveCart'</span>:
-      console.<span class="fn">log</span>(<span class="s">'장바구니 클릭'</span>, params.externalProductId); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexMoveBanner'</span>:
-      console.<span class="fn">log</span>(<span class="s">'배너 클릭'</span>, params.linkUrl, params.bannerId); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexMoveSlotBanner'</span>:
-      console.<span class="fn">log</span>(<span class="s">'슬롯 배너 클릭'</span>, params.url); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexOnShare'</span>:
-      console.<span class="fn">log</span>(<span class="s">'공유'</span>, params.linkUrl, params.shortUrl); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexPictureInPicture'</span>:
-      console.<span class="fn">log</span>(<span class="s">'PIP'</span>); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexMoveCoupon'</span>:
-      console.<span class="fn">log</span>(<span class="s">'쿠폰'</span>, params.couponType, params.couponCode); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexMoveReward'</span>:
-      console.<span class="fn">log</span>(<span class="s">'리워드'</span>, params.linkUrl); <span class="k">break</span>
+<!-- ════════════════════════ 앱 웹뷰 이름 ════════════════════════ -->
+<div id="sl-webview-names" style="scroll-margin-top:16px;">
+  <div style="font-size:1.1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px;display:flex;align-items:center;gap:8px;">
+    <span style="display:inline-block;width:3px;height:18px;background:var(--brand);border-radius:2px;flex-shrink:0;"></span>
+    앱 웹뷰 이름
+  </div>
+  <p style="font-size:.92rem;color:var(--text-mid);margin-bottom:16px;line-height:1.7;padding-left:11px;">앱이 플레이어 주소를 웹뷰로 바로 열 때 네이티브 브릿지로 주고받는 이름입니다. 위의 웹 SDK <code>on()</code> 이벤트·명령과는 다른 이름이고, 웹 SDK를 설치한 자사몰 페이지에서는 쓰지 않습니다. 웹 SDK 없이 플레이어를 iframe으로 넣은 페이지도 같은 이름을 씁니다. 앱이 그 이름을 등록하지 않았으면 부모 페이지가 <code>postMessage</code>로 받습니다(<a class="sl-link" href="/docs/saucelive-player-web-advanced-iframe">iframe 연동 가이드</a>).<br>
+  브릿지 등록과 보내는 방법은 <a class="sl-link" href="/docs/saucelive-player-web-bridge-webview">앱 웹뷰 브릿지</a>에 있습니다.</p>
 
-    <span class="c">// ── 앱스킴 (WebView 전용) ──────────</span>
-    <span class="k">case</span> <span class="s">'sauceflexBannerAndroidScheme'</span>:
-    <span class="k">case</span> <span class="s">'sauceflexBannerIosScheme'</span>:
-      console.<span class="fn">log</span>(<span class="s">'배너 앱스킴'</span>, params.url); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexProductAndroidScheme'</span>:
-    <span class="k">case</span> <span class="s">'sauceflexProductIosScheme'</span>:
-      console.<span class="fn">log</span>(<span class="s">'상품 앱스킴'</span>, params.url); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexSlotBannerAndroidScheme'</span>:
-    <span class="k">case</span> <span class="s">'sauceflexSlotBannerIosScheme'</span>:
-      console.<span class="fn">log</span>(<span class="s">'슬롯 배너 앱스킴'</span>, params.url); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexCouponAndroidScheme'</span>:
-    <span class="k">case</span> <span class="s">'sauceflexCouponIosScheme'</span>:
-      console.<span class="fn">log</span>(<span class="s">'쿠폰 앱스킴'</span>, params.schemeUrl); <span class="k">break</span>
+  <div class="event-group" style="margin-bottom:32px;">
+    <div class="event-group-title scheme">🟣 플레이어 → 앱: 플레이어가 호출하는 이름</div>
+    <p style="font-size:.92rem;color:var(--text-mid);margin-bottom:16px;line-height:1.7;padding-left:11px;">플레이어가 앱 브릿지로 보내는 이름과 값입니다. 앱은 받을 이름만 등록하세요. 오른쪽 열은 웹 SDK를 설치한 자사몰 페이지에서 같은 일을 받는 이벤트입니다.<br>
+    <code>…Scheme</code> 이름은 어드민에 앱스킴을 넣은 항목을 클릭할 때 호출됩니다. 앱은 <code>url</code>(쿠폰은 <code>schemeUrl</code>)의 앱스킴을 열고, 열지 못하면 <code>webUrl</code>로 이동하세요.</p>
+    <div class="diag-scroll">
+      <table class="diag-table">
+        <thead><tr><th>이름</th><th style="min-width:200px;">값</th><th style="min-width:180px;">자사몰 페이지에서는</th></tr></thead>
+        <tbody>
+          <tr><td><code>sauceflexEnter</code></td><td>없음</td><td><code>ready</code></td></tr>
+          <tr><td><code>sauceflexBroadcastStatus</code></td><td><code>broadcastStateCode</code></td><td><code>broadcastStatusChange</code></td></tr>
+          <tr><td><code>sauceflexFirstPlay</code></td><td>없음</td><td><code>firstPlay</code></td></tr>
+          <tr><td><code>sauceflexUpdatePvCount</code></td><td><code>pvCount</code></td><td><code>pvCountChange</code></td></tr>
+          <tr><td><code>sauceflexSendPlayTime</code></td><td><code>position</code>(초)</td><td><code>timeUpdate</code></td></tr>
+          <tr><td><code>sauceflexPlayerMuteStatus</code></td><td><code>isMute</code></td><td><code>muteChange</code></td></tr>
+          <tr><td><code>sauceflexIssueCoupon</code></td><td>쿠폰 목록(배열)</td><td><code>rewardCouponIssue</code></td></tr>
+          <tr><td><code>sauceflexMoveLogin</code></td><td>Android 없음(설정에 따라 일부 파트너는 JSON 문자열) · iOS <code>broadcastId</code> · <code>shopId</code> · <code>shopName</code>. 앱은 로그인 뒤 <code>accessToken</code> 쿼리를 붙인 플레이어 주소를 다시 불러옴</td><td><code>loginClick</code></td></tr>
+          <tr><td><code>sauceflexMoveProduct</code></td><td><code>linkUrl</code> · <code>broadcastIdx</code> · <code>price</code> · <code>externalProductId</code> · <code>isSoldout</code></td><td><code>productClick</code></td></tr>
+          <tr><td><code>sauceflexProductAndroidScheme</code><br><code>sauceflexProductIosScheme</code></td><td><code>sauceflexMoveProduct</code>의 <code>linkUrl</code> 대신 <code>url</code>(앱스킴) · <code>webUrl</code></td><td><code>productClick</code></td></tr>
+          <tr><td><code>sauceflexMoveProductLayer</code></td><td><code>externalProductId</code></td><td><code>productLayerClick</code></td></tr>
+          <tr><td><code>sauceflexMoveCart</code></td><td><code>externalProductId</code></td><td><code>cartClick</code></td></tr>
+          <tr><td><code>sauceflexMoveBanner</code></td><td><code>linkUrl</code> · <code>broadcastIdx</code> · <code>bannerId</code></td><td><code>bannerClick</code></td></tr>
+          <tr><td><code>sauceflexBannerAndroidScheme</code><br><code>sauceflexBannerIosScheme</code></td><td><code>url</code> · <code>broadcastIdx</code> · <code>bannerId</code> · <code>webUrl</code></td><td><code>bannerClick</code></td></tr>
+          <tr><td><code>sauceflexMoveSlotBanner</code></td><td><code>slotBannerId</code> · <code>broadcastId</code> · <code>url</code> · <code>webUrlTargetTypeCode</code>(<code>'BLANK'</code> · <code>'SELF'</code>)</td><td><code>slotBannerClick</code></td></tr>
+          <tr><td><code>sauceflexSlotBannerAndroidScheme</code><br><code>sauceflexSlotBannerIosScheme</code></td><td><code>sauceflexMoveSlotBanner</code> 값 · <code>webUrl</code>. <code>url</code>은 앱스킴</td><td><code>slotBannerClick</code></td></tr>
+          <tr><td><code>sauceflexMoveCoupon</code></td><td><code>broadcastIdx</code> · <code>couponType</code> · <code>couponCode</code> · <code>couponId</code> · <code>couponName</code> · <code>linkUrl</code> · <code>metaData</code>. <code>apiDownload</code> 쿠폰은 플레이어가 API를 직접 호출하므로 호출하지 않음</td><td><code>couponClick</code></td></tr>
+          <tr><td><code>sauceflexCouponAndroidScheme</code><br><code>sauceflexCouponIosScheme</code></td><td><code>sauceflexMoveCoupon</code> 값 · <code>schemeUrl</code></td><td><code>couponClick</code></td></tr>
+          <tr><td><code>sauceflexMoveReward</code></td><td><code>broadcastIdx</code> · <code>linkUrl</code></td><td><code>rewardClick</code></td></tr>
+          <tr><td><code>sauceflexOnShare</code></td><td><code>linkUrl</code> · <code>shortUrl</code> · <code>broadcastIdx</code> · <code>broadcastThumbnailUrl</code> · <code>broadcastName</code></td><td><code>shareClick</code></td></tr>
+          <tr><td><code>sauceflexMoveExit</code></td><td>없음</td><td><code>closeClick</code></td></tr>
+          <tr><td><code>sauceflexPictureInPicture</code></td><td>없음. PIP 창은 앱이 구현</td><td><code>pipClick</code></td></tr>
+          <tr><td><code>sauceflexTurnOnNotification</code><br><code>sauceflexTurnOffNotification</code></td><td><code>accessToken</code> · <code>broadcastId</code> · <code>broadcastUrl</code> · <code>memberId</code> · <code>partnerUniqueId</code> · <code>programmingStartDt</code> · <code>programmingEndDt</code></td><td><code>notificationRequest</code></td></tr>
+          <tr><td><code>sauceflexSendAppsFlyerEvent</code></td><td><code>event</code> · <code>params</code></td><td>없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-    <span class="c">// ── 라이브 알림 (예고 플레이어) ─────</span>
-    <span class="k">case</span> <span class="s">'sauceflexTurnOnNotification'</span>:
-      console.<span class="fn">log</span>(<span class="s">'알림 받기'</span>, params.broadcastId); <span class="k">break</span>
-    <span class="k">case</span> <span class="s">'sauceflexTurnOffNotification'</span>:
-      console.<span class="fn">log</span>(<span class="s">'알림 해제'</span>, params.broadcastId); <span class="k">break</span>
-  }
-})</pre>
+  <div class="event-group" style="margin-bottom:48px;">
+    <div class="event-group-title scheme">🟣 앱 → 플레이어: 앱이 플레이어로 보내는 이름</div>
+    <p style="font-size:.92rem;color:var(--text-mid);margin-bottom:16px;line-height:1.7;padding-left:11px;">앱이 웹뷰에서 <code>window.postMessage(JSON.stringify({ key, params }), '*')</code>로 보내는 <code>key</code>와 <code>params</code>입니다.</p>
+    <div class="diag-scroll">
+      <table class="diag-table">
+        <thead><tr><th>이름</th><th style="min-width:200px;">값</th><th style="min-width:180px;">자사몰 페이지에서는</th></tr></thead>
+        <tbody>
+          <tr><td><code>sauceflexEnterAsGuest</code></td><td>없음</td><td><code>enterAsGuest</code>. <code>sauceflexEnter</code>를 받은 직후에만 반영</td></tr>
+          <tr><td><code>sauceflexTurnOnNotificationCallback</code><br><code>sauceflexTurnOffNotificationCallback</code></td><td><code>broadcastId</code> · <code>result</code>(<code>'success'</code> · <code>'fail'</code> · <code>'cancel'</code>). 보내지 않으면 알림 버튼이 잠긴 채 남음</td><td><code>respondToNotification</code></td></tr>
+          <tr><td><code>sauceflexPlay</code><br><code>sauceflexPause</code><br><code>sauceflexPlayLive</code></td><td>없음</td><td><code>play</code> · <code>pause</code> · <code>playLive</code></td></tr>
+          <tr><td><code>sauceflexFloatingModeMuteOn</code><br><code>sauceflexFloatingModeMuteOff</code></td><td>없음</td><td><code>mute</code> · <code>unmute</code></td></tr>
+          <tr><td><code>sauceflexFocusBack</code></td><td><code>elementId</code> · <code>delayMsec</code></td><td><code>restoreFocus</code></td></tr>
+          <tr><td><code>sauceflexOpenCustomToast</code></td><td>문구(문자열)</td><td><code>showToast</code></td></tr>
+          <tr><td><code>sauceFlexPIP</code></td><td><code>true</code> PIP 시작 · <code>false</code> PIP 해제</td><td>없음</td></tr>
+          <tr><td><code>sauceflexWebviewReloading</code></td><td>없음</td><td>없음. Android에서 재생을 다시 시작</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
 
 <!-- 다음 단계 -->
-<a href="/docs/saucelive-player-web-advanced-iframe" class="nav-next">
+<a href="/docs/saucelive-player-web-bridge-webview" class="nav-next">
   <div>
     <div class="nav-next-label">다음 단계</div>
-    <div class="nav-next-title">🖼️ iframe 연동 가이드 — 직접 삽입 시 주의사항</div>
+    <div class="nav-next-title">📱 앱 웹뷰 브릿지 — 앱이 웹뷰로 플레이어를 열 때 앱이 할 일</div>
   </div>
   <div class="nav-next-arrow">→</div>
 </a>

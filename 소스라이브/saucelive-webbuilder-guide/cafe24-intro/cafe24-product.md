@@ -194,12 +194,10 @@ next:
 <Callout icon="➕" theme="default">
   ### 아래 타이틀을 클릭하고 더 많은 🔗연동 정보🔗를 확인해보세요.
 
-  - [플레이어와 회원 연동](https://docs.sauce.im/docs/cafe24-saucelive)
-  - [플레이어 플로팅 구현](https://docs.sauce.im/docs/cafe24-saucelive-custom-floating)
+  - [플레이어와 쇼룸 설치](https://docs.sauce.im/docs/cafe24-saucelive-web-sdk)
   - [앱 설치와 상품 연동](https://docs.sauce.im/docs/cafe24-product)
   - [주문 연동](https://docs.sauce.im/docs/cafe24-order)
   - [쿠폰 설정](https://docs.sauce.im/docs/cafe24-coupon)
-  - [연동 시 상세 기능](https://docs.sauce.im/docs/cafe24-easy-integration-guide)
   - [모아보기 연동](https://docs.sauce.im/docs/cafe24-collection)
   - [쇼룸 연동](https://docs.sauce.im/docs/cafe24-showroom)
 </Callout>

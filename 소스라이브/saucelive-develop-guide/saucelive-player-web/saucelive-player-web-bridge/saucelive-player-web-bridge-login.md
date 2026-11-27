@@ -1,6 +1,6 @@
 ---
 title: 로그인 연동
-excerpt: '게스트가 채팅·쿠폰 등 로그인이 필요한 기능에 접근할 때, 플레이어가 전송하는 `sauceflexMoveLogin` 이벤트를 수신하여 자사몰의 로그인 흐름으로 연결합니다.'
+excerpt: '게스트가 채팅·쿠폰 등 로그인이 필요한 기능에 접근할 때, 소스라이브 플레이어 웹 SDK가 전송하는 `loginClick` 이벤트를 수신하여 자사몰의 로그인 흐름으로 연결합니다.'
 icon: 👤
 deprecated: false
 hidden: false
@@ -474,7 +474,8 @@ body {
 <!-- 언제 발생하는가 -->
 <div class="section">
   <div class="section-title">이벤트 발생 시점</div>
-  <p class="section-sub">소스라이브 플레이어에서 아래 기능은 로그인한 회원만 사용할 수 있습니다. 게스트가 접근 시 로그인 유도 UI가 표시되고, <code>sauceflexMoveLogin</code> 이벤트가 자사몰로 전송됩니다.</p>
+  <p class="section-sub">소스라이브 플레이어에서 아래 기능은 로그인한 회원만 사용할 수 있습니다. 게스트가 접근 시 로그인 유도 UI가 표시되고, 「로그인」을 누르면 소스라이브 플레이어 웹 SDK가 <code>loginClick</code> 이벤트를 자사몰로 전송합니다.<br>
+  <a class="sl-link" href="/docs/saucelive-player-web-library-authentication-inplayer">플레이어 내 로그인</a>을 사용하는 자사몰은 플레이어 안의 로그인 창이 열리고 <code>loginClick</code>은 전송되지 않습니다.</p>
 
   <!-- 플레이어 모달 재현 -->
   <div class="player-modal-wrap">
@@ -489,18 +490,18 @@ body {
   </div>
   <p style="font-size:.8rem;color:var(--text-light);text-align:center;margin-top:-8px;margin-bottom:8px;">▲ 게스트가 로그인이 필요한 기능을 누르면 표시되는 플레이어 화면</p>
 
-  <p style="font-size:.88rem;color:var(--text-mid);line-height:1.7;padding-left:11px;margin-top:4px;">로그인이 필요한 기능: <strong style="color:var(--text-dark);">채팅 참여</strong>, <strong style="color:var(--text-dark);">쿠폰 다운로드</strong>, <strong style="color:var(--text-dark);">리워드 신청</strong> 등</p>
+  <p style="font-size:.88rem;color:var(--text-mid);line-height:1.7;padding-left:11px;margin-top:4px;">로그인이 필요한 기능: <strong style="color:var(--text-dark);">채팅 참여</strong>, <strong style="color:var(--text-dark);">리워드 참가</strong>, <strong style="color:var(--text-dark);">이벤트(퀴즈·투표 등) 참여</strong>, <strong style="color:var(--text-dark);">상품 찜</strong>, <strong style="color:var(--text-dark);">라이브 알림 신청</strong>, 로그인이 필요하다고 설정한 <strong style="color:var(--text-dark);">쿠폰</strong></p>
 </div>
 
 <!-- 동작 흐름 -->
 <div class="section">
   <div class="section-title">동작 흐름</div>
-  <p class="section-sub">이벤트 수신 후 자사몰의 로그인 페이지로 이동시키고, 로그인 완료 후 <code>returnUrl</code>을 통해 플레이어로 다시 돌아오게 합니다.</p>
+  <p class="section-sub">이벤트 수신 후 자사몰의 로그인 페이지로 이동시키고, 로그인 완료 후 <code>returnUrl</code>을 통해 플레이어가 있는 페이지로 다시 돌아오게 합니다.</p>
 
   <div class="flow-visual">
     <div class="fv-step trigger"><span>🔐</span> 로그인 버튼 클릭</div>
     <div class="fv-arrow">→</div>
-    <div class="fv-step"><span>📨</span> sauceflexMoveLogin 수신</div>
+    <div class="fv-step"><span>📨</span> loginClick 수신</div>
     <div class="fv-arrow">→</div>
     <div class="fv-step dev"><span>🔀</span> 로그인 페이지 이동</div>
     <div class="fv-arrow">→</div>
@@ -513,121 +514,36 @@ body {
 <!-- 구현 방법 -->
 <div class="section">
   <div class="section-title">구현 방법</div>
-  <p class="section-sub">실행 환경에 맞는 탭을 선택하세요. <code>sauceflexMoveLogin</code>은 라이브 ID·상점 정보를 <code>params</code>로 함께 전달합니다. 로그인 페이지로 이동만 시킬 경우 <code>params</code>를 사용하지 않아도 되지만, 여러 상점을 운영하거나 복귀 URL을 직접 조립할 때 사용합니다.</p>
+  <p class="section-sub">로그인 페이지로 이동만 시킬 때는 이벤트 값이 필요하지 않습니다. 여러 상점을 운영하거나 복귀 URL을 직접 조립할 때 사용합니다.<br>
+  <code>/signin</code>과 <code>returnUrl</code>은 예시입니다. 자사몰의 로그인 주소와 쿼리 이름으로 바꾸세요.</p>
 
-  <input type="radio" name="login-env" id="lenv-web" checked hidden>
-  <input type="radio" name="login-env" id="lenv-aos" hidden>
-  <input type="radio" name="login-env" id="lenv-ios" hidden>
-  <div class="env-tab-nav">
-    <label for="lenv-web" class="env-tab-label is-active" onclick="(function(b){var n=b.parentElement,ls=n.querySelectorAll('.env-tab-label'),idx=Array.prototype.indexOf.call(ls,b);ls.forEach(function(l,i){l.classList.toggle('is-active',i===idx)});var ps=n.parentElement.querySelectorAll('.env-panel');ps.forEach(function(p,i){p.style.display=i===idx?'block':'none'})})(this)">웹 (JavaScript)</label>
-    <label for="lenv-aos" class="env-tab-label" onclick="(function(b){var n=b.parentElement,ls=n.querySelectorAll('.env-tab-label'),idx=Array.prototype.indexOf.call(ls,b);ls.forEach(function(l,i){l.classList.toggle('is-active',i===idx)});var ps=n.parentElement.querySelectorAll('.env-panel');ps.forEach(function(p,i){p.style.display=i===idx?'block':'none'})})(this)">Android (Kotlin)</label>
-    <label for="lenv-ios" class="env-tab-label" onclick="(function(b){var n=b.parentElement,ls=n.querySelectorAll('.env-tab-label'),idx=Array.prototype.indexOf.call(ls,b);ls.forEach(function(l,i){l.classList.toggle('is-active',i===idx)});var ps=n.parentElement.querySelectorAll('.env-panel');ps.forEach(function(p,i){p.style.display=i===idx?'block':'none'})})(this)">iOS (Swift)</label>
-  </div>
-
-  <div class="env-panel" id="lpanel-web" style="display:block;">
-    <div class="code-block">
+  <div class="code-block">
       <div class="code-header">
         <span class="code-lang">JavaScript — 리다이렉트 방식</span>
         <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
       </div>
-      <pre>window.<span class="fn">addEventListener</span>(<span class="s">'message'</span>, (e) => {
-  <span class="k">if</span> (<span class="k">typeof</span> e.data !== <span class="s">'string'</span>) <span class="k">return</span>
-  <span class="k">const</span> { key, params } = JSON.<span class="fn">parse</span>(e.data)
-
-  <span class="k">switch</span> (key) {
-    <span class="k">case</span> <span class="s">'sauceflexMoveLogin'</span>: {
-      <span class="c">// params: { broadcastId, shopId, shopName } — 로그인 요청 출처</span>
-      <span class="k">const</span> { shopId } = params ?? {}
-
-      <span class="c">// 현재 플레이어 URL을 returnUrl로 저장 후 로그인 페이지로 이동</span>
-      <span class="k">const</span> returnUrl = window.location.href
-      window.location.href = <span class="s">\`/signin?returnUrl=<span class="v">${<span class="fn">encodeURIComponent</span>(returnUrl)}</span>&shopId=<span class="v">${shopId ?? <span class="s">''</span>}</span>\`</span>
-      <span class="k">break</span>
-    }
-  }
+      <pre>SauceLive.<span class="fn">Player</span>(<span class="s">'on'</span>, <span class="s">'loginClick'</span>, (e) => {
+  <span class="c">// e: { broadcastId, shopId, shopName } — 로그인 요청 출처</span>
+  <span class="c">// 현재 페이지 URL을 returnUrl로 저장 후 로그인 페이지로 이동</span>
+  <span class="k">const</span> returnUrl = location.href
+  location.href = <span class="s">\`/signin?returnUrl=${<span class="fn">encodeURIComponent</span>(returnUrl)}&amp;shopId=${e.shopId ?? ''}\`</span>
 })</pre>
     </div>
-    <div class="note-info">
-      📘 <span><strong>returnUrl 활용:</strong> 로그인 완료 후 <code>returnUrl</code>에 담긴 플레이어 페이지로 리다이렉트하면 사용자가 라이브를 끊김 없이 이어서 시청할 수 있습니다. <code>params.broadcastId</code>로 복귀 URL을 직접 조립할 수도 있습니다.</span>
-    </div>
+  <div class="note-info">
+    📘 <span><strong>returnUrl 활용:</strong> 로그인 완료 후 <code>returnUrl</code>에 담긴 페이지로 리다이렉트하면 사용자가 라이브를 보던 페이지로 돌아옵니다. <code>e.broadcastId</code>로 복귀 URL을 직접 조립할 수도 있습니다.</span>
   </div>
-
-  <div class="env-panel" id="lpanel-aos">
-    <div class="code-block">
-      <div class="code-header">
-        <span class="code-lang">Kotlin — @JavascriptInterface</span>
-        <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
-      </div>
-      <pre><span class="c">// params가 JSON 문자열로 전달됨 — payload 인자를 반드시 선언</span>
-@JavascriptInterface
-<span class="k">fun</span> <span class="fn">sauceflexMoveLogin</span>(payload: String?) {
-    <span class="k">val</span> params      = <span class="fn">JSONObject</span>(payload ?: <span class="s">"{}"</span>)
-    <span class="k">val</span> broadcastId = params.<span class="fn">optString</span>(<span class="s">"broadcastId"</span>, <span class="s">""</span>)
-    <span class="k">val</span> shopId      = params.<span class="fn">optString</span>(<span class="s">"shopId"</span>, <span class="s">""</span>)
-
-    <span class="k">val</span> returnUrl = webView.url ?: <span class="s">""</span>
-    activity?.<span class="fn">runOnUiThread</span> {
-        <span class="c">// 로그인 액티비티로 이동, returnUrl 전달</span>
-        <span class="k">val</span> intent = <span class="fn">Intent</span>(context, LoginActivity::<span class="k">class</span>.java)
-        intent.<span class="fn">putExtra</span>(<span class="s">"returnUrl"</span>, returnUrl)
-        intent.<span class="fn">putExtra</span>(<span class="s">"broadcastId"</span>, broadcastId)
-        intent.<span class="fn">putExtra</span>(<span class="s">"shopId"</span>, shopId)
-        context.<span class="fn">startActivity</span>(intent)
-    }
-}</pre>
-    </div>
-    <div class="note-warn">
-      ⚠️ <span><strong><code>payload</code> 인자 선언 필수:</strong> 이 이벤트는 JSON 문자열 인자와 함께 호출됩니다. <code>fun sauceflexMoveLogin()</code>처럼 <strong>인자 없이 정의하면 시그니처가 맞지 않아 호출되지 않습니다.</strong> WebView의 현재 URL(<code>webView.url</code>)은 <code>returnUrl</code>로 그대로 활용할 수 있습니다.</span>
-    </div>
+  <div class="note-warn">
+    ⚠️ <span><strong>자사몰은 <code>loginClick</code>을 반드시 등록하세요.</strong> 웹 SDK는 자사몰의 로그인 주소를 모르기 때문에, 등록하지 않으면 로그인 버튼을 눌러도 로그인 페이지로 이동하지 않습니다.</span>
   </div>
-
-  <div class="env-panel" id="lpanel-ios">
-    <div class="code-block">
-      <div class="code-header">
-        <span class="code-lang">Swift — WKScriptMessageHandler</span>
-        <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
-      </div>
-      <pre><span class="c">// 1. handler 등록 (WKWebView 설정 시)</span>
-contentController.<span class="fn">add</span>(self, name: <span class="s">"sauceflexMoveLogin"</span>)
-
-<span class="c">// 2. 이벤트 수신 — message.body에 params JSON 문자열이 담김</span>
-<span class="k">func</span> <span class="fn">userContentController</span>(
-    _ userContentController: WKUserContentController,
-    didReceive message: WKScriptMessage
-) {
-    <span class="k">switch</span> message.name {
-    <span class="k">case</span> <span class="s">"sauceflexMoveLogin"</span>:
-        <span class="k">var</span> broadcastId = <span class="s">""</span>, shopId = <span class="s">""</span>
-        <span class="k">if let</span> body = message.body <span class="k">as</span>? String,
-           <span class="k">let</span> data = body.<span class="fn">data</span>(using: .utf8),
-           <span class="k">let</span> params = <span class="k">try</span>? JSONSerialization.<span class="fn">jsonObject</span>(with: data) <span class="k">as</span>? [String: Any] {
-            broadcastId = params[<span class="s">"broadcastId"</span>] <span class="k">as</span>? String ?? <span class="s">""</span>
-            shopId      = params[<span class="s">"shopId"</span>]      <span class="k">as</span>? String ?? <span class="s">""</span>
-        }
-
-        <span class="k">let</span> returnUrl = webView.url?.absoluteString ?? <span class="s">""</span>
-        DispatchQueue.main.<span class="fn">async</span> {
-            <span class="c">// 로그인 화면으로 이동, returnUrl 전달</span>
-            <span class="k">let</span> loginVC = <span class="fn">LoginViewController</span>()
-            loginVC.returnUrl = returnUrl
-            loginVC.broadcastId = broadcastId
-            loginVC.shopId = shopId
-            self.navigationController?.<span class="fn">pushViewController</span>(loginVC, animated: <span class="k">true</span>)
-        }
-    <span class="k">default</span>: <span class="k">break</span>
-    }
-}</pre>
-    </div>
-    <div class="note-warn">
-      ⚠️ <span><strong><code>message.body</code>는 <code>null</code>이 아닙니다:</strong> params JSON 문자열이 담기므로, <strong><code>body</code>가 <code>null</code>인지로 이벤트를 분기하면 이 이벤트를 놓칩니다.</strong> 위 예시처럼 <code>message.name</code>으로 분기하고 <code>body</code>는 있을 때만 파싱하세요. <code>webView.url</code>은 <code>returnUrl</code>로 그대로 활용할 수 있습니다.</span>
-    </div>
+  <div class="note-info">
+    📘 <span>앱 웹뷰에서 플레이어를 열 때는 <a class="sl-link" href="/docs/saucelive-player-web-bridge-webview">앱 웹뷰 브릿지</a>를 확인하세요.</span>
   </div>
 </div>
 
 <!-- 이벤트 데이터 -->
 <div class="section">
   <div class="section-title">이벤트 데이터</div>
-  <p class="section-sub"><code>sauceflexMoveLogin</code>는 로그인 요청이 발생한 <strong>라이브와 상점 정보</strong>를 <code>params</code>로 전달합니다.</p>
+  <p class="section-sub"><code>loginClick</code>은 <strong>라이브와 상점 정보</strong>를 이벤트 값으로 전달합니다.</p>
 
   <div class="code-block">
     <div class="code-header">
@@ -635,12 +551,9 @@ contentController.<span class="fn">add</span>(self, name: <span class="s">"sauce
       <button class="copy-btn" onclick="(function(b){var p=b.closest('.code-block').querySelector('pre');if(!p)return;var t=p.innerText;var f=function(m,c){b.textContent=m;if(c)b.classList.add(c);setTimeout(function(){b.textContent='복사';b.classList.remove(c)},2000)};navigator.clipboard.writeText(t).then(function(){f('복사됨 ✓','copied')},function(){f('복사 실패','error')})})(this)">복사</button>
     </div>
     <pre>{
-  <span class="k">"key"</span>: <span class="s">"sauceflexMoveLogin"</span>,
-  <span class="k">"params"</span>: {
-    <span class="k">"broadcastId"</span>: <span class="s">"lkSHOP-12d3892e16c94c1282a7821d17de6c77"</span>,
-    <span class="k">"shopId"</span>: <span class="s">"SHOP001"</span>,
-    <span class="k">"shopName"</span>: <span class="s">"소스라이브 스토어"</span>
-  }
+  <span class="s">"broadcastId"</span>: <span class="s">"lkSHOP-12d3892e16c94c1282a7821d17de6c77"</span>,
+  <span class="s">"shopId"</span>: <span class="s">"SHOP001"</span>,
+  <span class="s">"shopName"</span>: <span class="s">"소스라이브 스토어"</span>
 }</pre>
   </div>
 
@@ -655,23 +568,18 @@ contentController.<span class="fn">add</span>(self, name: <span class="s">"sauce
     </thead>
     <tbody>
       <tr>
-        <td>key</td>
+        <td>broadcastId</td>
         <td>String</td>
-        <td><code>"sauceflexMoveLogin"</code> 고정값</td>
+        <td>로그인이 요청된 라이브 ID. 복귀 URL 조립에 활용합니다.</td>
       </tr>
       <tr>
-        <td>params.broadcastId</td>
-        <td>String</td>
-        <td>로그인이 요청된 라이브 ID. 복귀 URL을 직접 조립할 때 활용합니다.</td>
-      </tr>
-      <tr>
-        <td>params.shopId</td>
-        <td>String</td>
+        <td>shopId</td>
+        <td>String | null</td>
         <td>라이브를 진행 중인 상점 ID. 여러 상점을 운영할 때 로그인 경로 분기에 활용합니다.</td>
       </tr>
       <tr>
-        <td>params.shopName</td>
-        <td>String</td>
+        <td>shopName</td>
+        <td>String | null</td>
         <td>상점 이름. 로그인 화면 안내 문구 등 표시용으로 활용합니다.</td>
       </tr>
     </tbody>
@@ -680,7 +588,7 @@ contentController.<span class="fn">add</span>(self, name: <span class="s">"sauce
 
   <div class="note-info">
     📘 <span>로그인 완료 후 회원 정보를 플레이어에 전달하는 방법은 연동 방식에 따라 다릅니다.<br><br>
-    <strong>라이브러리 방식</strong> — <a class="sl-link" href="/docs/saucelive-player-web-library-authentication">사용자 인증 가이드</a>를 참고하여 <code>setMemberObject()</code> 또는 <code>setMemberToken()</code>을 호출하세요.<br>
+    <strong>라이브러리 방식</strong> — <a class="sl-link" href="/docs/saucelive-player-web-library-authentication">사용자 인증 가이드</a>를 참고하여 <code>logIn</code>(JWT 인증) 또는 <code>logInMember</code>(간편 인증) 명령을 호출하세요. 실제 서비스에는 JWT 인증을 권장합니다.<br>
     <strong>URL 방식</strong> — 로그인 완료 후 <code>accessToken</code> 쿼리 파라미터를 포함한 플레이어 URL로 리다이렉트하세요. (<a class="sl-link" href="/docs/saucelive-player-web-url">URL 연동 가이드</a> 참고)</span>
   </div>
 </div>

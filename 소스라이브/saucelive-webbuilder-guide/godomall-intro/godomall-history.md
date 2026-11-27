@@ -30,10 +30,12 @@ next:
 
 | 챕터명          | 날짜 | URL                                                                                                                      | 내용            | 버전   | 최종 |
 | :----------- | :- | :----------------------------------------------------------------------------------------------------------------------- | :------------ | :--- | :- |
-| 플레이어와 회원 연동  |    | [https://docs.sauce.im/docs/godomall-saucelive](https://docs.sauce.im/docs/godomall-saucelive)                           | 초기 작성, 고객사 공유 | V1.0 | ✅  |
+| 플레이어와 회원 연동  |    | godomall-saucelive (삭제)                           | 초기 작성, 고객사 공유 | V1.0 | ❌  |
 | ㄴ플레이어와 회원 연동 |    | 모바일 코드에 PC코드 복사.                                                                                                         | 단순 변경, 버전 유지  | V1.0 |    |
+| ㄴ플레이어와 회원 연동 | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |
 | 앱 설치와 상품 연동  |    | [https://docs.sauce.im/docs/godomall-product](https://docs.sauce.im/docs/godomall-product)                               | 초기 작성, 고객사 공유 | V1.0 | ✅  |
 | 주문 연동        |    | [https://docs.sauce.im/docs/godomall-order](https://docs.sauce.im/docs/godomall-order)                                   | 초기 작성, 고객사 공유 | V1.0 | ✅  |
 | 쇼룸 연동        |    | [https://docs.sauce.im/docs/godomall-showroom](https://docs.sauce.im/docs/godomall-showroom)                             | 초기 작성, 고객사 공유 | V1.0 | ✅  |
 | 소스클립 연동      |    | [https://docs.sauce.im/docs/godomall-sauceclip](https://docs.sauce.im/docs/godomall-sauceclip)                           | 초기 작성, 고객사 공유 | V1.0 | ✅  |
-| 연동 시 상세 기능   |    | [https://docs.sauce.im/docs/godomall-easy-integration-guide](https://docs.sauce.im/docs/godomall-easy-integration-guide) | 초기 작성, 고객사 공유 | V1.0 | ✅  |
+| 연동 시 상세 기능   |    | godomall-easy-integration-guide (삭제) | 초기 작성, 고객사 공유 | V1.0 | ❌  |
+| ㄴ연동 시 상세 기능 | 261118 | 삭제 | 구형 라이브러리 종료로 삭제(SPD-19335) | - | ❌ |

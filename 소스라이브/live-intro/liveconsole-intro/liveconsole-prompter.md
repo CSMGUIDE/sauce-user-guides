@@ -10,11 +10,10 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: 라이브-중-알아두기
-      title: 라이브 중 알아두기
+    - slug: ai
+      title: AI 활용 기능
+      type: basic
 ---
 프롬프터는 라이브 진행자와 제작자가 원활하게 소통할 수 있도록 지원하는 기능입니다. 별도의 창에서 채팅 내용을 확대해 볼 수 있고, 메모를 작성하여 진행자에게 내용을 전달할 수 있습니다.
 
