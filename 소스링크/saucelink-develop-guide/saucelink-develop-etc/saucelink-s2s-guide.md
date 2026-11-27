@@ -14,7 +14,7 @@ metadata:
   ### 연동을 시작하기 전에
 
   - 소스링크 파트너 계약이 완료되어 있어야 합니다.
-  - [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)에게 **파트너 고유 ID(partnerUniqueId)** 와 **서버 토큰(serverToken)** 을 발급받습니다.
+  - [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 **파트너 고유 ID(partnerUniqueId)** 와 **서버 토큰(serverToken)** 을 발급받습니다.
 </Callout>
 
 <br />
@@ -216,7 +216,7 @@ STEP 2에서 읽는 쿠키는 웹 SDK가 저장한 값입니다. 웹 SDK는 브�
 | 쿠키명        | `saucelink_srv_link` / `saucelink_srv_click` | 웹 SDK 쿠키(`saucelink_sLink`, `saucelink_clickId`)와 **다른 이름**을 사용합니다. |
 | 값          | `sLink` / `sClickId` 파라미터 값                  | URL 인코딩하여 저장합니다.                                                    |
 | `Domain`   | 메인 도메인 (예: `.example.com`)                   | 서브도메인 간 공유를 위해 지정합니다.                                               |
-| `Max-Age`  | **168시간(7일)**                                | 파트너사별로 다를 수 있습니다. [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)에게 확인합니다.  |
+| `Max-Age`  | **168시간(7일)**                                | 파트너사별로 다를 수 있습니다. [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 확인합니다.  |
 | `Path`     | `/`                                          |                                                                     |
 | `HttpOnly` | 필수                                           | JavaScript가 쿠키를 덮어쓰는 것을 방지합니다.                                      |
 | `Secure`   | 필수                                           | HTTPS 환경에서만 전송됩니다.                                                  |
@@ -229,7 +229,7 @@ STEP 2에서 읽는 쿠키는 웹 SDK가 저장한 값입니다. 웹 SDK는 브�
 
   소스링크는 파트너사별로 클릭 정보 유지 기간을 설정하고 있으며, 웹 SDK는 이 값을 자동으로 적용합니다.
 
-  파트너사에서 직접 저장하는 쿠키의 `Max-Age`가 이 설정값과 다르면 실적 집계 기준이 어긋날 수 있습니다. [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)에게 확인한 값으로 설정해야 합니다.
+  파트너사에서 직접 저장하는 쿠키의 `Max-Age`가 이 설정값과 다르면 실적 집계 기준이 어긋날 수 있습니다. [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 확인한 값으로 설정해야 합니다.
 </Callout>
 
 <br />
@@ -849,7 +849,7 @@ curl -X POST "https://tracking.slink.im/s2s/{partnerUniqueId}/orders/cancel" \
 | 취소 전송 시점          | 처리                                                                  |
 | :---------------- | :------------------------------------------------------------------ |
 | 해당 주문의 **정산일 이전** | 정산에서 자동으로 제외됩니다.                                                    |
-| 해당 주문의 **정산일 이후** | 이미 정산이 완료된 건이므로 [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)와 협의가 필요합니다. |
+| 해당 주문의 **정산일 이후** | 이미 정산이 완료된 건이므로 [모비두 담당자](mailto:csm@mobidoo.co.kr)와 협의가 필요합니다. |
 | 취소를 전송하지 않음       | 정상 주문으로 간주되어 크리에이터에게 커미션이 지급됩니다.                                    |
 
 <br />
@@ -879,7 +879,7 @@ curl -X POST "https://tracking.slink.im/s2s/{partnerUniqueId}/orders/cancel" \
 
 <br />
 
-테스트 환경용 서버 토큰은 별도로 발급됩니다. [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)에게 요청해 주세요.
+테스트 환경용 서버 토큰은 별도로 발급됩니다. [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 요청해 주세요.
 
 <br />
 
@@ -911,7 +911,7 @@ curl -X POST "https://tracking.slink.im/s2s/{partnerUniqueId}/orders/cancel" \
 
 전송한 데이터는 소스 어드민의 [분석](https://docs.sauce.im/docs/saucelink-analytics) 메뉴에서 확인할 수 있습니다.
 
-연동 완료 후 [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)에게 알려 주시면 데이터 정합성을 함께 확인해 드립니다.
+연동 완료 후 [모비두 담당자](mailto:csm@mobidoo.co.kr)에게 알려 주시면 데이터 정합성을 함께 확인해 드립니다.
 
 <br />
 
@@ -954,7 +954,7 @@ curl -X POST "https://tracking.slink.im/s2s/{partnerUniqueId}/orders/cancel" \
 <Callout icon="💭" theme="default">
   #### 과거 주문을 소급해서 보낼 수 있나요?
 
-  가능합니다. `event_date`에 실제 결제 일시를 정확히 넣어 보내면 해당 시점의 실적으로 집계됩니다. 다만 이미 정산이 완료된 기간의 데이터는 반영되지 않을 수 있으므로, 소급 전송 전 [모비두 담당자](mailto:csm_sol@mobidoo.co.kr)와 협의해 주세요.
+  가능합니다. `event_date`에 실제 결제 일시를 정확히 넣어 보내면 해당 시점의 실적으로 집계됩니다. 다만 이미 정산이 완료된 기간의 데이터는 반영되지 않을 수 있으므로, 소급 전송 전 [모비두 담당자](mailto:csm@mobidoo.co.kr)와 협의해 주세요.
 </Callout>
 
 <Callout icon="💭" theme="default">

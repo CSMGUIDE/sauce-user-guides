@@ -456,7 +456,7 @@ body {
         <tr>
           <td>SLS003</td><td>403</td>
           <td>해당 파트너가 소스링크 서비스를 구독하고 있지 않습니다.</td>
-          <td><a href="mailto:csm_sol@mobidoo.co.kr" class="sl-link">모비두 담당자</a>에게 구독 상태를 확인합니다.</td>
+          <td><a href="mailto:csm@mobidoo.co.kr" class="sl-link">모비두 담당자</a>에게 구독 상태를 확인합니다.</td>
         </tr>
       </tbody>
     </table>

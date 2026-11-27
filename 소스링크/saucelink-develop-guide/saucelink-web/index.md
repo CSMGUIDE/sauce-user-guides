@@ -475,7 +475,7 @@ body {
   </div>
 
   <div class="note">
-    📌 <span><strong>파트너 고유 ID 와 웹 토큰</strong> — 두 값은 <a href="mailto:csm_sol@mobidoo.co.kr" class="sl-link">모비두 담당자</a>에게 발급받습니다.</span>
+    📌 <span><strong>파트너 고유 ID 와 웹 토큰</strong> — 두 값은 <a href="mailto:csm@mobidoo.co.kr" class="sl-link">모비두 담당자</a>에게 발급받습니다.</span>
   </div>
 </div>
 

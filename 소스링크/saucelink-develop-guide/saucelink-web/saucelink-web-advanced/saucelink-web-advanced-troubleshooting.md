@@ -500,7 +500,7 @@ body {
   <p class="section-sub">요청이 <code>200</code> 응답으로 완료되었다면 SDK의 이벤트 전송은 정상적으로 완료된 상태입니다. 어드민 집계에는 시간이 걸릴 수 있습니다.</p>
 
   <div class="note-info">
-    📘 <span><strong>위 항목을 확인한 후에도 문제가 지속되면 요청 본문과 발생 시각을 <a href="mailto:csm_sol@mobidoo.co.kr" class="sl-link">모비두 담당자</a>에게 전달합니다.</strong></span>
+    📘 <span><strong>위 항목을 확인한 후에도 문제가 지속되면 요청 본문과 발생 시각을 <a href="mailto:csm@mobidoo.co.kr" class="sl-link">모비두 담당자</a>에게 전달합니다.</strong></span>
   </div>
 </div>
 
