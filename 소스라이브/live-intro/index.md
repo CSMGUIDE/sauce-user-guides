@@ -9,8 +9,8 @@ metadata:
   robots: index
 next:
   pages:
-    - slug: 사용자-퀵-가이드
-      title: 퀵 가이드
+    - slug: account
+      title: 계정과 기본 설정
       type: basic
 ---
 <br />
@@ -29,11 +29,10 @@ next:
 
 **소스라이브**는 파트너의 자사몰에서 라이브를 진행할 수 있게 해주는 라이브 커머스 솔루션으로 아래의 구성으로 이뤄져있습니다. 어드민 가이드에서는 라이브를 진행하는 방법을 상세히 안내합니다.
 
-- 라이브 편성 및 관리, 통계 데이터를 확인할 수 있는 관리자 페이지 **[어드민](https://space.sauceflex.com/#/dashboard)**
-- 라이브 중 채팅, 상품, 이벤트를 운영하는 **[라이브콘솔](https://docs.sauce.im/docs/liveconsole-intro)** 과 **[프롬프터](https://docs.sauce.im/docs/liveconsole-prompter)**
-- 모바일에서 라이브 송출을 하기 위한 앱(App) **[소스 스튜디오(Sauce Studio)](https://docs.sauce.im/docs/live-stream-mobile#%EC%86%8C%EC%8A%A4%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%EB%A1%9C-%EC%86%A1%EC%B6%9C%ED%95%98%EA%B8%B0)**
-- 라이브 미리보기부터 종료된 콘텐츠를 모아보는 페이지인 **[쇼룸](https://docs.sauce.im/docs/showroom)** (선택 사항)
-
+- 라이브 편성 및 관리, 통계 데이터를 확인할 수 있는 관리자 페이지 [어드민](https://space.sauceflex.com/#/dashboard)
+- 라이브 중 채팅, 상품, 이벤트를 운영하는 [라이브콘솔](https://docs.sauce.im/docs/liveconsole-intro) 과 [프롬프터](https://docs.sauce.im/docs/liveconsole-prompter)
+- 모바일에서 라이브 송출을 하기 위한 앱(App) [소스 스튜디오(Sauce Studio)](https://docs.sauce.im/docs/live-stream-mobile#%EC%86%8C%EC%8A%A4%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%EB%A1%9C-%EC%86%A1%EC%B6%9C%ED%95%98%EA%B8%B0)
+- 라이브 미리보기부터 종료된 콘텐츠를 모아보는 페이지인 [쇼룸](https://docs.sauce.im/docs/showroom) (선택 사항)
 
 <Image src="https://files.readme.io/5a96bd3-__.png" align="center" />
 
@@ -150,5 +149,3 @@ next:
   </div>
 </div>
 `}</HTMLBlock>
-
-<br />

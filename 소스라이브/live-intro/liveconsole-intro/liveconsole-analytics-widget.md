@@ -19,11 +19,11 @@ next:
 
 # 실시간 데이터 확인
 
-<Image align="center" src="https://files.readme.io/01e88777c2d022abfbb214b97ac6177d572cdb7df3404cfd3ea79914840617b2-___1_1.png" />
+<Image src="https://files.readme.io/73ab6fcb9d6e5f80e4f303e9ef5c9c38ba4f8638fdb98357efdf7503d64f0bb0-___1.png" align="center" />
 
 실시간 통계는 아래의 데이터를 제공하며, 1분 단위로 자동 갱신 됩니다.
 
-* **조회/ 시청시간** : UV(순시청자), PV(조회), 시청시간(VH), 평균 시청시간(VH)
+* **조회/ 시청시간** : 실시간 시청자수, UV(순시청자), PV(조회), 시청시간(VH), 평균 시청시간(VH)
 * **클릭 이벤트** : 상품 클릭수, 배너 클릭수, 쿠폰 클릭수, 방송 공유 클릭수
 * **채팅 참여** : 채팅 참여수, 좋아요 수
 * **이벤트 참여** : 이벤트 참여 수, 리워드 참여수

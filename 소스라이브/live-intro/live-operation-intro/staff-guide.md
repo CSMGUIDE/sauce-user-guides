@@ -293,13 +293,13 @@ next:
 
 **STEP 4.** 모든 내용이 입력된 것을 확인 후 등록을 클릭합니다.
 
-크롤링으로 상품 등록 완료 시 상품 상세 페이지 상단에서 Crawling (크롤링)배지를 확인할 수 있습니다.
+크롤링으로 상품 등록 완료 시 상품 상세 페이지 상단에서 Crawling (크롤링) 뱃지를 확인할 수 있습니다.
 
 <Callout icon="❗️" theme="error">
   ### 수기로 상품 정보를 수정한 후 크롤링을 다시 실행하면 해당 내용이 크롤링 데이터로 덮어쓰기 되므로 주의가 필요합니다.
 </Callout>
 
-자세한 등 방법은 <Anchor label="상품 등록과 관리하기 > 상품 크롤링" target="_blank" href="https://docs.sauce.im/docs/product-management#%EC%83%81%ED%92%88-%ED%81%AC%EB%A1%A4%EB%A7%81">상품 등록과 관리하기 > 상품 크롤링</Anchor> 챕터에서 확인할 수 있습니다.
+자세한 등록 방법은 <Anchor label="상품 등록과 관리하기 > 상품 크롤링" target="_blank" href="https://docs.sauce.im/docs/product-management#%EC%83%81%ED%92%88-%ED%81%AC%EB%A1%A4%EB%A7%81">상품 등록과 관리하기 > 상품 크롤링</Anchor> 챕터에서 확인할 수 있습니다.
 
 <br />
 
@@ -340,10 +340,9 @@ next:
 <Callout icon="📘" theme="info">
   ### 방송 운영 정보 항목을 수정했다면 빨간 영역 표시로 알립니다.
 
-  수정 알림 대상은 스탭정보, 자송정보, 이벤트 정보, 쿠폰 정보, 상품 정보입니다.
+  수정 알림 대상은 스탭정보, 장소정보, 이벤트 정보, 쿠폰 정보, 상품 정보입니다.
 
   \[예시]
-
 
   <Image src="https://files.readme.io/4bdbdb7bd8efd9a2991830a4f84f3c0d8bf483bd57f2bb516ced4e8cfdae1f17-.png" align="center" />
 
@@ -357,14 +356,15 @@ next:
 
 **라이브 정보** 탭에는 스탭이 수정할 수 있는 항목만 노출되며, 수정할 수 있는 항목은 라이브와 ReLive에 따라 다릅니다.
 
-| 항목                                                                                                        | 라이브 | ReLive |
-| --------------------------------------------------------------------------------------------------------- | --- | ------ |
-| [타이틀](https://docs.sauce.im/docs/live-scheduling-basic#%ED%83%80%EC%9D%B4%ED%8B%80)                       | ✅   | ✅      |
-| [AI 챗봇 (학습 내용 포함)](https://docs.sauce.im/docs/live-scheduling-basic#ai-%EC%B1%97%EB%B4%87)                | ✅   | ✅      |
-| [라이브 소개](https://docs.sauce.im/docs/live-scheduling-media#%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EC%86%8C%EA%B0%9C) | ✅   | ✅      |
-| [슬롯 배너](https://docs.sauce.im/docs/live-scheduling-operations#%EC%8A%AC%EB%A1%AF-%EB%B0%B0%EB%84%88)      | ✅   | ✅      |
-| [배너](https://docs.sauce.im/docs/live-scheduling-operations#%EB%B0%B0%EB%84%88)                            | ✅   | ✅      |
-| [인서트](https://docs.sauce.im/docs/live-scheduling-operations#%EC%9D%B8%EC%84%9C%ED%8A%B8)                  | \-  | ✅      |
+| 항목                                                                                                                                                                                                                   | 라이브 | ReLive |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ------ |
+| [타이틀](https://docs.sauce.im/docs/live-scheduling-basic#%ED%83%80%EC%9D%B4%ED%8B%80)                                                                                                                                  | ✅   | ✅      |
+| [AI 챗봇 (학습 내용 포함)](https://docs.sauce.im/docs/live-scheduling-basic#ai-%EC%B1%97%EB%B4%87)                                                                                                                           | ✅   | ✅      |
+| [라이브 소개](https://docs.sauce.im/docs/live-scheduling-media#%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EC%86%8C%EA%B0%9C)                                                                                                            | ✅   | ✅      |
+| [슬롯 배너](https://docs.sauce.im/docs/live-scheduling-operations#%EC%8A%AC%EB%A1%AF-%EB%B0%B0%EB%84%88)                                                                                                                 | ✅   | ✅      |
+| [배너](https://docs.sauce.im/docs/live-scheduling-operations#%EB%B0%B0%EB%84%88)                                                                                                                                       | ✅   | ✅      |
+| [인서트](https://docs.sauce.im/docs/live-scheduling-operations#%EC%9D%B8%EC%84%9C%ED%8A%B8)                                                                                                                             | \-  | ✅      |
+| [이벤트](https://docs.sauce.im/docs/live-scheduling-event#%EC%9D%B4%EB%B2%A4%ED%8A%B8), [이벤트 안내 기능](https://docs.sauce.im/docs/live-scheduling-event#%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%95%88%EB%82%B4-%EA%B8%B0%EB%8A%A5) | ✅   | ✅      |
 
 **STEP 1.** **LIVE** > **예정된 라이브** 목록에서 수정할 라이브의 타이틀을 클릭합니다.
 
@@ -424,13 +424,14 @@ next:
 
 # 라이브 운영
 
-스탭은 라이브 송출이 시작되면 라이브콘솔에서 채팅에 대응하고 상품을 운영할 수 있습니다. ReLive에서는 인서트도 운영할 수 있습니다.
+스탭은 라이브 송출이 시작되면 라이브콘솔에서 채팅에 대응하고 상품과 이벤트를 운영할 수 있습니다. ReLive에서는 인서트도 운영할 수 있습니다.
 
 - 채팅: [채팅 챕터](https://docs.sauce.im/docs/liveconsole-chat)에서 상세 내용을 확인할 수 있습니다.
 - 상품: [상품 챕터](https://docs.sauce.im/docs/liveconsole-product)에서 상세 내용을 확인할 수 있습니다.
+- 이벤트: [이벤트 챕터](https://docs.sauce.im/docs/liveconsole-events)에서 상세 내용을 확인할 수 있습니다.&#x20;
+  - **사이드바** > **이벤트**에서 운영하며, 이벤트 참여자·당첨자 엑셀 다운로드는 사용할 수 없습니다.
 - 인서트 (ReLive만 해당): [인서트 챕터](https://docs.sauce.im/docs/liveconsole-insert)에서 상세 내용을 확인할 수 있습니다.
 - 라이브 배너: [구성과 사이드바 활용 챕터](https://docs.sauce.im/docs/liveconsole-layout)에서 상세 내용을 확인할 수 있습니다.
-
 
 <Image src="https://files.readme.io/ce073c7e84a7353258268a15a61c2464c8a94ce1e7175beeee7957a0e9875f04-564.png" align="center" />
 
